@@ -1,0 +1,48 @@
+{
+  "name": "@sweet.beats/sdk",
+  "version": "0.1.0",
+  "description": "A typed client for the sweet.beats.studio station API.",
+  "keywords": [
+    "internet-radio",
+    "radio-hosting",
+    "radio-api",
+    "broadcast",
+    "hls",
+    "sdk",
+    "effect"
+  ],
+  "license": "MIT",
+  "homepage": "https://dev.sweetbeats.studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sweetbeats/sdk.git",
+    "directory": "packages/sdk"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sweetbeats": {
+    "artefact": "240af915273c1c83f7e4b1249bc32cf25bc8cecb78ad59d570ae3ee428927914"
+  },
+  "types": "./types/packages/sdk/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/packages/sdk/src/index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "effect": "4.0.0-rc.112"
+  }
+}

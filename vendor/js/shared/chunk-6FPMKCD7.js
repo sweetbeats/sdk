@@ -1,0 +1,200 @@
+// packages/types/src/brand.ts
+import { Schema, SchemaGetter } from "effect";
+var anyOf = () => (_value) => true;
+var ExternalId = (_kind) => Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var Slug = (pattern) => Schema.String.pipe(Schema.refine((value) => pattern.test(value)));
+var Secret = (_kind) => Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var ApiToken = Secret("apiToken");
+var SecretHash = (_kind) => Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var ReleaseVersion = Schema.String.pipe(
+  Schema.refine(
+    (value) => /^[0-9A-Za-z][0-9A-Za-z._-]*$/.test(value)
+  )
+);
+var ISRC_PATTERN = /^[A-Z]{2}[A-Z0-9]{3}\d{7}$/;
+var isIsrc = (value) => ISRC_PATTERN.test(value);
+var canonicalIsrc = (value) => value.replaceAll(/[\s-]/g, "").toUpperCase();
+var Isrc = Schema.String.pipe(
+  Schema.decodeTo(Schema.String.pipe(Schema.refine(isIsrc)), {
+    decode: SchemaGetter.transform(canonicalIsrc),
+    encode: SchemaGetter.transform((value) => value)
+  })
+);
+var ISWC_PATTERN = /^T\d{10}$/;
+var isIswc = (value) => ISWC_PATTERN.test(value);
+var canonicalIswc = (value) => value.replaceAll(/[\s.-]/g, "").toUpperCase();
+var Iswc = Schema.String.pipe(
+  Schema.decodeTo(Schema.String.pipe(Schema.refine(isIswc)), {
+    decode: SchemaGetter.transform(canonicalIswc),
+    encode: SchemaGetter.transform((value) => value)
+  })
+);
+var SSH_FINGERPRINT_B64_PATTERN = /^SHA256:([A-Za-z0-9+/]{42}[AEIMQUYcgkosw048])={0,2}$/;
+var SSH_FINGERPRINT_HEX_PATTERN = /^(?:sha256:)?([0-9a-f]{64})$/i;
+var isSshHostKeyFingerprint = (value) => /^SHA256:[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]$/.test(value);
+var canonicalSshHostKeyFingerprint = (value) => {
+  const trimmed = value.trim();
+  const b64Match = SSH_FINGERPRINT_B64_PATTERN.exec(trimmed);
+  if (b64Match?.[1] !== void 0) {
+    return `SHA256:${b64Match[1]}`;
+  }
+  const hexMatch = SSH_FINGERPRINT_HEX_PATTERN.exec(trimmed);
+  const hex = hexMatch?.[1];
+  if (hex === void 0) {
+    return trimmed;
+  }
+  const bytes = Array.from(
+    { length: 32 },
+    (_, index) => Number.parseInt(hex.slice(index * 2, index * 2 + 2), 16)
+  );
+  const binary = bytes.map((byte) => String.fromCharCode(byte)).join("");
+  return `SHA256:${btoa(binary).replace(/=+$/, "")}`;
+};
+var SshHostKeyFingerprint = Schema.String.pipe(
+  Schema.decodeTo(Schema.String.pipe(Schema.refine(isSshHostKeyFingerprint)), {
+    decode: SchemaGetter.transform(canonicalSshHostKeyFingerprint),
+    encode: SchemaGetter.transform((value) => value)
+  })
+);
+var SshPublicKey = Schema.String.pipe(
+  Schema.refine(
+    (value) => /^(?:ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp(?:256|384|521)) [A-Za-z0-9+/]+={0,3}(?: [^\r\n]*)?$/.test(
+      value
+    )
+  )
+);
+var ArtifactHash = Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var MigrationName = Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var ObjectKey = Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var MediaType = Schema.String.pipe(
+  Schema.refine(
+    (value) => /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+(?:\s*;.*)?$/i.test(value)
+  )
+);
+var Email = Schema.String.pipe(
+  Schema.refine((value) => /^[^\s@]+@[^\s@]+$/.test(value))
+);
+var Hostname = Schema.String.pipe(
+  Schema.refine(
+    (value) => /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i.test(
+      value
+    )
+  )
+);
+var parseHostname = (value) => Schema.is(Hostname)(value) ? value : null;
+var IpAddress = Schema.String.pipe(
+  Schema.refine(
+    (value) => /^[0-9.]{7,15}$/.test(value) || /^[0-9a-fA-F:]{2,39}$/.test(value)
+  )
+);
+var Url = Schema.String.pipe(
+  Schema.refine((value) => /^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(value))
+);
+var KeyThumbprint = Schema.String.pipe(
+  Schema.refine((value) => /^[A-Za-z0-9_-]{16}$/.test(value))
+);
+var PublicKeyJwk = Schema.NonEmptyString.pipe(Schema.refine(anyOf()));
+var OriginList = Schema.String.pipe(Schema.refine(anyOf()));
+
+// packages/types/src/object.ts
+import groupBy from "lodash/groupBy.js";
+function strongEntries(object) {
+  return Object.entries(object);
+}
+function strongKeys(object) {
+  return Object.keys(object);
+}
+function strongValues(object) {
+  return Object.values(object);
+}
+function strongFromEntries(object) {
+  return Object.fromEntries(object);
+}
+
+// packages/types/src/emptiness.ts
+import isEmpty from "lodash/isEmpty.js";
+import isNil from "lodash/isNil.js";
+var isNonNil = (x) => !isNil(x);
+
+// packages/types/src/time.ts
+import { Schema as Schema2, SchemaGetter as SchemaGetter2 } from "effect";
+import { parseISO } from "date-fns";
+var isTimestamp = (s) => !Number.isNaN(parseISO(s).getTime());
+var Timestamp = Schema2.String.pipe(Schema2.refine(isTimestamp)).annotate({
+  expected: "an ISO 8601 instant"
+});
+var TimestampFromDate = Schema2.Date.pipe(
+  Schema2.encodeTo(Timestamp, {
+    decode: SchemaGetter2.transform((iso) => parseISO(iso)),
+    encode: SchemaGetter2.transform((date) => timestamp(date))
+  })
+);
+var timestamp = (date) => Schema2.decodeUnknownSync(Timestamp)(date.toISOString());
+var now = () => timestamp(/* @__PURE__ */ new Date());
+var toEpochMs = (t) => parseISO(t).getTime();
+
+// packages/types/src/uuid.ts
+import { Schema as Schema3 } from "effect";
+import { v7 } from "uuid";
+var UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+var isUuidString = (value) => UUID_PATTERN.test(value);
+var Uuid = () => Schema3.String.pipe(Schema3.refine(isUuidString));
+var BETTER_AUTH_MEMBER_ID_PATTERN = /^[a-zA-Z0-9]{32}$/;
+var isMemberIdString = (value) => BETTER_AUTH_MEMBER_ID_PATTERN.test(value) || isUuidString(value);
+var MemberId = Schema3.String.pipe(Schema3.refine(isMemberIdString));
+
+// packages/types/src/boolean.ts
+import { Schema as Schema4, SchemaGetter as SchemaGetter3 } from "effect";
+var BooleanFromInteger = Schema4.Boolean.pipe(
+  Schema4.encodeTo(Schema4.Number, {
+    // Anything non-zero is true. SQLite will only ever hand back what was
+    // written, but a column that predates this codec may hold any integer, and
+    // "not zero" is the reading every SQL dialect agrees on.
+    decode: SchemaGetter3.transform((value) => value !== 0),
+    encode: SchemaGetter3.transform((value) => value ? 1 : 0)
+  })
+);
+
+// packages/types/src/color.ts
+import { Schema as Schema5 } from "effect";
+var isHexColor = (value) => /^#[0-9a-f]{6}$/.test(value);
+var HexColor = Schema5.String.pipe(Schema5.refine(isHexColor));
+
+// packages/types/src/equal.ts
+import equalImpl from "fast-deep-equal";
+
+// packages/types/src/promise.ts
+import isNil2 from "lodash/isNil.js";
+
+export {
+  BooleanFromInteger,
+  anyOf,
+  ExternalId,
+  Slug,
+  Secret,
+  ApiToken,
+  SecretHash,
+  Isrc,
+  Iswc,
+  SshHostKeyFingerprint,
+  SshPublicKey,
+  MigrationName,
+  ObjectKey,
+  MediaType,
+  Email,
+  Hostname,
+  parseHostname,
+  Url,
+  HexColor,
+  strongEntries,
+  strongKeys,
+  strongValues,
+  strongFromEntries,
+  isNonNil,
+  Timestamp,
+  timestamp,
+  now,
+  toEpochMs,
+  Uuid,
+  MemberId
+};

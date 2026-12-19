@@ -1,0 +1,47 @@
+{
+  "name": "@sweet.beats/webhooks",
+  "version": "0.1.0",
+  "description": "Sign and verify sweet.beats.studio webhooks (Standard Webhooks).",
+  "keywords": [
+    "internet-radio",
+    "radio-hosting",
+    "webhooks",
+    "standard-webhooks",
+    "hmac",
+    "broadcast"
+  ],
+  "license": "MIT",
+  "homepage": "https://dev.sweetbeats.studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sweetbeats/sdk.git",
+    "directory": "packages/webhooks"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sweetbeats": {
+    "artefact": "a882875139b8d2c7703eec644855ed6e50eb1a1e21d91f3e24236cbc26e7aa4e"
+  },
+  "types": "./types/packages/webhooks/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/packages/webhooks/src/index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "effect": "4.0.0-rc.112"
+  }
+}

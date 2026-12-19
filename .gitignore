@@ -1,0 +1,5 @@
+node_modules/
+packages/*/.tsc/
+packages/*/index.js
+packages/*/types/
+packages/*/sweetbeats.mjs

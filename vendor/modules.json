@@ -1,0 +1,42 @@
+{
+  "@sweet.beats/aux": {
+    "js": "vendor/js/aux/index.js",
+    "types": "packages/aux/src/index.ts"
+  },
+  "@sweet.beats/broadcast/audio-frames": {
+    "js": "vendor/js/broadcast/audio-frames.js",
+    "types": null
+  },
+  "@sweet.beats/broadcast/packed-audio-id3": {
+    "js": "vendor/js/broadcast/packed-audio-id3.js",
+    "types": null
+  },
+  "@sweet.beats/console-api": {
+    "js": "vendor/js/console-api/index.js",
+    "types": "packages/console-api/src/index.ts"
+  },
+  "@sweet.beats/db": {
+    "js": "vendor/js/db/index.js",
+    "types": "packages/db/src/index.ts"
+  },
+  "@sweet.beats/routes": {
+    "js": "vendor/js/routes/index.js",
+    "types": null
+  },
+  "@sweet.beats/routes/station-origin": {
+    "js": "vendor/js/routes/station-origin.js",
+    "types": "packages/routes/src/station-origin.ts"
+  },
+  "@sweet.beats/routes/zone": {
+    "js": "vendor/js/routes/zone.js",
+    "types": "packages/routes/src/zone.ts"
+  },
+  "@sweet.beats/sdk": {
+    "js": "packages/sdk/src/index.ts",
+    "types": "packages/sdk/src/index.ts"
+  },
+  "@sweet.beats/types": {
+    "js": "vendor/js/types/index.js",
+    "types": "packages/types/src/index.ts"
+  }
+}

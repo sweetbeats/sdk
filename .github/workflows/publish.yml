@@ -1,0 +1,54 @@
+name: publish
+
+# A push to main builds all three packages. A tag `<package>-v<version>` builds
+# that package and stages it to npm by trusted publishing: no token is stored,
+# and npm attaches provenance naming this commit and run.
+on:
+  push:
+    branches: [main]
+    tags: ['sdk-v*', 'webhooks-v*', 'cli-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: npm install --global pnpm@12.26.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+  publish:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: npm install --global npm@12.2.3 pnpm@12.26.0
+      - name: Check the tag names the version in the manifest
+        run: |
+          version="$(node -p "require('./packages/${TAG%-v*}/package.json').version")"
+          test "$version" = "${TAG##*-v}"
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/build.ts "${TAG%-v*}"
+      - name: Stage to npm
+        run: cd "packages/${TAG%-v*}" && npm stage publish --access public

@@ -1,0 +1,5 @@
+export declare const AuditedAuxEntity: readonly ['station', 'track', 'tag', 'playlist', 'scheduleEntry', 'tape', 'show', 'team', 'play', 'role', 'liveGrant', 'audit', 'view', 'retentionRule', 'retentionRun', 'reportDelivery', 'royaltyTarget', 'royaltySubmission', 'royaltyIssue', 'historyImport', 'royaltySurvey', 'audienceImport'];
+export declare const ConsoleAuxEntity: readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "preference"];
+export type ConsoleAuxEntity = (typeof ConsoleAuxEntity)[number];
+export declare const ConsoleEventName: readonly ['play.started', 'play.ended', 'air.live', 'air.backup', 'air.off', 'airing.started', 'airing.ended', 'recording.created', 'recording.published', 'track.ready', 'track.failed', 'schedule.changed', 'show.changed', 'playlist.changed', 'team.changed'];
+export type ConsoleEventName = (typeof ConsoleEventName)[number];
