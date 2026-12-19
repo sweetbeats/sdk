@@ -86,7 +86,13 @@ const declarations = (types: string): void => {
       files: [join(root, entry), join(root, VENDOR_TYPES, 'packages/types/src/declarations.d.ts')],
     }),
   );
-  const tsc = spawnSync(join(root, 'node_modules/.bin/tsc'), ['-p', config], { encoding: 'utf8' });
+  const tsc = spawnSync(
+    join(root, 'node_modules/.bin/tsc'),
+    ['-p', config, '--stableTypeOrdering'],
+    {
+      encoding: 'utf8',
+    },
+  );
   if (tsc.status !== 0) {
     throw new Error(`tsc failed to emit declarations:\n${tsc.stdout}${tsc.stderr}`);
   }
