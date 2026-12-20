@@ -6456,66 +6456,91 @@ export declare const clientLists: {
             name: string;
             item: import("effect/Schema").Struct<{
                 readonly line: import("effect/Schema").Int;
-                readonly cells: import("effect/Schema").$Array<import("effect/Schema").Struct<{
-                    readonly column: import("effect/Schema").String;
-                    readonly value: import("effect/Schema").String;
-                }>>;
+                readonly title: import("effect/Schema").String;
+                readonly artist: import("effect/Schema").String;
+                readonly album: import("effect/Schema").String;
+                readonly label: import("effect/Schema").String;
+                readonly isrc: import("effect/Schema").String;
+                readonly writer: import("effect/Schema").String;
+                readonly plays: import("effect/Schema").Int;
+                readonly listeners: import("effect/Schema").Int;
+                readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
             }>;
             key: "id" | "line";
-            sortable: readonly ["line"];
+            sortable: readonly ["line", "title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"];
             relations: {};
-            fields: readonly ("cells" | "line")[];
+            fields: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[];
             full: import("effect/Schema").Struct<{
                 readonly line: import("effect/Schema").Int;
-                readonly cells: import("effect/Schema").$Array<import("effect/Schema").Struct<{
-                    readonly column: import("effect/Schema").String;
-                    readonly value: import("effect/Schema").String;
-                }>>;
+                readonly title: import("effect/Schema").String;
+                readonly artist: import("effect/Schema").String;
+                readonly album: import("effect/Schema").String;
+                readonly label: import("effect/Schema").String;
+                readonly isrc: import("effect/Schema").String;
+                readonly writer: import("effect/Schema").String;
+                readonly plays: import("effect/Schema").Int;
+                readonly listeners: import("effect/Schema").Int;
+                readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
             }>;
             projected: import("effect/Schema").Struct<{
                 readonly line: import("effect/Schema").Int;
             } & import("./list-resource.js").OptionalFields<{
-                readonly cells: import("effect/Schema").$Array<import("effect/Schema").Struct<{
-                    readonly column: import("effect/Schema").String;
-                    readonly value: import("effect/Schema").String;
-                }>>;
+                readonly title: import("effect/Schema").String;
+                readonly artist: import("effect/Schema").String;
+                readonly album: import("effect/Schema").String;
+                readonly label: import("effect/Schema").String;
+                readonly isrc: import("effect/Schema").String;
+                readonly writer: import("effect/Schema").String;
+                readonly plays: import("effect/Schema").Int;
+                readonly listeners: import("effect/Schema").Int;
+                readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
             }> & import("./list-resource.js").RelationFields<{}>>;
             listQuery: {
-                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"line">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
-                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("cells" | "line")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
             };
             extras: {
-                sortable: readonly ["line"];
+                sortable: readonly ["line", "title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"];
                 expandable: never[];
-                selectable: readonly ("cells" | "line")[];
+                selectable: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[];
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
                 cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
-                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"line">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
-                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("cells" | "line")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
             };
             success: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly line: import("effect/Schema").Int;
                 } & import("./list-resource.js").OptionalFields<{
-                    readonly cells: import("effect/Schema").$Array<import("effect/Schema").Struct<{
-                        readonly column: import("effect/Schema").String;
-                        readonly value: import("effect/Schema").String;
-                    }>>;
+                    readonly title: import("effect/Schema").String;
+                    readonly artist: import("effect/Schema").String;
+                    readonly album: import("effect/Schema").String;
+                    readonly label: import("effect/Schema").String;
+                    readonly isrc: import("effect/Schema").String;
+                    readonly writer: import("effect/Schema").String;
+                    readonly plays: import("effect/Schema").Int;
+                    readonly listeners: import("effect/Schema").Int;
+                    readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
                 readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
-                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("cells" | "line")[]>>;
+                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly line: import("effect/Schema").Int;
-                    readonly cells: import("effect/Schema").$Array<import("effect/Schema").Struct<{
-                        readonly column: import("effect/Schema").String;
-                        readonly value: import("effect/Schema").String;
-                    }>>;
+                    readonly title: import("effect/Schema").String;
+                    readonly artist: import("effect/Schema").String;
+                    readonly album: import("effect/Schema").String;
+                    readonly label: import("effect/Schema").String;
+                    readonly isrc: import("effect/Schema").String;
+                    readonly writer: import("effect/Schema").String;
+                    readonly plays: import("effect/Schema").Int;
+                    readonly listeners: import("effect/Schema").Int;
+                    readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
                 }>>;
                 readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
             }>]>;

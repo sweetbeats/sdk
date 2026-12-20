@@ -1,10 +1,14 @@
 import { type ImportRun, PageCursor } from '@sweet.beats/console-api';
 import {
+  type AudienceImport,
   CalendarDate,
+  type HistoryImport,
   type Play,
   type Playlist,
   type PlaylistVersion,
   type RetentionRule,
+  type RoyaltyIssue,
+  type RoyaltySubmission,
   type SavedView,
   type ScheduleEntry,
   type Show,
@@ -25,11 +29,14 @@ export const apiToken = Schema.decodeUnknownSync(ApiToken);
 export const calendarDate = Schema.decodeUnknownSync(CalendarDate);
 
 export const appId = Schema.decodeUnknownSync(ExternalId('oauthClient'));
+export const audienceImportId = Schema.decodeUnknownSync(Uuid<AudienceImport>());
 export const consentId = Schema.decodeUnknownSync(ExternalId('oauthConsent'));
 export const deliveryId = Schema.decodeUnknownSync(Uuid<WebhookDelivery>());
 export const entryId = Schema.decodeUnknownSync(Uuid<ScheduleEntry>());
+export const historyImportId = Schema.decodeUnknownSync(Uuid<HistoryImport>());
 export const importId = Schema.decodeUnknownSync(Uuid<ImportRun>());
 export const invitationId = Schema.decodeUnknownSync(ExternalId('authInvitation'));
+export const issueId = Schema.decodeUnknownSync(Uuid<RoyaltyIssue>());
 export const memberId = Schema.decodeUnknownSync(MemberId);
 export const pageCursor = Schema.decodeUnknownSync(PageCursor);
 export const playId = Schema.decodeUnknownSync(Uuid<Play>());
@@ -37,6 +44,7 @@ export const playlistId = Schema.decodeUnknownSync(Uuid<Playlist>());
 export const roleId = Schema.decodeUnknownSync(ExternalId('authRole'));
 export const ruleId = Schema.decodeUnknownSync(Uuid<RetentionRule>());
 export const showId = Schema.decodeUnknownSync(Uuid<Show>());
+export const submissionId = Schema.decodeUnknownSync(Uuid<RoyaltySubmission>());
 export const tagId = Schema.decodeUnknownSync(Uuid<Tag>());
 export const tapeId = Schema.decodeUnknownSync(Uuid<Tape>());
 export const tapeSlug = Schema.decodeUnknownSync(TapeSlug);

@@ -1,6 +1,6 @@
 import {
   AuxEventId
-} from "./chunk-POEJ6YTL.js";
+} from "./chunk-SYSBH3GE.js";
 import {
   BooleanFromInteger,
   Email,
@@ -22,7 +22,7 @@ import {
   Uuid,
   anyOf,
   isNonNil
-} from "./chunk-6FPMKCD7.js";
+} from "./chunk-7CEFB4RL.js";
 
 // packages/db/src/vocabulary.ts
 var AuditedAuxEntity = [
@@ -292,6 +292,16 @@ var royaltyPlayEventSchema = Schema6.Struct({
   durationSeconds: Count,
   listeners: Count
 });
+var FiledField = [
+  "title",
+  "artist",
+  "album",
+  "label",
+  "isrc",
+  "writer",
+  "plays",
+  "listeners"
+];
 var royaltyTotalsSchema = Schema6.Struct({
   recordings: Count,
   performances: Count,
@@ -2197,6 +2207,7 @@ export {
   RoyaltyExportFormat,
   TransmissionCategory,
   ReportSpan,
+  FiledField,
   royaltyTotalsSchema,
   royaltyReportSchema,
   audienceReportSchema,

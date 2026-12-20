@@ -1328,41 +1328,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"review", "GET", "/api/v1/history-imports/:historyImportId", Schema.toCodecStringTree<Schema.Struct<{
     historyImportId: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
 }>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
-    readonly historyImport: Schema.Struct<{
-        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
-        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
-        readonly filename: Schema.NonEmptyString;
-        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
-        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
-        readonly mapping: Schema.Struct<{
-            readonly columns: Schema.Struct<{
-                readonly startedAt: Schema.optionalKey<Schema.Int>;
-                readonly endedAt: Schema.optionalKey<Schema.Int>;
-                readonly duration: Schema.optionalKey<Schema.Int>;
-                readonly title: Schema.optionalKey<Schema.Int>;
-                readonly artist: Schema.optionalKey<Schema.Int>;
-                readonly album: Schema.optionalKey<Schema.Int>;
-                readonly label: Schema.optionalKey<Schema.Int>;
-                readonly isrc: Schema.optionalKey<Schema.Int>;
-                readonly iswc: Schema.optionalKey<Schema.Int>;
-                readonly composer: Schema.optionalKey<Schema.Int>;
-                readonly spotifyId: Schema.optionalKey<Schema.Int>;
-                readonly show: Schema.optionalKey<Schema.Int>;
-                readonly listeners: Schema.optionalKey<Schema.Int>;
-            }>;
-            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
-            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
-        }>;
-        readonly keepLines: Schema.$Array<Schema.Int>;
-        readonly playsWritten: Schema.Int;
-        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
-        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-    }>;
     readonly header: Schema.$Array<Schema.String>;
     readonly rows: Schema.Int;
     readonly proposals: Schema.$Array<Schema.Struct<{
@@ -1403,6 +1368,41 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly refused: Schema.Int;
     readonly plays: Schema.Int;
     readonly playsWithoutIsrc: Schema.Int;
+    readonly historyImport: Schema.Struct<{
+        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
+        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+        readonly filename: Schema.NonEmptyString;
+        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
+        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
+        readonly mapping: Schema.Struct<{
+            readonly columns: Schema.Struct<{
+                readonly startedAt: Schema.optionalKey<Schema.Int>;
+                readonly endedAt: Schema.optionalKey<Schema.Int>;
+                readonly duration: Schema.optionalKey<Schema.Int>;
+                readonly title: Schema.optionalKey<Schema.Int>;
+                readonly artist: Schema.optionalKey<Schema.Int>;
+                readonly album: Schema.optionalKey<Schema.Int>;
+                readonly label: Schema.optionalKey<Schema.Int>;
+                readonly isrc: Schema.optionalKey<Schema.Int>;
+                readonly iswc: Schema.optionalKey<Schema.Int>;
+                readonly composer: Schema.optionalKey<Schema.Int>;
+                readonly spotifyId: Schema.optionalKey<Schema.Int>;
+                readonly show: Schema.optionalKey<Schema.Int>;
+                readonly listeners: Schema.optionalKey<Schema.Int>;
+            }>;
+            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
+            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        }>;
+        readonly keepLines: Schema.$Array<Schema.Int>;
+        readonly playsWritten: Schema.Int;
+        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
+        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -1515,41 +1515,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     }>;
     readonly keepLines: Schema.$Array<Schema.Int>;
 }>>, never, Schema.toCodecJson<Schema.Struct<{
-    readonly historyImport: Schema.Struct<{
-        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
-        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
-        readonly filename: Schema.NonEmptyString;
-        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
-        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
-        readonly mapping: Schema.Struct<{
-            readonly columns: Schema.Struct<{
-                readonly startedAt: Schema.optionalKey<Schema.Int>;
-                readonly endedAt: Schema.optionalKey<Schema.Int>;
-                readonly duration: Schema.optionalKey<Schema.Int>;
-                readonly title: Schema.optionalKey<Schema.Int>;
-                readonly artist: Schema.optionalKey<Schema.Int>;
-                readonly album: Schema.optionalKey<Schema.Int>;
-                readonly label: Schema.optionalKey<Schema.Int>;
-                readonly isrc: Schema.optionalKey<Schema.Int>;
-                readonly iswc: Schema.optionalKey<Schema.Int>;
-                readonly composer: Schema.optionalKey<Schema.Int>;
-                readonly spotifyId: Schema.optionalKey<Schema.Int>;
-                readonly show: Schema.optionalKey<Schema.Int>;
-                readonly listeners: Schema.optionalKey<Schema.Int>;
-            }>;
-            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
-            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
-        }>;
-        readonly keepLines: Schema.$Array<Schema.Int>;
-        readonly playsWritten: Schema.Int;
-        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
-        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-    }>;
     readonly header: Schema.$Array<Schema.String>;
     readonly rows: Schema.Int;
     readonly proposals: Schema.$Array<Schema.Struct<{
@@ -1590,6 +1555,41 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly refused: Schema.Int;
     readonly plays: Schema.Int;
     readonly playsWithoutIsrc: Schema.Int;
+    readonly historyImport: Schema.Struct<{
+        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
+        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+        readonly filename: Schema.NonEmptyString;
+        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
+        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
+        readonly mapping: Schema.Struct<{
+            readonly columns: Schema.Struct<{
+                readonly startedAt: Schema.optionalKey<Schema.Int>;
+                readonly endedAt: Schema.optionalKey<Schema.Int>;
+                readonly duration: Schema.optionalKey<Schema.Int>;
+                readonly title: Schema.optionalKey<Schema.Int>;
+                readonly artist: Schema.optionalKey<Schema.Int>;
+                readonly album: Schema.optionalKey<Schema.Int>;
+                readonly label: Schema.optionalKey<Schema.Int>;
+                readonly isrc: Schema.optionalKey<Schema.Int>;
+                readonly iswc: Schema.optionalKey<Schema.Int>;
+                readonly composer: Schema.optionalKey<Schema.Int>;
+                readonly spotifyId: Schema.optionalKey<Schema.Int>;
+                readonly show: Schema.optionalKey<Schema.Int>;
+                readonly listeners: Schema.optionalKey<Schema.Int>;
+            }>;
+            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
+            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        }>;
+        readonly keepLines: Schema.$Array<Schema.Int>;
+        readonly playsWritten: Schema.Int;
+        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
+        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
     readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
@@ -1606,41 +1606,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly filename: Schema.NonEmptyString;
     readonly body: Schema.String;
 }>>, never, Schema.toCodecJson<Schema.Struct<{
-    readonly historyImport: Schema.Struct<{
-        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
-        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
-        readonly filename: Schema.NonEmptyString;
-        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
-        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
-        readonly mapping: Schema.Struct<{
-            readonly columns: Schema.Struct<{
-                readonly startedAt: Schema.optionalKey<Schema.Int>;
-                readonly endedAt: Schema.optionalKey<Schema.Int>;
-                readonly duration: Schema.optionalKey<Schema.Int>;
-                readonly title: Schema.optionalKey<Schema.Int>;
-                readonly artist: Schema.optionalKey<Schema.Int>;
-                readonly album: Schema.optionalKey<Schema.Int>;
-                readonly label: Schema.optionalKey<Schema.Int>;
-                readonly isrc: Schema.optionalKey<Schema.Int>;
-                readonly iswc: Schema.optionalKey<Schema.Int>;
-                readonly composer: Schema.optionalKey<Schema.Int>;
-                readonly spotifyId: Schema.optionalKey<Schema.Int>;
-                readonly show: Schema.optionalKey<Schema.Int>;
-                readonly listeners: Schema.optionalKey<Schema.Int>;
-            }>;
-            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
-            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
-        }>;
-        readonly keepLines: Schema.$Array<Schema.Int>;
-        readonly playsWritten: Schema.Int;
-        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
-        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-    }>;
     readonly header: Schema.$Array<Schema.String>;
     readonly rows: Schema.Int;
     readonly proposals: Schema.$Array<Schema.Struct<{
@@ -1681,6 +1646,41 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly refused: Schema.Int;
     readonly plays: Schema.Int;
     readonly playsWithoutIsrc: Schema.Int;
+    readonly historyImport: Schema.Struct<{
+        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
+        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+        readonly filename: Schema.NonEmptyString;
+        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
+        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
+        readonly mapping: Schema.Struct<{
+            readonly columns: Schema.Struct<{
+                readonly startedAt: Schema.optionalKey<Schema.Int>;
+                readonly endedAt: Schema.optionalKey<Schema.Int>;
+                readonly duration: Schema.optionalKey<Schema.Int>;
+                readonly title: Schema.optionalKey<Schema.Int>;
+                readonly artist: Schema.optionalKey<Schema.Int>;
+                readonly album: Schema.optionalKey<Schema.Int>;
+                readonly label: Schema.optionalKey<Schema.Int>;
+                readonly isrc: Schema.optionalKey<Schema.Int>;
+                readonly iswc: Schema.optionalKey<Schema.Int>;
+                readonly composer: Schema.optionalKey<Schema.Int>;
+                readonly spotifyId: Schema.optionalKey<Schema.Int>;
+                readonly show: Schema.optionalKey<Schema.Int>;
+                readonly listeners: Schema.optionalKey<Schema.Int>;
+            }>;
+            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
+            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        }>;
+        readonly keepLines: Schema.$Array<Schema.Int>;
+        readonly playsWritten: Schema.Int;
+        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
+        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -4586,10 +4586,22 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: string;
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
     readonly _tag: "Unauthorized";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"filingCheck", "GET", "/api/v1/reports/submissions/:submissionId/check", Schema.toCodecStringTree<Schema.Struct<{
+    submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
+}>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
+    readonly stale: Schema.Boolean;
+}>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
+    readonly _tag: "BadRequest";
+    readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
+    readonly _tag: "Forbidden";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
+    readonly _tag: "NotFound";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
+    readonly _tag: "Unauthorized";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"filingPreview", "GET", "/api/v1/reports/submissions/:submissionId/preview", Schema.toCodecStringTree<Schema.Struct<{
     submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
 }>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
-    readonly submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
     readonly filename: Schema.NonEmptyString;
     readonly rowCount: Schema.Int;
     readonly totals: Schema.Struct<{
@@ -4605,6 +4617,16 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly playsWithUnknownAudience: Schema.Int;
     }>;
     readonly listenerHours: Schema.Finite;
+    readonly columns: Schema.$Array<Schema.Struct<{
+        readonly name: Schema.String;
+        readonly field: Schema.NullOr<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"]>>;
+        readonly constant: Schema.NullOr<Schema.String>;
+    }>>;
+    readonly missing: Schema.$Array<Schema.Struct<{
+        readonly field: Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>;
+        readonly rows: Schema.Int;
+    }>>;
+    readonly submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
     readonly transport: Schema.Literals<readonly ["email", "sftp", "browser"]>;
     readonly mail: Schema.NullOr<Schema.Struct<{
         readonly to: Schema.refine<import("../../types/src/index.js").Email, Schema.String>;
@@ -4613,7 +4635,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly text: Schema.String;
     }>>;
     readonly problem: Schema.NullOr<Schema.String>;
-    readonly stale: Schema.Boolean;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -4628,28 +4649,39 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
     cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
-    q: Schema.optional<Schema.String>;
-    sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+    sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
-    fields: Schema.optional<Schema.refine<readonly ("cells" | "line")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+    fields: Schema.optional<Schema.refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+    q: Schema.optionalKey<Schema.String>;
+    missing: Schema.optionalKey<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>>;
 }>>, never, never, Schema.toCodecJson<Schema.Union<readonly [Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
         readonly line: Schema.Int;
     } & import("./list-resource.js").OptionalFields<{
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
     readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
-    readonly fields: Schema.$Array<Schema.Literals<readonly ("cells" | "line")[]>>;
+    readonly fields: Schema.$Array<Schema.Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
         readonly line: Schema.Int;
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }>>;
     readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
@@ -4770,6 +4802,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     from: Schema.optional<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>;
     to: Schema.optional<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>;
     span: Schema.optional<Schema.Literals<readonly ["quarter", "month", "half-may"]>>;
+    target: Schema.optional<Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>>;
 }>>, never, never, Schema.toCodecJson<Schema.$Array<Schema.Struct<{
     readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
     readonly from: Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>;
@@ -9693,41 +9726,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"review", "GET", "/api/v1/history-imports/:historyImportId", Schema.toCodecStringTree<Schema.Struct<{
     historyImportId: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
 }>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
-    readonly historyImport: Schema.Struct<{
-        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
-        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
-        readonly filename: Schema.NonEmptyString;
-        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
-        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
-        readonly mapping: Schema.Struct<{
-            readonly columns: Schema.Struct<{
-                readonly startedAt: Schema.optionalKey<Schema.Int>;
-                readonly endedAt: Schema.optionalKey<Schema.Int>;
-                readonly duration: Schema.optionalKey<Schema.Int>;
-                readonly title: Schema.optionalKey<Schema.Int>;
-                readonly artist: Schema.optionalKey<Schema.Int>;
-                readonly album: Schema.optionalKey<Schema.Int>;
-                readonly label: Schema.optionalKey<Schema.Int>;
-                readonly isrc: Schema.optionalKey<Schema.Int>;
-                readonly iswc: Schema.optionalKey<Schema.Int>;
-                readonly composer: Schema.optionalKey<Schema.Int>;
-                readonly spotifyId: Schema.optionalKey<Schema.Int>;
-                readonly show: Schema.optionalKey<Schema.Int>;
-                readonly listeners: Schema.optionalKey<Schema.Int>;
-            }>;
-            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
-            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
-        }>;
-        readonly keepLines: Schema.$Array<Schema.Int>;
-        readonly playsWritten: Schema.Int;
-        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
-        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-    }>;
     readonly header: Schema.$Array<Schema.String>;
     readonly rows: Schema.Int;
     readonly proposals: Schema.$Array<Schema.Struct<{
@@ -9768,6 +9766,41 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly refused: Schema.Int;
     readonly plays: Schema.Int;
     readonly playsWithoutIsrc: Schema.Int;
+    readonly historyImport: Schema.Struct<{
+        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
+        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+        readonly filename: Schema.NonEmptyString;
+        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
+        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
+        readonly mapping: Schema.Struct<{
+            readonly columns: Schema.Struct<{
+                readonly startedAt: Schema.optionalKey<Schema.Int>;
+                readonly endedAt: Schema.optionalKey<Schema.Int>;
+                readonly duration: Schema.optionalKey<Schema.Int>;
+                readonly title: Schema.optionalKey<Schema.Int>;
+                readonly artist: Schema.optionalKey<Schema.Int>;
+                readonly album: Schema.optionalKey<Schema.Int>;
+                readonly label: Schema.optionalKey<Schema.Int>;
+                readonly isrc: Schema.optionalKey<Schema.Int>;
+                readonly iswc: Schema.optionalKey<Schema.Int>;
+                readonly composer: Schema.optionalKey<Schema.Int>;
+                readonly spotifyId: Schema.optionalKey<Schema.Int>;
+                readonly show: Schema.optionalKey<Schema.Int>;
+                readonly listeners: Schema.optionalKey<Schema.Int>;
+            }>;
+            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
+            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        }>;
+        readonly keepLines: Schema.$Array<Schema.Int>;
+        readonly playsWritten: Schema.Int;
+        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
+        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -9880,41 +9913,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     }>;
     readonly keepLines: Schema.$Array<Schema.Int>;
 }>>, never, Schema.toCodecJson<Schema.Struct<{
-    readonly historyImport: Schema.Struct<{
-        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
-        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
-        readonly filename: Schema.NonEmptyString;
-        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
-        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
-        readonly mapping: Schema.Struct<{
-            readonly columns: Schema.Struct<{
-                readonly startedAt: Schema.optionalKey<Schema.Int>;
-                readonly endedAt: Schema.optionalKey<Schema.Int>;
-                readonly duration: Schema.optionalKey<Schema.Int>;
-                readonly title: Schema.optionalKey<Schema.Int>;
-                readonly artist: Schema.optionalKey<Schema.Int>;
-                readonly album: Schema.optionalKey<Schema.Int>;
-                readonly label: Schema.optionalKey<Schema.Int>;
-                readonly isrc: Schema.optionalKey<Schema.Int>;
-                readonly iswc: Schema.optionalKey<Schema.Int>;
-                readonly composer: Schema.optionalKey<Schema.Int>;
-                readonly spotifyId: Schema.optionalKey<Schema.Int>;
-                readonly show: Schema.optionalKey<Schema.Int>;
-                readonly listeners: Schema.optionalKey<Schema.Int>;
-            }>;
-            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
-            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
-        }>;
-        readonly keepLines: Schema.$Array<Schema.Int>;
-        readonly playsWritten: Schema.Int;
-        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
-        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-    }>;
     readonly header: Schema.$Array<Schema.String>;
     readonly rows: Schema.Int;
     readonly proposals: Schema.$Array<Schema.Struct<{
@@ -9955,6 +9953,41 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly refused: Schema.Int;
     readonly plays: Schema.Int;
     readonly playsWithoutIsrc: Schema.Int;
+    readonly historyImport: Schema.Struct<{
+        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
+        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+        readonly filename: Schema.NonEmptyString;
+        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
+        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
+        readonly mapping: Schema.Struct<{
+            readonly columns: Schema.Struct<{
+                readonly startedAt: Schema.optionalKey<Schema.Int>;
+                readonly endedAt: Schema.optionalKey<Schema.Int>;
+                readonly duration: Schema.optionalKey<Schema.Int>;
+                readonly title: Schema.optionalKey<Schema.Int>;
+                readonly artist: Schema.optionalKey<Schema.Int>;
+                readonly album: Schema.optionalKey<Schema.Int>;
+                readonly label: Schema.optionalKey<Schema.Int>;
+                readonly isrc: Schema.optionalKey<Schema.Int>;
+                readonly iswc: Schema.optionalKey<Schema.Int>;
+                readonly composer: Schema.optionalKey<Schema.Int>;
+                readonly spotifyId: Schema.optionalKey<Schema.Int>;
+                readonly show: Schema.optionalKey<Schema.Int>;
+                readonly listeners: Schema.optionalKey<Schema.Int>;
+            }>;
+            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
+            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        }>;
+        readonly keepLines: Schema.$Array<Schema.Int>;
+        readonly playsWritten: Schema.Int;
+        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
+        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
     readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
@@ -9971,41 +10004,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly filename: Schema.NonEmptyString;
     readonly body: Schema.String;
 }>>, never, Schema.toCodecJson<Schema.Struct<{
-    readonly historyImport: Schema.Struct<{
-        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
-        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
-        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
-        readonly filename: Schema.NonEmptyString;
-        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
-        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
-        readonly mapping: Schema.Struct<{
-            readonly columns: Schema.Struct<{
-                readonly startedAt: Schema.optionalKey<Schema.Int>;
-                readonly endedAt: Schema.optionalKey<Schema.Int>;
-                readonly duration: Schema.optionalKey<Schema.Int>;
-                readonly title: Schema.optionalKey<Schema.Int>;
-                readonly artist: Schema.optionalKey<Schema.Int>;
-                readonly album: Schema.optionalKey<Schema.Int>;
-                readonly label: Schema.optionalKey<Schema.Int>;
-                readonly isrc: Schema.optionalKey<Schema.Int>;
-                readonly iswc: Schema.optionalKey<Schema.Int>;
-                readonly composer: Schema.optionalKey<Schema.Int>;
-                readonly spotifyId: Schema.optionalKey<Schema.Int>;
-                readonly show: Schema.optionalKey<Schema.Int>;
-                readonly listeners: Schema.optionalKey<Schema.Int>;
-            }>;
-            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
-            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
-        }>;
-        readonly keepLines: Schema.$Array<Schema.Int>;
-        readonly playsWritten: Schema.Int;
-        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
-        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
-    }>;
     readonly header: Schema.$Array<Schema.String>;
     readonly rows: Schema.Int;
     readonly proposals: Schema.$Array<Schema.Struct<{
@@ -10046,6 +10044,41 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly refused: Schema.Int;
     readonly plays: Schema.Int;
     readonly playsWithoutIsrc: Schema.Int;
+    readonly historyImport: Schema.Struct<{
+        readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+        readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly id: Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>;
+        readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+        readonly filename: Schema.NonEmptyString;
+        readonly bodyKey: Schema.refine<import("../../types/src/index.js").ObjectKey, Schema.NonEmptyString>;
+        readonly status: Schema.Literals<readonly ["review", "applying", "applied", "undoing", "undone"]>;
+        readonly mapping: Schema.Struct<{
+            readonly columns: Schema.Struct<{
+                readonly startedAt: Schema.optionalKey<Schema.Int>;
+                readonly endedAt: Schema.optionalKey<Schema.Int>;
+                readonly duration: Schema.optionalKey<Schema.Int>;
+                readonly title: Schema.optionalKey<Schema.Int>;
+                readonly artist: Schema.optionalKey<Schema.Int>;
+                readonly album: Schema.optionalKey<Schema.Int>;
+                readonly label: Schema.optionalKey<Schema.Int>;
+                readonly isrc: Schema.optionalKey<Schema.Int>;
+                readonly iswc: Schema.optionalKey<Schema.Int>;
+                readonly composer: Schema.optionalKey<Schema.Int>;
+                readonly spotifyId: Schema.optionalKey<Schema.Int>;
+                readonly show: Schema.optionalKey<Schema.Int>;
+                readonly listeners: Schema.optionalKey<Schema.Int>;
+            }>;
+            readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
+            readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        }>;
+        readonly keepLines: Schema.$Array<Schema.Int>;
+        readonly playsWritten: Schema.Int;
+        readonly playsPlanned: Schema.optionalKey<Schema.NullishOr<Schema.Int>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["unanswered", "stopped"]>>>;
+        readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+        readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -12951,10 +12984,22 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: string;
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
     readonly _tag: "Unauthorized";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"filingCheck", "GET", "/api/v1/reports/submissions/:submissionId/check", Schema.toCodecStringTree<Schema.Struct<{
+    submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
+}>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
+    readonly stale: Schema.Boolean;
+}>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
+    readonly _tag: "BadRequest";
+    readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
+    readonly _tag: "Forbidden";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
+    readonly _tag: "NotFound";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
+    readonly _tag: "Unauthorized";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"filingPreview", "GET", "/api/v1/reports/submissions/:submissionId/preview", Schema.toCodecStringTree<Schema.Struct<{
     submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
 }>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
-    readonly submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
     readonly filename: Schema.NonEmptyString;
     readonly rowCount: Schema.Int;
     readonly totals: Schema.Struct<{
@@ -12970,6 +13015,16 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly playsWithUnknownAudience: Schema.Int;
     }>;
     readonly listenerHours: Schema.Finite;
+    readonly columns: Schema.$Array<Schema.Struct<{
+        readonly name: Schema.String;
+        readonly field: Schema.NullOr<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"]>>;
+        readonly constant: Schema.NullOr<Schema.String>;
+    }>>;
+    readonly missing: Schema.$Array<Schema.Struct<{
+        readonly field: Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>;
+        readonly rows: Schema.Int;
+    }>>;
+    readonly submissionId: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltySubmission>, Schema.String>;
     readonly transport: Schema.Literals<readonly ["email", "sftp", "browser"]>;
     readonly mail: Schema.NullOr<Schema.Struct<{
         readonly to: Schema.refine<import("../../types/src/index.js").Email, Schema.String>;
@@ -12978,7 +13033,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly text: Schema.String;
     }>>;
     readonly problem: Schema.NullOr<Schema.String>;
-    readonly stale: Schema.Boolean;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -12993,28 +13047,39 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
     cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
-    q: Schema.optional<Schema.String>;
-    sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+    sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
-    fields: Schema.optional<Schema.refine<readonly ("cells" | "line")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+    fields: Schema.optional<Schema.refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+    q: Schema.optionalKey<Schema.String>;
+    missing: Schema.optionalKey<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>>;
 }>>, never, never, Schema.toCodecJson<Schema.Union<readonly [Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
         readonly line: Schema.Int;
     } & import("./list-resource.js").OptionalFields<{
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
     readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
-    readonly fields: Schema.$Array<Schema.Literals<readonly ("cells" | "line")[]>>;
+    readonly fields: Schema.$Array<Schema.Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
         readonly line: Schema.Int;
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }>>;
     readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
@@ -13135,6 +13200,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     from: Schema.optional<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>;
     to: Schema.optional<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>;
     span: Schema.optional<Schema.Literals<readonly ["quarter", "month", "half-may"]>>;
+    target: Schema.optional<Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>>;
 }>>, never, never, Schema.toCodecJson<Schema.$Array<Schema.Struct<{
     readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
     readonly from: Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>;

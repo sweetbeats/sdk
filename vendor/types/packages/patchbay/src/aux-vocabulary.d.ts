@@ -5,7 +5,7 @@ import { ROTATION_KEY_PREFIX } from './rotation.js';
 export { ConsoleAuxEntity, ConsoleEventName } from '../../db/src/index.js';
 export declare const ConsoleAuxKey: readonly ['storage', 'health', 'usage', 'listening', 'billedStorage', 'audience', 'plan', 'import', 'listeners'];
 export type ConsoleAuxKey = (typeof ConsoleAuxKey)[number];
-export declare const PlatformAuxEntity: readonly ['station', 'release', 'scheduledUpgrade', 'health', 'tier', 'waitlist', 'subscription', 'alerts', 'alertSettings', 'incidents', 'inboxThread', 'inboxMessage', 'bugReport', 'signupSettings', 'billingState'];
+export declare const PlatformAuxEntity: readonly ['station', 'release', 'scheduledUpgrade', 'health', 'tier', 'waitlist', 'subscription', 'alerts', 'alertSettings', 'incidents', 'inboxThread', 'inboxMessage', 'bugReport', 'signupSettings', 'billingState', 'nonProfitClaim'];
 export type PlatformAuxEntity = (typeof PlatformAuxEntity)[number];
 export declare const DEPLOY_PROGRESS_KEY_PREFIX = "deploy-progress:";
 export type PlatformAuxKey = `${typeof DEPLOY_PROGRESS_KEY_PREFIX}${StationSlug}` | `${typeof PROCESSING_KEY_PREFIX}${StationSlug}` | `${typeof ROTATION_KEY_PREFIX}${StationSlug}`;

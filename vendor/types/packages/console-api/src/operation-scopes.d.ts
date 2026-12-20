@@ -104,6 +104,7 @@ export declare const operationScopes: {
     readonly 'reports.surveys': OperationScope;
     readonly 'reports.submissions': OperationScope;
     readonly 'reports.filingPreview': OperationScope;
+    readonly 'reports.filingCheck': OperationScope;
     readonly 'reports.filingRows': OperationScope;
     readonly 'reports.submitPeriod': OperationScope;
     readonly 'reports.actSubmission': OperationScope;

@@ -675,8 +675,9 @@ export declare const royaltyTargetParams: {
 export declare const royaltySubmissionParams: {
     submissionId: Schema.refine<Uuid<RoyaltySubmission>, Schema.String>;
 };
-export declare const royaltyFilingPreviewSchema: Schema.Struct<{
-    readonly submissionId: Schema.refine<Uuid<RoyaltySubmission>, Schema.String>;
+export declare const FILED_MISSING: readonly ['title', 'artist', 'album', 'label', 'isrc', 'writer'];
+export type FiledMissing = (typeof FILED_MISSING)[number];
+export declare const royaltyFilingSummarySchema: Schema.Struct<{
     readonly filename: Schema.NonEmptyString;
     readonly rowCount: Schema.Int;
     readonly totals: Schema.Struct<{
@@ -692,6 +693,44 @@ export declare const royaltyFilingPreviewSchema: Schema.Struct<{
         readonly playsWithUnknownAudience: Schema.Int;
     }>;
     readonly listenerHours: Schema.Finite;
+    readonly columns: Schema.$Array<Schema.Struct<{
+        readonly name: Schema.String;
+        readonly field: Schema.NullOr<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"]>>;
+        readonly constant: Schema.NullOr<Schema.String>;
+    }>>;
+    readonly missing: Schema.$Array<Schema.Struct<{
+        readonly field: Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>;
+        readonly rows: Schema.Int;
+    }>>;
+}>;
+export interface RoyaltyFilingSummary extends Schema.Struct.Type<typeof royaltyFilingSummarySchema.fields> {
+}
+export declare const royaltyFilingPreviewSchema: Schema.Struct<{
+    readonly filename: Schema.NonEmptyString;
+    readonly rowCount: Schema.Int;
+    readonly totals: Schema.Struct<{
+        readonly recordings: Schema.Int;
+        readonly performances: Schema.Int;
+        readonly listenerPerformances: Schema.Int;
+        readonly playedSeconds: Schema.Int;
+        readonly listenerHours: Schema.Finite;
+        readonly recordingsWithoutIsrc: Schema.Int;
+        readonly performancesWithoutIsrc: Schema.Int;
+        readonly recordingsFixableInLibrary: Schema.Int;
+        readonly performancesWithoutLibraryTrack: Schema.Int;
+        readonly playsWithUnknownAudience: Schema.Int;
+    }>;
+    readonly listenerHours: Schema.Finite;
+    readonly columns: Schema.$Array<Schema.Struct<{
+        readonly name: Schema.String;
+        readonly field: Schema.NullOr<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"]>>;
+        readonly constant: Schema.NullOr<Schema.String>;
+    }>>;
+    readonly missing: Schema.$Array<Schema.Struct<{
+        readonly field: Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>;
+        readonly rows: Schema.Int;
+    }>>;
+    readonly submissionId: Schema.refine<Uuid<RoyaltySubmission>, Schema.String>;
     readonly transport: Schema.Literals<readonly ["email", "sftp", "browser"]>;
     readonly mail: Schema.NullOr<Schema.Struct<{
         readonly to: Schema.refine<Email, Schema.String>;
@@ -700,77 +739,108 @@ export declare const royaltyFilingPreviewSchema: Schema.Struct<{
         readonly text: Schema.String;
     }>>;
     readonly problem: Schema.NullOr<Schema.String>;
-    readonly stale: Schema.Boolean;
 }>;
 export interface RoyaltyFilingPreview extends Schema.Struct.Type<typeof royaltyFilingPreviewSchema.fields> {
 }
+export declare const royaltyFilingCheckSchema: Schema.Struct<{
+    readonly stale: Schema.Boolean;
+}>;
 export declare const royaltyFilingRowsResource: {
     name: string;
     item: Schema.Struct<{
         readonly line: Schema.Int;
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }>;
     key: "id" | "line";
-    sortable: readonly ["line"];
+    sortable: readonly ["line", "title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"];
     relations: {};
-    fields: readonly ("cells" | "line")[];
+    fields: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[];
     full: Schema.Struct<{
         readonly line: Schema.Int;
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }>;
     projected: Schema.Struct<{
         readonly line: Schema.Int;
     } & import("./list-resource.js").OptionalFields<{
-        readonly cells: Schema.$Array<Schema.Struct<{
-            readonly column: Schema.String;
-            readonly value: Schema.String;
-        }>>;
+        readonly title: Schema.String;
+        readonly artist: Schema.String;
+        readonly album: Schema.String;
+        readonly label: Schema.String;
+        readonly isrc: Schema.String;
+        readonly writer: Schema.String;
+        readonly plays: Schema.Int;
+        readonly listeners: Schema.Int;
+        readonly cells: Schema.$Array<Schema.String>;
     }> & import("./list-resource.js").RelationFields<{}>>;
     listQuery: {
-        sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+        sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
-        fields: Schema.optional<Schema.refine<readonly ("cells" | "line")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+        fields: Schema.optional<Schema.refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     };
     extras: {
-        sortable: readonly ["line"];
+        sortable: readonly ["line", "title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"];
         expandable: never[];
-        selectable: readonly ("cells" | "line")[];
+        selectable: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[];
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
         cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
-        sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+        sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
-        fields: Schema.optional<Schema.refine<readonly ("cells" | "line")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+        fields: Schema.optional<Schema.refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     };
     success: Schema.Union<readonly [Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
             readonly line: Schema.Int;
         } & import("./list-resource.js").OptionalFields<{
-            readonly cells: Schema.$Array<Schema.Struct<{
-                readonly column: Schema.String;
-                readonly value: Schema.String;
-            }>>;
+            readonly title: Schema.String;
+            readonly artist: Schema.String;
+            readonly album: Schema.String;
+            readonly label: Schema.String;
+            readonly isrc: Schema.String;
+            readonly writer: Schema.String;
+            readonly plays: Schema.Int;
+            readonly listeners: Schema.Int;
+            readonly cells: Schema.$Array<Schema.String>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
         readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
-        readonly fields: Schema.$Array<Schema.Literals<readonly ("cells" | "line")[]>>;
+        readonly fields: Schema.$Array<Schema.Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
             readonly line: Schema.Int;
-            readonly cells: Schema.$Array<Schema.Struct<{
-                readonly column: Schema.String;
-                readonly value: Schema.String;
-            }>>;
+            readonly title: Schema.String;
+            readonly artist: Schema.String;
+            readonly album: Schema.String;
+            readonly label: Schema.String;
+            readonly isrc: Schema.String;
+            readonly writer: Schema.String;
+            readonly plays: Schema.Int;
+            readonly listeners: Schema.Int;
+            readonly cells: Schema.$Array<Schema.String>;
         }>>;
         readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
     }>]>;
+};
+export declare const royaltyFilingRowsFilterFields: {
+    q: Schema.optionalKey<Schema.String>;
+    missing: Schema.optionalKey<Schema.Literals<readonly ["title", "artist", "album", "label", "isrc", "writer"]>>;
 };
 export declare const royaltyIssueParams: {
     issueId: Schema.refine<Uuid<RoyaltyIssue>, Schema.String>;
@@ -804,6 +874,12 @@ export declare const royaltyIssueActionInputSchema: Schema.Struct<{
     readonly replySubject: Schema.optionalKey<Schema.NonEmptyString>;
     readonly replyBody: Schema.optionalKey<Schema.NonEmptyString>;
 }>;
+export declare const royaltyPreflightQuery: {
+    from: Schema.optional<Schema.refine<CalendarDate, Schema.String>>;
+    to: Schema.optional<Schema.refine<CalendarDate, Schema.String>>;
+    span: Schema.optional<Schema.Literals<readonly ["quarter", "month", "half-may"]>>;
+    target: Schema.optional<Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>>;
+};
 export declare const royaltyPreflightTargetSchema: Schema.Struct<{
     readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
     readonly from: Schema.refine<CalendarDate, Schema.String>;

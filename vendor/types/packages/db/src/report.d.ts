@@ -96,6 +96,8 @@ export declare const royaltyPlayEventSchema: Schema.Struct<{
 }>;
 export interface RoyaltyPlayEvent extends Schema.Struct.Type<typeof royaltyPlayEventSchema.fields> {
 }
+export declare const FiledField: readonly ['title', 'artist', 'album', 'label', 'isrc', 'writer', 'plays', 'listeners'];
+export type FiledField = (typeof FiledField)[number];
 export declare const royaltyTotalsSchema: Schema.Struct<{
     readonly recordings: Schema.Int;
     readonly performances: Schema.Int;

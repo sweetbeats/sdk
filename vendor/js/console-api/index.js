@@ -3,6 +3,7 @@ import {
   ConsoleAuxEntity,
   ConsoleEventName,
   CustomRoleName,
+  FiledField,
   HistoryRole,
   LiveGrantCapability,
   LiveGrantKey,
@@ -83,13 +84,13 @@ import {
   trackUpdateInputSchema,
   webhookDeliverySchema,
   webhookSchema
-} from "../shared/chunk-ZWFIZ64Y.js";
-import "../shared/chunk-WXHCIYGR.js";
+} from "../shared/chunk-GJWRWV7W.js";
+import "../shared/chunk-STG5QUVA.js";
 import {
   PLATFORM_SCRIPTS,
   nonProductionStages
-} from "../shared/chunk-NGMACHLA.js";
-import "../shared/chunk-POEJ6YTL.js";
+} from "../shared/chunk-QBDRDY2J.js";
+import "../shared/chunk-SYSBH3GE.js";
 import {
   ApiToken,
   Email,
@@ -107,7 +108,7 @@ import {
   strongEntries,
   strongFromEntries,
   strongKeys
-} from "../shared/chunk-6FPMKCD7.js";
+} from "../shared/chunk-7CEFB4RL.js";
 
 // packages/patchbay/src/aux-vocabulary.ts
 import { Schema as Schema3 } from "effect";
@@ -158,7 +159,8 @@ var PlatformAuxEntity = [
   "inboxMessage",
   "bugReport",
   "signupSettings",
-  "billingState"
+  "billingState",
+  "nonProfitClaim"
 ];
 var DEPLOY_PROGRESS_KEY_PREFIX = "deploy-progress:";
 var oneOf = (list) => (value) => list.some((word) => word === value);
@@ -920,35 +922,64 @@ var royaltyTargetParams = {
 var royaltySubmissionParams = {
   submissionId: Uuid()
 };
-var royaltyFilingPreviewSchema = Schema12.Struct({
-  submissionId: Uuid(),
+var FILED_MISSING = ["title", "artist", "album", "label", "isrc", "writer"];
+var royaltyFilingSummarySchema = Schema12.Struct({
   filename: Schema12.NonEmptyString,
-  // The file's rows, listed by the preview's own rows endpoint.
+  // The file's rows, listed by the filing's own rows endpoint.
   rowCount: Schema12.Int,
   totals: royaltyTotalsSchema,
   listenerHours: Schema12.Finite,
+  // The file's columns in order, under the body's own names. `field` is the key
+  // a list of the rows sorts by, where it has one. `constant` is the value every
+  // row holds, where they all hold one.
+  columns: Schema12.Array(
+    Schema12.Struct({
+      name: Schema12.String,
+      field: Schema12.NullOr(Schema12.Literals(FiledField)),
+      constant: Schema12.NullOr(Schema12.String)
+    })
+  ),
+  // How many rows have nothing in a field the file has a column for.
+  missing: Schema12.Array(Schema12.Struct({ field: Schema12.Literals(FILED_MISSING), rows: Schema12.Int }))
+});
+var royaltyFilingPreviewSchema = Schema12.Struct({
+  submissionId: Uuid(),
+  ...royaltyFilingSummarySchema.fields,
   transport: Schema12.Literals(RoyaltyTransport),
   // The email the file is attached to. Null when the filing goes another way.
   mail: Schema12.NullOr(
     Schema12.Struct({ to: Email, replyTo: Email, subject: Schema12.String, text: Schema12.String })
   ),
   // Why approving would send nothing: no address, one off the body's domains,
-  // or no portal login.
-  problem: Schema12.NullOr(Schema12.String),
-  // The log or the filing settings have changed since the file was made, so it
-  // has to be prepared again before it can be approved.
-  stale: Schema12.Boolean
+  // no portal login, or an import still running.
+  problem: Schema12.NullOr(Schema12.String)
 });
+var royaltyFilingCheckSchema = Schema12.Struct({ stale: Schema12.Boolean });
+var FiledText = Schema12.String;
 var royaltyFilingRowsResource = keyedListResource({
   name: "RoyaltyFilingRow",
   item: Schema12.Struct({
+    // The row's line in the file.
     line: Schema12.Int.check(Schema12.isGreaterThanOrEqualTo(1)),
-    cells: Schema12.Array(Schema12.Struct({ column: Schema12.String, value: Schema12.String }))
+    title: FiledText,
+    artist: FiledText,
+    album: FiledText,
+    label: FiledText,
+    isrc: FiledText,
+    writer: FiledText,
+    plays: Schema12.Int,
+    listeners: Schema12.Int,
+    // The whole line, in the order of the preview's `columns`.
+    cells: Schema12.Array(Schema12.String)
   }),
   key: "line",
-  sortable: ["line"],
+  sortable: ["line", ...FiledField],
   relations: {}
 });
+var royaltyFilingRowsFilterFields = {
+  q: Schema12.optionalKey(Schema12.String),
+  missing: Schema12.optionalKey(Schema12.Literals(FILED_MISSING))
+};
 var royaltyIssueParams = {
   issueId: Uuid()
 };
@@ -978,6 +1009,10 @@ var royaltyIssueActionInputSchema = Schema12.Struct({
   replySubject: Schema12.optionalKey(Schema12.NonEmptyString),
   replyBody: Schema12.optionalKey(Schema12.NonEmptyString)
 });
+var royaltyPreflightQuery = {
+  ...reportPeriodQuery,
+  target: Schema12.optional(Schema12.Literals(RoyaltyTarget))
+};
 var royaltyPreflightTargetSchema = Schema12.Struct({
   target: Schema12.Literals(RoyaltyTarget),
   from: CalendarDate,
@@ -2052,7 +2087,7 @@ var en_default = {
   },
   "reports.preflight": {
     summary: "Check multi-PRO pre-flight readiness",
-    description: "Runs format-specific validation for SoundExchange, BMI, ASCAP and SESAC over the selected date range (or each PRO's default completed period) without filing."
+    description: "Runs format-specific validation for SoundExchange, BMI, ASCAP and SESAC over the selected date range (or each PRO's default completed period) without filing. Pass `target` to check one body and answer its row alone."
   },
   "reports.dataGaps": {
     summary: "List days missing from the airplay log",
@@ -2136,11 +2171,15 @@ var en_default = {
   },
   "reports.filingPreview": {
     summary: "Preview a royalty filing",
-    description: "Answers what approving a submission would send: the file's name, totals and row count, and the email it is attached to when the channel is email. `stale` means the log or the filing settings changed after the file was made. Sends nothing."
+    description: "Answers what approving a submission would send: the file's name, totals, row count and columns, how many rows lack a field, and the email it is attached to when the channel is email. Saved when the file was prepared. Sends nothing."
+  },
+  "reports.filingCheck": {
+    summary: "Check a royalty filing against the log",
+    description: "Makes the period's report again and compares it with the prepared file. `stale` means the log or the filing settings changed after the file was made, and the file has to be prepared again before it can be approved."
   },
   "reports.filingRows": {
     summary: "List the rows of a royalty filing",
-    description: "Returns the rows of a submission's archived file, each cell named by its column. Read from the file itself."
+    description: "Returns the rows of a submission's prepared file. `cells` is the whole row in the order of the preview's `columns`. `q` searches every text field, and `missing` keeps the rows with nothing in one field."
   },
   "reports.submitPeriod": {
     summary: "Submit a royalty report period",
@@ -2471,6 +2510,7 @@ var operationScopes = {
   "reports.surveys": scope({ reports: ["file"] }),
   "reports.submissions": anyOf2({ reports: ["export"] }, { reports: ["file"] }),
   "reports.filingPreview": anyOf2({ reports: ["export"] }, { reports: ["file"] }),
+  "reports.filingCheck": anyOf2({ reports: ["export"] }, { reports: ["file"] }),
   "reports.filingRows": anyOf2({ reports: ["export"] }, { reports: ["file"] }),
   "reports.submitPeriod": scope({ reports: ["file"], plays: ["view"] }),
   "reports.actSubmission": scope({ reports: ["file"] }),
@@ -2932,8 +2972,7 @@ var historyGapsResource = keyedListResource({
   sortable: ["from"],
   relations: {}
 });
-var historyReviewSchema = Schema25.Struct({
-  historyImport: historyImportSchema,
+var historyReviewSummarySchema = Schema25.Struct({
   header: Schema25.Array(Schema25.String),
   rows: Schema25.Int,
   proposals: Schema25.Array(
@@ -2954,6 +2993,10 @@ var historyReviewSchema = Schema25.Struct({
   refused: Count,
   plays: Schema25.Int,
   playsWithoutIsrc: Schema25.Int
+});
+var historyReviewSchema = Schema25.Struct({
+  historyImport: historyImportSchema,
+  ...historyReviewSummarySchema.fields
 });
 var params = { historyImportId: Uuid() };
 var historyImportsResource = listResource({
@@ -4607,7 +4650,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
 ).add(
   documented(
     HttpApiEndpoint10.get("preflight", "/reports/preflight", {
-      query: reportPeriodQuery,
+      query: royaltyPreflightQuery,
       success: Schema31.Array(royaltyPreflightTargetSchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
     }),
@@ -4779,9 +4822,18 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
+    HttpApiEndpoint10.get("filingCheck", "/reports/submissions/:submissionId/check", {
+      params: royaltySubmissionParams,
+      success: royaltyFilingCheckSchema,
+      error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
+    }),
+    "reports.filingCheck"
+  )
+).add(
+  documented(
     HttpApiEndpoint10.get("filingRows", "/reports/submissions/:submissionId/rows", {
       params: royaltySubmissionParams,
-      query: royaltyFilingRowsResource.query,
+      query: { ...royaltyFilingRowsResource.query, ...royaltyFilingRowsFilterFields },
       success: royaltyFilingRowsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
     }),

@@ -119,7 +119,9 @@ var isNonNil = (x) => !isNil(x);
 // packages/types/src/time.ts
 import { Schema as Schema2, SchemaGetter as SchemaGetter2 } from "effect";
 import { parseISO } from "date-fns";
-var isTimestamp = (s) => !Number.isNaN(parseISO(s).getTime());
+var WRITTEN = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|1\d|2[0-8])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\.\d{3}Z$/u;
+var epochMsOf = (iso) => WRITTEN.test(iso) ? Date.parse(iso) : parseISO(iso).getTime();
+var isTimestamp = (s) => !Number.isNaN(epochMsOf(s));
 var Timestamp = Schema2.String.pipe(Schema2.refine(isTimestamp)).annotate({
   expected: "an ISO 8601 instant"
 });
@@ -129,9 +131,10 @@ var TimestampFromDate = Schema2.Date.pipe(
     encode: SchemaGetter2.transform((date) => timestamp(date))
   })
 );
-var timestamp = (date) => Schema2.decodeUnknownSync(Timestamp)(date.toISOString());
+var decodeTimestamp = Schema2.decodeUnknownSync(Timestamp);
+var timestamp = (date) => decodeTimestamp(date.toISOString());
 var now = () => timestamp(/* @__PURE__ */ new Date());
-var toEpochMs = (t) => parseISO(t).getTime();
+var toEpochMs = (t) => epochMsOf(t);
 
 // packages/types/src/uuid.ts
 import { Schema as Schema3 } from "effect";
