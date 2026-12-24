@@ -16,7 +16,7 @@ import { Option, Schema } from 'effect';
 // is one request that gives up after `REFRESH_TIMEOUT_MS`, well inside that, so
 // a live holder is never judged stale.
 
-export const LOCK_STALE_MS = 15_000;
+const LOCK_STALE_MS = 15_000;
 export const LOCK_WAIT_MS = 20_000;
 export const REFRESH_TIMEOUT_MS = 10_000;
 const POLL_MS = 100;

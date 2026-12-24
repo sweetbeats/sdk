@@ -4,7 +4,7 @@ import { Option, Schema } from 'effect';
 import isNil from 'lodash/isNil.js';
 
 // The slice of the SDK's event feed this reads.
-export type FeedEvent = { readonly name: string; readonly data: unknown };
+type FeedEvent = { readonly name: string; readonly data: unknown };
 export type Feed = AsyncIterable<FeedEvent> & { readonly close: () => void };
 
 export type TrackStatus = { readonly ready: boolean; readonly error: string | null };

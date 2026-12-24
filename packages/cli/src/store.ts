@@ -21,8 +21,8 @@ export type StorePort = {
   readonly write: (file: StoreFile, text: string) => Promise<void>;
   readonly describe: (file: StoreFile) => string;
   // The lock beside the files, for a read-modify-write that must not interleave
-  // with another process's (`lock.ts`). A port that has none, a test's, runs
-  // the work unlocked.
+  // with another process's (`lock.ts`). A port that has none runs the work
+  // unlocked.
   readonly lock?: LockPort;
 };
 

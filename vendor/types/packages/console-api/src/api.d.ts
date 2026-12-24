@@ -371,7 +371,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly clientSecret: Schema.refine<import("../../types/src/index.js").Secret<"oauthClientSecret">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -464,7 +464,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -510,7 +510,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -722,7 +722,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -822,7 +822,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly plays: Schema.Int;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -970,7 +970,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly actorKind: Schema.Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
         readonly actorId: Schema.NullOr<Schema.String>;
         readonly actorLabel: Schema.NullOr<Schema.String>;
-        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
+        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
         readonly subjectType: Schema.NullOr<Schema.String>;
         readonly subjectId: Schema.NullOr<Schema.String>;
         readonly detail: Schema.Unknown;
@@ -986,7 +986,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly actorKind: Schema.Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
         readonly actorId: Schema.NullOr<Schema.String>;
         readonly actorLabel: Schema.NullOr<Schema.String>;
-        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
+        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
         readonly subjectType: Schema.NullOr<Schema.String>;
         readonly subjectId: Schema.NullOr<Schema.String>;
         readonly detail: Schema.Unknown;
@@ -1068,7 +1068,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -1447,7 +1447,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -1592,7 +1592,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -1728,7 +1728,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly completedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -2155,7 +2155,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly tags: Schema.$Array<Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -2220,7 +2220,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly tags: Schema.$Array<Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -2549,7 +2549,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -3789,7 +3789,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly historyImportId: Schema.optionalKey<Schema.NullishOr<Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -4375,7 +4375,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -4450,6 +4450,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -4714,6 +4715,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -4846,6 +4848,41 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
+    readonly _tag: "Forbidden";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
+    readonly _tag: "NotFound";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").StationReadOnly, {
+    readonly _tag: "StationReadOnly";
+    readonly reason: string;
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
+    readonly _tag: "Unauthorized";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"removeTargetCredential", "DELETE", "/api/v1/reports/targets/:target/credentials/:field", Schema.toCodecStringTree<Schema.Struct<{
+    target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
+    field: Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>;
+}>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
+    readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+    readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+    readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    readonly id: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltyTargetConfig>, Schema.String>;
+    readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+    readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
+    readonly enabled: Schema.Boolean;
+    readonly transport: Schema.Literals<readonly ["email", "sftp", "browser"]>;
+    readonly transmissionCategory: Schema.Literals<readonly ["A", "B", "C", "H", "I", "J", "K"]>;
+    readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly destinationEmail: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Email, Schema.String>>>;
+    readonly sftpHost: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly sftpPort: Schema.Int;
+    readonly sftpPath: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly sftpHostKeyFingerprint: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").SshHostKeyFingerprint, Schema.String>, Schema.String, never, never>>>;
+    readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
+    readonly requireApproval: Schema.Boolean;
+    readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
+    readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    readonly hasSessionState: Schema.Boolean;
+    readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+}>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
     readonly _tag: "NotFound";
@@ -5044,7 +5081,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -5094,7 +5131,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly finishedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -5220,6 +5257,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -5315,6 +5353,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -5350,8 +5389,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
     readonly priority: Schema.optionalKey<Schema.Int>;
@@ -5382,8 +5419,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     }>;
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
-    }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
@@ -5420,8 +5455,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
         readonly priority: Schema.optionalKey<Schema.Int>;
@@ -5431,14 +5464,14 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
 }>>, never, Schema.toCodecJson<Schema.Struct<{
     readonly decisions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<import("../../db/src/index.js").RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"track">;
         readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
     }>, Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<import("../../db/src/index.js").RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"recording">;
@@ -5493,8 +5526,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
@@ -5528,8 +5559,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }>>;
@@ -5562,7 +5591,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -5581,7 +5609,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -5600,7 +5627,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -5622,7 +5648,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -5640,7 +5665,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -5658,7 +5682,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -5688,15 +5711,12 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: string;
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
     readonly _tag: "Unauthorized";
-}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"restore", "POST", "/api/v1/retention/trash/:kind/:itemId/restore", Schema.toCodecStringTree<Schema.Union<readonly [Schema.Struct<{
-    readonly kind: Schema.Literal<"track">;
-    readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
-}>, Schema.Struct<{
-    readonly kind: Schema.Literal<"recording">;
-    readonly itemId: Schema.refine<Uuid<import("../../db/src/index.js").Tape>, Schema.String>;
-}>]>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"restore", "POST", "/api/v1/retention/trash/:kind/:itemId/restore", Schema.toCodecStringTree<Schema.Struct<{
+    readonly kind: Schema.Literals<readonly ["track", "recording"]>;
+    readonly itemId: Schema.refine<Uuid<import("../../db/src/index.js").Tape | Track>, Schema.String>;
+}>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -5781,8 +5801,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly action: Schema.optionalKey<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>>;
     readonly priority: Schema.optionalKey<Schema.optionalKey<Schema.Int>>;
@@ -5814,8 +5832,6 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
@@ -5823,7 +5839,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -5844,7 +5860,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly permissions: Schema.$Record<Schema.String, Schema.$Array<Schema.String>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -5905,7 +5921,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     roleId: Schema.refine<ExternalId<"authRole">, Schema.NonEmptyString>;
 }>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -5927,7 +5943,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly permissions: Schema.$Record<Schema.String, Schema.$Array<Schema.String>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -6868,7 +6884,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly password: Schema.refine<import("../../types/src/index.js").Secret<"sourceKey">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -7766,7 +7782,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     }>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -7841,7 +7857,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly plaintext: Schema.refine<import("../../types/src/index.js").Secret<"apiToken">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -7886,7 +7902,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly plaintext: Schema.refine<import("../../types/src/index.js").Secret<"apiToken">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8008,7 +8024,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly createdBy: Schema.optionalKey<Schema.NullishOr<Schema.refine<MemberId, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8242,7 +8258,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8273,7 +8289,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly secret: Schema.refine<import("../../types/src/index.js").Secret<"webhookSecret">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8512,7 +8528,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
     readonly disabledAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8769,7 +8785,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly clientSecret: Schema.refine<import("../../types/src/index.js").Secret<"oauthClientSecret">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8862,7 +8878,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -8908,7 +8924,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -9120,7 +9136,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -9220,7 +9236,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly plays: Schema.Int;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -9368,7 +9384,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly actorKind: Schema.Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
         readonly actorId: Schema.NullOr<Schema.String>;
         readonly actorLabel: Schema.NullOr<Schema.String>;
-        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
+        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
         readonly subjectType: Schema.NullOr<Schema.String>;
         readonly subjectId: Schema.NullOr<Schema.String>;
         readonly detail: Schema.Unknown;
@@ -9384,7 +9400,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly actorKind: Schema.Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
         readonly actorId: Schema.NullOr<Schema.String>;
         readonly actorLabel: Schema.NullOr<Schema.String>;
-        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
+        readonly kind: Schema.Union<readonly [Schema.Union<readonly [Schema.Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, Schema.TemplateLiteral<readonly [Schema.Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", Schema.Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, Schema.refine<import("../../db/src/index.js").UnrecognisedAuditKind, Schema.String>]>;
         readonly subjectType: Schema.NullOr<Schema.String>;
         readonly subjectId: Schema.NullOr<Schema.String>;
         readonly detail: Schema.Unknown;
@@ -9466,7 +9482,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -9845,7 +9861,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -9990,7 +10006,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     }>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -10126,7 +10142,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly completedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -10553,7 +10569,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly tags: Schema.$Array<Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -10618,7 +10634,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly tags: Schema.$Array<Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -10947,7 +10963,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -12187,7 +12203,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly historyImportId: Schema.optionalKey<Schema.NullishOr<Schema.refine<Uuid<import("../../db/src/index.js").HistoryImport>, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -12773,7 +12789,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -12848,6 +12864,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -13112,6 +13129,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -13244,6 +13262,41 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
+    readonly _tag: "Forbidden";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
+    readonly _tag: "NotFound";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").StationReadOnly, {
+    readonly _tag: "StationReadOnly";
+    readonly reason: string;
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
+    readonly _tag: "Unauthorized";
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"removeTargetCredential", "DELETE", "/api/v1/reports/targets/:target/credentials/:field", Schema.toCodecStringTree<Schema.Struct<{
+    target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
+    field: Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>;
+}>>, never, never, never, Schema.toCodecJson<Schema.Struct<{
+    readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+    readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
+    readonly deletedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    readonly id: Schema.refine<Uuid<import("../../db/src/index.js").RoyaltyTargetConfig>, Schema.String>;
+    readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
+    readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
+    readonly enabled: Schema.Boolean;
+    readonly transport: Schema.Literals<readonly ["email", "sftp", "browser"]>;
+    readonly transmissionCategory: Schema.Literals<readonly ["A", "B", "C", "H", "I", "J", "K"]>;
+    readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly destinationEmail: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Email, Schema.String>>>;
+    readonly sftpHost: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly sftpPort: Schema.Int;
+    readonly sftpPath: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly sftpHostKeyFingerprint: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").SshHostKeyFingerprint, Schema.String>, Schema.String, never, never>>>;
+    readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
+    readonly requireApproval: Schema.Boolean;
+    readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
+    readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+    readonly hasSessionState: Schema.Boolean;
+    readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
+}>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
     readonly _tag: "NotFound";
@@ -13442,7 +13495,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -13492,7 +13545,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly finishedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -13618,6 +13671,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -13713,6 +13767,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
@@ -13748,8 +13803,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
     readonly priority: Schema.optionalKey<Schema.Int>;
@@ -13780,8 +13833,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     }>;
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
-    }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
@@ -13818,8 +13869,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
         readonly priority: Schema.optionalKey<Schema.Int>;
@@ -13829,14 +13878,14 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
 }>>, never, Schema.toCodecJson<Schema.Struct<{
     readonly decisions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<import("../../db/src/index.js").RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"track">;
         readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
     }>, Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<import("../../db/src/index.js").RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"recording">;
@@ -13891,8 +13940,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
@@ -13926,8 +13973,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }>>;
@@ -13960,7 +14005,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -13979,7 +14023,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -13998,7 +14041,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -14020,7 +14062,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -14038,7 +14079,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -14056,7 +14096,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -14086,15 +14125,12 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: string;
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
     readonly _tag: "Unauthorized";
-}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"restore", "POST", "/api/v1/retention/trash/:kind/:itemId/restore", Schema.toCodecStringTree<Schema.Union<readonly [Schema.Struct<{
-    readonly kind: Schema.Literal<"track">;
-    readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
-}>, Schema.Struct<{
-    readonly kind: Schema.Literal<"recording">;
-    readonly itemId: Schema.refine<Uuid<import("../../db/src/index.js").Tape>, Schema.String>;
-}>]>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"restore", "POST", "/api/v1/retention/trash/:kind/:itemId/restore", Schema.toCodecStringTree<Schema.Struct<{
+    readonly kind: Schema.Literals<readonly ["track", "recording"]>;
+    readonly itemId: Schema.refine<Uuid<import("../../db/src/index.js").Tape | Track>, Schema.String>;
+}>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -14179,8 +14215,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly action: Schema.optionalKey<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>>;
     readonly priority: Schema.optionalKey<Schema.optionalKey<Schema.Int>>;
@@ -14212,8 +14246,6 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
@@ -14221,7 +14253,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -14242,7 +14274,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly permissions: Schema.$Record<Schema.String, Schema.$Array<Schema.String>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -14303,7 +14335,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     roleId: Schema.refine<ExternalId<"authRole">, Schema.NonEmptyString>;
 }>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -14325,7 +14357,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly permissions: Schema.$Record<Schema.String, Schema.$Array<Schema.String>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -15266,7 +15298,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly password: Schema.refine<import("../../types/src/index.js").Secret<"sourceKey">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16164,7 +16196,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     }>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16239,7 +16271,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly plaintext: Schema.refine<import("../../types/src/index.js").Secret<"apiToken">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16284,7 +16316,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly plaintext: Schema.refine<import("../../types/src/index.js").Secret<"apiToken">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16406,7 +16438,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly createdBy: Schema.optionalKey<Schema.NullishOr<Schema.refine<MemberId, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16640,7 +16672,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16671,7 +16703,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly secret: Schema.refine<import("../../types/src/index.js").Secret<"webhookSecret">, Schema.NonEmptyString>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -16910,7 +16942,7 @@ export declare const ConsoleApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApi
     readonly disabledAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {

@@ -45,6 +45,15 @@ var createAuxSubscriber = (options) => {
   };
   const known = (entity) => options.vocabulary.isEntity(entity) ? entity : void 0;
   const { appliers, watermarks } = options;
+  const parked = /* @__PURE__ */ new Map();
+  const resume = (entity) => {
+    const watermark = parked.get(entity);
+    parked.delete(entity);
+    if (state.stopped || isNil(watermark)) {
+      return Promise.resolve();
+    }
+    return applyKnown(entity, watermark);
+  };
   const settleAbsentEntities = async (present) => {
     if (isNil(appliers) || isNil(watermarks)) {
       return;
@@ -53,18 +62,24 @@ var createAuxSubscriber = (options) => {
       strongKeys(appliers).filter((entity) => !present.has(entity) && isNil(watermarks.read(entity))).map((entity) => watermarks.write({ entity, watermark: BEFORE_EVERYTHING }))
     );
   };
-  const applyEntity = async (mark) => {
-    const entity = known(mark.entity);
-    const { watermark } = mark;
-    if (isNil(entity) || isNil(watermarks)) {
-      return;
-    }
+  const applyKnown = async (entity, watermark) => {
     const applier = appliers?.[entity];
-    if (isNil(applier)) {
+    if (isNil(applier) || isNil(watermarks)) {
       return;
     }
     const since = watermarks.read(entity) ?? BEFORE_EVERYTHING;
     if (watermark <= since) {
+      return;
+    }
+    const newest = parked.get(entity);
+    if (isNonNil(newest)) {
+      parked.set(entity, watermark > newest ? watermark : newest);
+      return;
+    }
+    const readiness = options.ready?.(entity);
+    if (isNonNil(readiness)) {
+      parked.set(entity, watermark);
+      void readiness.then(() => resume(entity));
       return;
     }
     const reached = await applier(since);
@@ -72,6 +87,13 @@ var createAuxSubscriber = (options) => {
       entity,
       watermark: markAfter(reached, watermark)
     });
+  };
+  const applyEntity = async (mark) => {
+    const entity = known(mark.entity);
+    if (isNil(entity)) {
+      return;
+    }
+    await applyKnown(entity, mark.watermark);
   };
   const snapshot = async (mark) => {
     const entity = known(mark.entity);
@@ -168,6 +190,7 @@ var createAuxSubscriber = (options) => {
   connect();
   return () => {
     state.stopped = true;
+    parked.clear();
     stopPing(state);
     if (isNonNil(state.reconnectTimer)) {
       clearTimeout(state.reconnectTimer);

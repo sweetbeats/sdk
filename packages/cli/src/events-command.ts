@@ -26,7 +26,7 @@ const summaryOf = (data: unknown): string => {
   return text.length > SUMMARY_WIDTH ? `${text.slice(0, SUMMARY_WIDTH - 1)}…` : text;
 };
 
-export const eventLine = (event: Pick<SweetBeatsEvent, 'at' | 'name' | 'data'>): string =>
+const eventLine = (event: Pick<SweetBeatsEvent, 'at' | 'name' | 'data'>): string =>
   `${event.at}  ${event.name.padEnd(NAME_WIDTH)}  ${summaryOf(event.data)}`.trimEnd();
 
 export const eventsTailCommand: Command = {

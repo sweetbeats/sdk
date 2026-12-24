@@ -32,6 +32,7 @@ export type SubscriberOptions<V extends AuxVocabulary> = {
     readonly appliers?: Readonly<Partial<Record<V['entity'], ApplyDelta>>> | undefined;
     readonly vocabulary: AuxVocabularyGuards<V>;
     readonly watermarks?: Watermarks<V['entity']> | undefined;
+    readonly ready?: ((entity: V['entity']) => Promise<void> | undefined) | undefined;
     readonly values?: Readonly<Partial<Record<V['key'], (value: unknown) => void>>> | undefined;
     readonly valuePrefixes?: Readonly<Record<string, (key: V['key'], value: unknown) => void>> | undefined;
     readonly onSnapshot?: (() => void) | undefined;

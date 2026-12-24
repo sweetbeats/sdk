@@ -19,7 +19,6 @@ export declare const PLATFORM_NAMES: {
     readonly bounce: 'bounce';
     readonly noise: 'noise';
     readonly preamp: 'preamp';
-    readonly grpcProbe: 'grpc-beta-probe';
     readonly registry: 'registry';
     readonly noiseDatabase: 'noise';
     readonly releaseReaper: 'release-reaper';

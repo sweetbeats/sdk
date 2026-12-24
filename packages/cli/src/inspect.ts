@@ -28,7 +28,7 @@ const decodeIsrc = Schema.decodeUnknownOption(Isrc);
 // Throws with the reason when the duration cannot be measured, because a track
 // cannot be registered without one.
 export const inspectBytes = (name: string, bytes: Uint8Array): Inspection => {
-  const measured = measure(name, bytes);
+  const measured = measure(bytes);
   if (typeof measured === 'string') {
     throw new Error(measured);
   }

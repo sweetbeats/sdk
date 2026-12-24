@@ -43,7 +43,7 @@ const aliased = (operations: readonly Operation[]): readonly Command[] =>
     return isNil(op) ? [] : [contractCommand(op, alias.words, sugarsOf(op.group, op.name))];
   });
 
-export const operations = (): readonly Operation[] => walkContract(sugarFlagsOf);
+const operations = (): readonly Operation[] => walkContract(sugarFlagsOf);
 
 export const buildCommands = (): readonly Command[] => {
   const ops = operations();

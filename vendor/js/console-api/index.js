@@ -12,6 +12,7 @@ import {
   PlaysBound,
   ReportSpan,
   RoleName,
+  RoyaltyCredentialField,
   RoyaltyExportFormat,
   RoyaltyTarget,
   RoyaltyTransport,
@@ -84,7 +85,7 @@ import {
   trackUpdateInputSchema,
   webhookDeliverySchema,
   webhookSchema
-} from "../shared/chunk-GJWRWV7W.js";
+} from "../shared/chunk-H3SDCSBH.js";
 import "../shared/chunk-STG5QUVA.js";
 import {
   PLATFORM_SCRIPTS,
@@ -254,7 +255,7 @@ var entitlementDefinitions = {
   // bound together (`archiveBytes` is the other one) — issue#278. This is the
   // built-in retention rule every station's rule list ends on and cannot
   // remove: a recording older than the bound is deleted once nothing else
-  // has already archived or deleted it. Unbounded means no built-in rule at
+  // has already deleted it. Unbounded means no built-in rule at
   // all, which is what a plan with no opinion here already means today.
   archiveRetentionDays: {
     unit: "days",
@@ -307,7 +308,7 @@ var decodeStationPlan = Schema5.decodeUnknownResult(stationPlanSchema);
 import { Schema as Schema7 } from "effect";
 
 // packages/console-api/src/problem.ts
-import { Schema as Schema6, SchemaGetter } from "effect";
+import { Effect, Schema as Schema6, SchemaGetter } from "effect";
 import { HttpApiSchema } from "effect/unstable/httpapi";
 var PROBLEM_BASE = "https://dev.sweetbeats.studio/problems/";
 var problemDocumentSchema = Schema6.Record(Schema6.String, Schema6.Unknown);
@@ -318,9 +319,14 @@ var problemError = (errorSchema, status, title) => errorSchema.pipe(
     // app's derived `HttpApiClient`, decoding a response): round-trip the
     // problem document through the class's own schema so extra RFC 9457
     // members are dropped and the class's own fields (`_tag` included)
-    // survive.
-    decode: SchemaGetter.transform(
-      (document) => Schema6.encodeUnknownSync(errorSchema)(Schema6.decodeUnknownSync(errorSchema)(document))
+    // survive. A document of another class is a failure and never a throw:
+    // where two errors share a status the client tries each in turn, and a
+    // throw ends that search at the first.
+    decode: SchemaGetter.transformOrFail(
+      (document) => Schema6.decodeUnknownEffect(errorSchema)(document).pipe(
+        Effect.flatMap(Schema6.encodeEffect(errorSchema)),
+        Effect.mapError((error) => error.issue)
+      )
     ),
     // Runs when answering a request: the class's own encoded shape,
     // spread onto the five RFC 9457 members.
@@ -381,6 +387,9 @@ var ConflictReason = [
   // A rotation named a token past its expiry. Rotating mints a successor with
   // the predecessor's own expiry, so there is nothing valid to inherit.
   "tokenExpired",
+  // A rotation named a token a live successor already stands in for. A second
+  // successor would stop working with the grace hour the first one began.
+  "tokenAlreadyRotated",
   // An `Idempotency-Key` replayed against an endpoint that mints a secret. The
   // secret was shown once, to the first request; the replay cannot repeat it.
   "secretAlreadyIssued",
@@ -918,6 +927,10 @@ var reportDeliveriesSinceQuery = { since: Schema12.optionalKey(sinceMark) };
 var royaltySinceQuery = { since: Schema12.optionalKey(sinceMark) };
 var royaltyTargetParams = {
   target: Schema12.Literals(RoyaltyTarget)
+};
+var royaltyCredentialParams = {
+  ...royaltyTargetParams,
+  field: Schema12.Literals(RoyaltyCredentialField)
 };
 var royaltySubmissionParams = {
   submissionId: Uuid()
@@ -2087,103 +2100,107 @@ var en_default = {
   },
   "reports.preflight": {
     summary: "Check multi-PRO pre-flight readiness",
-    description: "Runs format-specific validation for SoundExchange, BMI, ASCAP and SESAC over the selected date range (or each PRO's default completed period) without filing. Pass `target` to check one body and answer its row alone."
+    description: "Runs format-specific validation for SoundExchange, BMI, ASCAP and SESAC over the selected date range (or each PRO's default completed period) without filing. Pass `target` to validate a single licensing body."
   },
   "reports.dataGaps": {
-    summary: "List days missing from the airplay log",
-    description: "Lists the days from `from` to `to` (in the station's time zone, up to today) a report has no data for. `missing: plays` is a run of days with no play logged. `missing: audience` is a run of days whose plays have no listener count."
+    summary: "List airplay log gaps",
+    description: "Returns date ranges between `from` and `to` (in the station's time zone, up to today) that lack reporting data. `missing: plays` marks stretches with no logged plays; `missing: audience` marks stretches where plays lack listener counts."
   },
   "history.list": {
     summary: "List play history imports",
-    description: "Returns the station's play history imports and their status (review, applied, undone). Pass `since` for rows updated after a timestamp."
+    description: "Returns the station's play history imports and their current status (review, applied, undone). Pass `since` to fetch rows updated after a timestamp."
   },
   "history.upload": {
-    summary: "Upload a play history",
-    description: "Takes a play history (delimited text or a JSON array) and answers its review: the column each field was placed in, and counts of open questions, folded rows, unreadable rows, gaps, and plays refused because the station already logged that time. Writes nothing to the airplay log."
+    summary: "Upload play history",
+    description: "Accepts a delimited text or JSON play-history export and returns a dry-run review with inferred column mappings plus counts of open questions, merged duplicate rows, unreadable rows, gaps and plays skipped because the station already logged that time. Does not modify the airplay log."
   },
   "history.review": {
-    summary: "Review a play history import",
-    description: "Answers the review of an import as its mapping and kept lines read the file. Rows review changed are counted here and listed by the import's `removals`, `refused`, `unreadable`, `open` and `gaps` endpoints."
+    summary: "Get play history import review",
+    description: "Returns the current review state for an import using its column mapping and kept-line overrides. Detailed row lists are served by the `removals`, `refused`, `unreadable`, `open` and `gaps` sub-endpoints."
   },
   "history.removals": {
-    summary: "List folded rows of a play history import",
-    description: "Lists rows the file logged seconds apart from another row for one play. The play starts at the earlier row's time and takes the title, artist and codes of the kept row: one with an ISRC over one without, then the row with more details when both name the same song; between two different songs, the one whose length matches how long the play ran, or else the later. Keep the listed line to import it as its own play."
+    summary: "List merged rows for a play history import",
+    description: "Lists duplicate or revised rows logged seconds apart for the same play. Each merged play keeps the earlier start time and prefers rows with an ISRC, then richer metadata for matching titles, or the duration-matching / later row when titles differ. Mark a line as kept to import it as a separate play."
   },
   "history.refused": {
-    summary: "List refused plays of a play history import",
-    description: "Lists plays from the file inside time the station already logged itself, each with the span of the station's play that holds that time. These plays are not imported."
+    summary: "List skipped overlapping plays",
+    description: "Lists imported rows that overlap plays the station already logged natively, alongside the overlapping station play window. These rows are not imported."
   },
   "history.unreadable": {
-    summary: "List unreadable rows of a play history import",
-    description: "Lists rows that could not be read, with the problem and the value read."
+    summary: "List unreadable rows for a play history import",
+    description: "Lists rows that failed parsing, along with the error reason and raw value."
   },
   "history.open": {
-    summary: "List open plays of a play history import",
-    description: "Lists plays with no end time. They are not imported."
+    summary: "List open plays in a play history import",
+    description: "Lists imported plays missing an end time. These rows are excluded from import."
   },
   "history.gaps": {
     summary: "List gaps in a play history import",
-    description: "Lists stretches of more than ten minutes with nothing logged in the file."
+    description: "Lists intervals longer than 10 minutes with no logged plays in the uploaded file."
   },
   "history.update": {
-    summary: "Correct a play history review",
-    description: "Sets the column mapping, the time zone for times without an offset, and the lines kept as plays of their own, and answers the new review. Only an import in review can change."
+    summary: "Update play history review settings",
+    description: "Updates column mappings, the fallback time zone for offset-less timestamps and kept-line overrides, then returns the refreshed review. Only imports in `review` status can be modified."
   },
   "history.apply": {
-    summary: "Apply a play history import",
-    description: "Accepts a reviewed import and answers at once with the import as `applying`. Its plays are written to the airplay log in the background, marked as imported; `playsWritten` climbs to `playsPlanned`, then the import is `applied`. Plays inside time the station already logged are refused. An imported play's audience is unknown until a listener import covers it, which blocks a royalty filing over it. If a review question is open, or the work keeps stopping, the plays written are removed and the import goes back to `review` with a `failure`."
+    summary: "Apply play history import",
+    description: "Starts applying a reviewed import asynchronously and returns immediately with status `applying`. Plays are written to the airplay log in the background (`playsWritten` increments to `playsPlanned` before status becomes `applied`), skipping times already logged natively. Imported plays have no audience count until covered by a listener import, which blocks royalty filing. Open review questions or repeated job failures roll back written plays and return the import to `review` with a `failure` reason."
   },
   "history.undo": {
-    summary: "Undo a play history import",
-    description: "Accepts the undo of an applied import and answers at once with the import as `undoing`. Its plays are removed in the background, then the import is `undone`."
+    summary: "Undo play history import",
+    description: "Starts reverting an applied import asynchronously and returns immediately with status `undoing`. Written plays are removed in the background before status becomes `undone`."
   },
   "reports.enrich": {
-    summary: "Re-enrich missing royalty metadata for a period",
-    description: "Re-queues live plays in the selected period missing an ISRC, writer/composer, or ISWC for catalogue and MusicBrainz enrichment."
+    summary: "Re-enrich missing royalty metadata",
+    description: "Re-queues plays in the selected period missing an ISRC, writer/composer or ISWC for catalogue and MusicBrainz lookup."
   },
   "reports.targets": {
     summary: "List PRO filing targets",
-    description: "Returns per-body automated royalty filing configuration for SoundExchange, BMI, ASCAP and SESAC. Credentials are stored encrypted at rest and are never returned."
+    description: "Returns automated royalty filing configuration for SoundExchange, BMI, ASCAP and SESAC. Credentials are encrypted at rest and never returned."
   },
   "reports.updateTarget": {
-    summary: "Configure a PRO filing target",
-    description: "Updates transport (official email, SFTP, or Cloudflare Browser Run), account metadata, approval gate, and optional encrypted credentials for one licensing body."
+    summary: "Configure PRO filing target",
+    description: "Updates the filing channel (official email, SFTP or browser portal automation), account metadata, approval gate and optional encrypted credentials for one licensing body."
   },
   "reports.clearTargetCredentials": {
     summary: "Clear stored PRO credentials",
-    description: "Deletes the encrypted credentials and any cached browser session state for one licensing body."
+    description: "Deletes all encrypted credentials and cached browser session state for one licensing body."
+  },
+  "reports.removeTargetCredential": {
+    summary: "Remove a stored PRO credential",
+    description: "Deletes one stored credential field (username, password, authenticator seed or SFTP private key) for a licensing body while keeping the rest. Removing a private key also deletes its public key, and removing a sign-in field clears the cached browser session. No-ops if the field is not stored."
   },
   "reports.readTargetHostKey": {
-    summary: "Read an SFTP server's host key",
-    description: "Connects to the host and port, reads the SSH host key and returns its SHA-256 fingerprint. Sends no credentials. The host must be on a licensing body's domain. Pin the fingerprint by saving it with the target."
+    summary: "Fetch SFTP server host key",
+    description: "Connects to the given host and port without sending credentials and returns the SSH host key's SHA-256 fingerprint. The host must belong to an official licensing body domain. Save the fingerprint on the target to pin it."
   },
   "reports.generateTargetKey": {
-    summary: "Generate an SSH key for SFTP",
-    description: "Generates an Ed25519 keypair. The private key goes into the encrypted credential vault and is never returned. The public key is on the returned target, to send to the licensing body."
+    summary: "Generate SFTP SSH keypair",
+    description: "Generates an Ed25519 keypair, stores the private key in the encrypted vault and returns the target with the public key ready to send to the licensing body."
   },
   "reports.testTarget": {
-    summary: "Test a PRO target's sign-in",
-    description: "Signs in over the saved channel (SFTP or the portal) with the stored credentials and files nothing. Returns which step failed, if one did."
+    summary: "Test PRO target sign-in",
+    description: "Verifies stored credentials against the configured SFTP server or portal without uploading or filing anything. Returns the failing step on error."
   },
   "reports.submissions": {
     summary: "List royalty submissions",
-    description: "Returns the durable filing ledger of automated royalty submissions, pre-flight issues, Live View MFA links and confirmation references."
+    description: "Returns the filing ledger of automated royalty submissions, pre-flight issues, Live View MFA links and confirmation references."
   },
   "reports.filingPreview": {
-    summary: "Preview a royalty filing",
-    description: "Answers what approving a submission would send: the file's name, totals, row count and columns, how many rows lack a field, and the email it is attached to when the channel is email. Saved when the file was prepared. Sends nothing."
+    summary: "Preview royalty filing",
+    description: "Returns a summary of the prepared filing artifact \u2014 filename, totals, row count, columns, missing-field counts and target email headers when filing by email. Does not transmit anything."
   },
   "reports.filingCheck": {
-    summary: "Check a royalty filing against the log",
-    description: "Makes the period's report again and compares it with the prepared file. `stale` means the log or the filing settings changed after the file was made, and the file has to be prepared again before it can be approved."
+    summary: "Check royalty filing freshness",
+    description: "Regenerates the period report and diffs it against the prepared file. When `stale` is true, the airplay log or filing settings changed since preparation and the filing must be regenerated before approval."
   },
   "reports.filingRows": {
-    summary: "List the rows of a royalty filing",
-    description: "Returns the rows of a submission's prepared file. `cells` is the whole row in the order of the preview's `columns`. `q` searches every text field, and `missing` keeps the rows with nothing in one field."
+    summary: "List royalty filing rows",
+    description: "Returns rows from a submission's prepared file with `cells` ordered to match the preview's `columns`. Supports full-text search via `q` and missing-field filtering via `missing`."
   },
   "reports.submitPeriod": {
-    summary: "Submit a royalty report period",
-    description: "Runs pre-flight checks and archives the report file. A portal filing always waits for a person to approve the file, and an email or SFTP filing waits when the body's setting asks for approval. Nothing reaches the body before then."
+    summary: "Submit royalty report period",
+    description: "Runs pre-flight checks and prepares the report artifact. Portal filings always pause for human approval; email and SFTP filings pause when approval is enabled on the target. Nothing is transmitted until approved."
   },
   "reports.actSubmission": {
     summary: "Approve, decline, or resume a submission",
@@ -2315,7 +2332,7 @@ var en_default = {
   },
   "retention.createRule": {
     summary: "Create retention rule",
-    description: "Creates a retention rule at the specified priority. Scheduled items and items in active rotations stay protected from archiving or deletion regardless of matching rules."
+    description: "Creates a retention rule at the specified priority. Scheduled items and items in active rotations stay protected from deletion regardless of matching rules."
   },
   "retention.updateRule": {
     summary: "Update retention rule",
@@ -2323,7 +2340,7 @@ var en_default = {
   },
   "retention.removeRule": {
     summary: "Delete retention rule",
-    description: "Deletes a retention rule without reverting items it already archived or trashed."
+    description: "Deletes a retention rule without reverting items it already trashed."
   },
   "retention.dryRun": {
     summary: "Preview retention rules",
@@ -2331,7 +2348,7 @@ var en_default = {
   },
   "retention.listRuns": {
     summary: "List retention runs",
-    description: "Returns daily retention run logs, newest first, with counts of archived, trashed and skipped items."
+    description: "Returns daily retention run logs, newest first, with counts of trashed and skipped items."
   },
   "retention.trash": {
     summary: "List trashed items",
@@ -2342,40 +2359,40 @@ var en_default = {
     description: "Restores a soft-deleted track or recording within its grace window. Fails once the daily purge deletes the underlying audio objects."
   },
   "reports.surveyTarget": {
-    summary: "Read a licensing body's portal",
-    description: "Starts a read-only browser agent that signs in to the body's portal with the stored login and reads the account, its licenses, each reporting period the portal lists with its status, any balance and any notice. Each claim carries the page text it was read from. Files nothing. Refused while a survey of the body is running."
+    summary: "Survey licensing body portal",
+    description: "Starts a read-only browser agent using stored credentials to read the account, active licences, reporting periods with statuses, balances and notices from the licensing body's portal. Each finding includes the source page excerpt. Does not file or modify anything. Rejected while another survey for the same body is in progress."
   },
   "reports.surveys": {
     summary: "List portal surveys",
-    description: "Returns the station's portal surveys: running, complete with what the portal showed, or failed with why. Pass `since` for rows updated after a timestamp."
+    description: "Returns the station's portal surveys with status (`running`, `complete` with findings, or `failed` with error details). Pass `since` to fetch rows updated after a timestamp."
   },
   "audience.list": {
     summary: "List audience imports",
-    description: "Returns the station's audience imports and their status (review, applied, undone). Pass `since` for rows updated after a timestamp."
+    description: "Returns the station's listener-count imports and their status (review, applied, undone). Pass `since` to fetch rows updated after a timestamp."
   },
   "audience.upload": {
     summary: "Upload listener figures",
-    description: "Takes a listener export (delimited text or a JSON array) and answers its review: the span it covers, its listener-hours, connections that never leave, and open questions. Changes no play."
+    description: "Accepts a delimited text or JSON listener export and returns a dry-run review covering date span, listener-hours, persistent connections and open questions. Does not modify any plays."
   },
   "audience.review": {
-    summary: "Review an audience import",
-    description: "Answers the review of an import as its platform, mapping and decisions read the file."
+    summary: "Get audience import review",
+    description: "Returns the current review state for a listener import using its platform, column mapping and question answers."
   },
   "audience.update": {
-    summary: "Answer an audience review",
-    description: "Sets the platform, the column mapping, the time zone, and whether each always-on connection counts as a listener. Only an import in review can change."
+    summary: "Update audience import review",
+    description: "Updates the platform name, column mapping, time zone and decisions on whether persistent connections count as listeners. Only imports in `review` status can be modified."
   },
   "audience.apply": {
-    summary: "Apply an audience import",
-    description: "Counts the import towards each imported play: the listeners at its start, summed over every applied platform. The count runs in the background, and `countedAt` is set when it is done. Refused while a question is open, or when an applied import of the same platform covers the same time."
+    summary: "Apply audience import",
+    description: "Applies listener counts to imported plays in the background, summing concurrent listeners at each play's start across all applied platforms (`countedAt` populates on completion). Rejected if review questions remain open or if an applied import for the same platform overlaps the date range."
   },
   "audience.undo": {
-    summary: "Take an audience import back out",
-    description: "Takes an applied import's listeners back out of the imported plays and returns the import to review, with its answers kept. The other applied imports are counted again."
+    summary: "Undo audience import",
+    description: "Removes an applied import's listener counts from imported plays, recomputes remaining applied platforms and returns the import to `review` with saved answers intact."
   },
   "audience.discard": {
-    summary: "Remove an audience import",
-    description: "Removes an import that is in review. An applied import is undone first."
+    summary: "Delete audience import",
+    description: "Deletes an audience import in `review` status. Applied imports must be undone first."
   }
 };
 
@@ -2503,6 +2520,7 @@ var operationScopes = {
   "reports.targets": anyOf2({ reports: ["export"] }, { reports: ["file"] }),
   "reports.updateTarget": scope({ reports: ["file"] }),
   "reports.clearTargetCredentials": scope({ reports: ["file"] }),
+  "reports.removeTargetCredential": scope({ reports: ["file"] }),
   "reports.readTargetHostKey": scope({ reports: ["file"] }),
   "reports.generateTargetKey": scope({ reports: ["file"] }),
   "reports.testTarget": scope({ reports: ["file"] }),
@@ -3421,11 +3439,13 @@ var retentionGroup = HttpApiGroup6.make("retention").add(
 ).add(
   documented(
     HttpApiEndpoint6.post("restore", "/retention/trash/:kind/:itemId/restore", {
-      // A track's or a tape's id, decided by `kind`.
-      params: Schema27.Union([
-        Schema27.Struct({ kind: Schema27.Literal("track"), itemId: Uuid() }),
-        Schema27.Struct({ kind: Schema27.Literal("recording"), itemId: Uuid() })
-      ]),
+      // `itemId` is a track's or a tape's, decided by `kind`. One struct and
+      // not a union of two: the OpenAPI generator declares no path parameters
+      // for a union.
+      params: Schema27.Struct({
+        kind: Schema27.Literals(["track", "recording"]),
+        itemId: Uuid()
+      }),
       success: HttpApiSchema7.NoContent,
       error: [
         UnauthorizedSchema,
@@ -4716,6 +4736,19 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
+    HttpApiEndpoint10.delete(
+      "removeTargetCredential",
+      "/reports/targets/:target/credentials/:field",
+      {
+        params: royaltyCredentialParams,
+        success: royaltyTargetConfigSchema,
+        error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
+      }
+    ),
+    "reports.removeTargetCredential"
+  )
+).add(
+  documented(
     HttpApiEndpoint10.post("readTargetHostKey", "/reports/targets/:target/host-key", {
       params: royaltyTargetParams,
       payload: royaltyHostKeyRequestSchema,
@@ -5001,7 +5034,7 @@ var isPageFor = (resource, selection, page) => {
 };
 
 // packages/console-api/src/listing.ts
-import { Effect } from "effect";
+import { Effect as Effect2 } from "effect";
 var isRecord4 = (value) => typeof value === "object" && value !== null;
 var isTextList3 = (value) => Array.isArray(value) && value.every((member2) => typeof member2 === "string");
 var selectionOf = (request) => {
@@ -5025,9 +5058,9 @@ var mismatch = (request) => new Error(
   `a list answered a page that does not match the fields and expand it was asked for: ${JSON.stringify(selectionOf(request))}`
 );
 var listing = (resource, method) => Object.assign(
-  (request) => Effect.flatMap(
+  (request) => Effect2.flatMap(
     method(request),
-    (answer) => isListed(resource, request, answer) ? Effect.succeed(answer) : Effect.die(mismatch(request))
+    (answer) => isListed(resource, request, answer) ? Effect2.succeed(answer) : Effect2.die(mismatch(request))
   ),
   { resource }
 );

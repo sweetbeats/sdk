@@ -991,6 +991,7 @@ var AuditKind = [
   "webhook.rotated",
   "royalty.target-updated",
   "royalty.credentials-cleared",
+  "royalty.credential-removed",
   "royalty.key-generated",
   "royalty.submitted",
   "royalty.submission-acted",
@@ -1239,7 +1240,7 @@ var playlistEntryPlaySchema = Schema18.Struct({
   createdAt: Timestamp,
   playlistId: Uuid(),
   playlistEntryId: Uuid(),
-  // YYYY-MM-DD, the UTC day `selectRuleItems` seeds a rule's pick on.
+  // YYYY-MM-DD, the UTC day a rule's pick was drawn for.
   resolvedDay: CalendarDate,
   trackId: nullish(Uuid()),
   tapeId: nullish(Uuid()),
@@ -1369,6 +1370,13 @@ var royaltyCredentialsPayloadSchema = Schema20.Struct({
   sftpPrivateKey: nullish(Secret("royaltyCredential")),
   accountNumber: nullish(Schema20.String)
 });
+var RoyaltyCredentialField = [
+  "username",
+  "password",
+  "totpSeed",
+  "sftpPrivateKey"
+];
+var royaltyCredentialFieldsSchema = Schema20.Array(Schema20.Literals(RoyaltyCredentialField));
 var royaltyTargetConfigSchema = Schema20.Struct({
   ...modelFields(),
   stationId: Uuid(),
@@ -1389,6 +1397,10 @@ var royaltyTargetConfigSchema = Schema20.Struct({
   // gate also pauses data-only uploads for review before final submit.
   requireApproval: Schema20.Boolean,
   hasCredentials: Schema20.Boolean,
+  // Which fields the vault holds, by name and never by value. Null while
+  // `hasCredentials` is true means the credentials were stored before this was
+  // recorded, so which fields they are is not known.
+  credentialFields: nullish(royaltyCredentialFieldsSchema),
   credentialsUpdatedAt: nullish(Timestamp),
   hasSessionState: Schema20.Boolean,
   // When a member finished adding this body. Null for a body the station has
@@ -1530,8 +1542,12 @@ var decodeRoyaltyTargetRow = Schema20.decodeUnknownEffect(
     enabled: BooleanFromInteger,
     requireApproval: BooleanFromInteger,
     hasCredentials: BooleanFromInteger,
-    hasSessionState: BooleanFromInteger
+    hasSessionState: BooleanFromInteger,
+    credentialFields: nullish(Schema20.fromJsonString(royaltyCredentialFieldsSchema))
   }))
+);
+var encodeRoyaltyCredentialFields = Schema20.encodeSync(
+  Schema20.fromJsonString(royaltyCredentialFieldsSchema)
 );
 var decodeRoyaltySubmissionRow = Schema20.decodeUnknownEffect(
   royaltySubmissionSchema.mapFields((fields) => ({
@@ -1614,7 +1630,6 @@ var decodePortalSurveyRow = Schema20.decodeUnknownEffect(
 import { Schema as Schema21, Struct as Struct9 } from "effect";
 var retentionActionSchema = Schema21.Union([
   Schema21.Struct({ kind: Schema21.Literal("keep") }),
-  Schema21.Struct({ kind: Schema21.Literal("archive") }),
   Schema21.Struct({ kind: Schema21.Literal("delete") })
 ]);
 var RetentionMatchKind = ["track", "recording"];
@@ -1676,7 +1691,6 @@ var retentionRuleRowSchema = Schema21.Struct({
 var decodeRetentionRuleRow = Schema21.decodeUnknownEffect(retentionRuleRowSchema);
 var RetentionRunStatus = ["running", "completed", "failed"];
 var RetentionOutcome = [
-  "archived",
   "trashed",
   "restored",
   "kept",
@@ -1706,7 +1720,6 @@ var retentionDecisionSchema = Schema21.Union([
   })
 ]);
 var retentionRunStatsSchema = Schema21.Struct({
-  archived: Schema21.Int,
   trashed: Schema21.Int,
   kept: Schema21.Int,
   skippedInRotation: Schema21.Int,
@@ -2217,6 +2230,7 @@ export {
   RoyaltyTarget,
   RoyaltyTransport,
   royaltyPreflightIssueSchema,
+  RoyaltyCredentialField,
   royaltyTargetConfigSchema,
   royaltyTargetConfigInputSchema,
   royaltyHostKeyRequestSchema,

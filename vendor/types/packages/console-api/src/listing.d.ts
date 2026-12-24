@@ -4942,7 +4942,7 @@ export declare const clientLists: {
                 readonly actorKind: import("effect/Schema").Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
                 readonly actorId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly actorLabel: import("effect/Schema").NullOr<import("effect/Schema").String>;
-                readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
+                readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
                 readonly subjectType: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly subjectId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly detail: import("effect/Schema").Unknown;
@@ -4959,7 +4959,7 @@ export declare const clientLists: {
                 readonly actorKind: import("effect/Schema").Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
                 readonly actorId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly actorLabel: import("effect/Schema").NullOr<import("effect/Schema").String>;
-                readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
+                readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
                 readonly subjectType: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly subjectId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly detail: import("effect/Schema").Unknown;
@@ -4973,7 +4973,7 @@ export declare const clientLists: {
                 readonly actorKind: import("effect/Schema").Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
                 readonly actorId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly actorLabel: import("effect/Schema").NullOr<import("effect/Schema").String>;
-                readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
+                readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
                 readonly subjectType: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly subjectId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                 readonly detail: import("effect/Schema").Unknown;
@@ -5006,7 +5006,7 @@ export declare const clientLists: {
                     readonly actorKind: import("effect/Schema").Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
                     readonly actorId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                     readonly actorLabel: import("effect/Schema").NullOr<import("effect/Schema").String>;
-                    readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
+                    readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
                     readonly subjectType: import("effect/Schema").NullOr<import("effect/Schema").String>;
                     readonly subjectId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                     readonly detail: import("effect/Schema").Unknown;
@@ -5022,7 +5022,7 @@ export declare const clientLists: {
                     readonly actorKind: import("effect/Schema").Literals<readonly ["member", "platform", "relay", "station-token", "api-token", "oauth-app", "system"]>;
                     readonly actorId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                     readonly actorLabel: import("effect/Schema").NullOr<import("effect/Schema").String>;
-                    readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
+                    readonly kind: import("effect/Schema").Union<readonly [import("effect/Schema").Union<readonly [import("effect/Schema").Literals<readonly ["auth.signed-in", "auth.signed-out", "auth.session-expired", "auth.passkey-added", "auth.password-changed", "auth.locked-out", "air.went-live", "air.left-air", "air.held", "air.kicked", "air.cut-off", "air.refused", "air.taken-over", "team.invited", "team.joined", "team.role-changed", "team.removed", "token.minted", "token.revoked", "app.approved", "app.revoked", "import.ran", "platform.acted", "webhook.rotated", "royalty.target-updated", "royalty.credentials-cleared", "royalty.credential-removed", "royalty.key-generated", "royalty.submitted", "royalty.submission-acted", "royalty.issue-acted", "royalty.enriched", "history.uploaded", "history.reviewed", "history.applied", "history.undone", "royalty.surveyed", "audience.uploaded", "audience.reviewed", "audience.applied", "audience.undone", "audience.discarded"]>, import("effect/Schema").TemplateLiteral<readonly [import("effect/Schema").Literals<readonly ["station", "track", "tag", "playlist", "scheduleEntry", "tape", "show", "team", "play", "role", "liveGrant", "audit", "view", "retentionRule", "retentionRun", "reportDelivery", "royaltyTarget", "royaltySubmission", "royaltyIssue", "historyImport", "royaltySurvey", "audienceImport", "webhook", "sourceKey", "auth", "air"]>, ".", import("effect/Schema").Literals<readonly ["created", "updated", "deleted", "tagged", "resegmented", "revoked", "rotated", "regenerated", "trashed", "restored", "purged", "archived", "skipped-in-rotation"]>]>]>, import("effect/Schema").refine<import("../../db/src/index.js").UnrecognisedAuditKind, import("effect/Schema").String>]>;
                     readonly subjectType: import("effect/Schema").NullOr<import("effect/Schema").String>;
                     readonly subjectId: import("effect/Schema").NullOr<import("effect/Schema").String>;
                     readonly detail: import("effect/Schema").Unknown;
@@ -6724,8 +6724,6 @@ export declare const clientLists: {
                 readonly action: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                     readonly kind: import("effect/Schema").Literal<"keep">;
                 }>, import("effect/Schema").Struct<{
-                    readonly kind: import("effect/Schema").Literal<"archive">;
-                }>, import("effect/Schema").Struct<{
                     readonly kind: import("effect/Schema").Literal<"delete">;
                 }>]>;
             }>;
@@ -6760,8 +6758,6 @@ export declare const clientLists: {
                 readonly action: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                     readonly kind: import("effect/Schema").Literal<"keep">;
                 }>, import("effect/Schema").Struct<{
-                    readonly kind: import("effect/Schema").Literal<"archive">;
-                }>, import("effect/Schema").Struct<{
                     readonly kind: import("effect/Schema").Literal<"delete">;
                 }>]>;
             }>;
@@ -6792,8 +6788,6 @@ export declare const clientLists: {
                 }>;
                 readonly action: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                     readonly kind: import("effect/Schema").Literal<"keep">;
-                }>, import("effect/Schema").Struct<{
-                    readonly kind: import("effect/Schema").Literal<"archive">;
                 }>, import("effect/Schema").Struct<{
                     readonly kind: import("effect/Schema").Literal<"delete">;
                 }>]>;
@@ -6845,8 +6839,6 @@ export declare const clientLists: {
                     readonly action: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                         readonly kind: import("effect/Schema").Literal<"keep">;
                     }>, import("effect/Schema").Struct<{
-                        readonly kind: import("effect/Schema").Literal<"archive">;
-                    }>, import("effect/Schema").Struct<{
                         readonly kind: import("effect/Schema").Literal<"delete">;
                     }>]>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
@@ -6880,8 +6872,6 @@ export declare const clientLists: {
                     readonly action: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                         readonly kind: import("effect/Schema").Literal<"keep">;
                     }>, import("effect/Schema").Struct<{
-                        readonly kind: import("effect/Schema").Literal<"archive">;
-                    }>, import("effect/Schema").Struct<{
                         readonly kind: import("effect/Schema").Literal<"delete">;
                     }>]>;
                 }>>;
@@ -6900,7 +6890,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -6918,7 +6907,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -6936,7 +6924,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -6959,7 +6946,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -6977,7 +6963,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -6995,7 +6980,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -7015,7 +6999,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -7034,7 +7017,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -7053,7 +7035,6 @@ export declare const clientLists: {
                 readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                 readonly stats: import("effect/Schema").Struct<{
-                    readonly archived: import("effect/Schema").Int;
                     readonly trashed: import("effect/Schema").Int;
                     readonly kept: import("effect/Schema").Int;
                     readonly skippedInRotation: import("effect/Schema").Int;
@@ -7092,7 +7073,6 @@ export declare const clientLists: {
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                     readonly stats: import("effect/Schema").Struct<{
-                        readonly archived: import("effect/Schema").Int;
                         readonly trashed: import("effect/Schema").Int;
                         readonly kept: import("effect/Schema").Int;
                         readonly skippedInRotation: import("effect/Schema").Int;
@@ -7111,7 +7091,6 @@ export declare const clientLists: {
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                     readonly stats: import("effect/Schema").Struct<{
-                        readonly archived: import("effect/Schema").Int;
                         readonly trashed: import("effect/Schema").Int;
                         readonly kept: import("effect/Schema").Int;
                         readonly skippedInRotation: import("effect/Schema").Int;
@@ -7130,7 +7109,6 @@ export declare const clientLists: {
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                     readonly stats: import("effect/Schema").Struct<{
-                        readonly archived: import("effect/Schema").Int;
                         readonly trashed: import("effect/Schema").Int;
                         readonly kept: import("effect/Schema").Int;
                         readonly skippedInRotation: import("effect/Schema").Int;
@@ -7152,7 +7130,6 @@ export declare const clientLists: {
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                     readonly stats: import("effect/Schema").Struct<{
-                        readonly archived: import("effect/Schema").Int;
                         readonly trashed: import("effect/Schema").Int;
                         readonly kept: import("effect/Schema").Int;
                         readonly skippedInRotation: import("effect/Schema").Int;
@@ -7170,7 +7147,6 @@ export declare const clientLists: {
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                     readonly stats: import("effect/Schema").Struct<{
-                        readonly archived: import("effect/Schema").Int;
                         readonly trashed: import("effect/Schema").Int;
                         readonly kept: import("effect/Schema").Int;
                         readonly skippedInRotation: import("effect/Schema").Int;
@@ -7188,7 +7164,6 @@ export declare const clientLists: {
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>;
                     readonly stats: import("effect/Schema").Struct<{
-                        readonly archived: import("effect/Schema").Int;
                         readonly trashed: import("effect/Schema").Int;
                         readonly kept: import("effect/Schema").Int;
                         readonly skippedInRotation: import("effect/Schema").Int;

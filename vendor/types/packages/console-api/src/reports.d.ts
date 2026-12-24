@@ -672,6 +672,10 @@ export declare const royaltySinceQuery: {
 export declare const royaltyTargetParams: {
     target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
 };
+export declare const royaltyCredentialParams: {
+    target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
+    field: Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>;
+};
 export declare const royaltySubmissionParams: {
     submissionId: Schema.refine<Uuid<RoyaltySubmission>, Schema.String>;
 };

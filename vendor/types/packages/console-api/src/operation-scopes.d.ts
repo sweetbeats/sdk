@@ -97,6 +97,7 @@ export declare const operationScopes: {
     readonly 'reports.targets': OperationScope;
     readonly 'reports.updateTarget': OperationScope;
     readonly 'reports.clearTargetCredentials': OperationScope;
+    readonly 'reports.removeTargetCredential': OperationScope;
     readonly 'reports.readTargetHostKey': OperationScope;
     readonly 'reports.generateTargetKey': OperationScope;
     readonly 'reports.testTarget': OperationScope;

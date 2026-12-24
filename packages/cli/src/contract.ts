@@ -20,7 +20,7 @@ import { fieldsOf, flagOf, type Field, type FlagSpec } from './flags.ts';
 // through `--data`, which is decoded through the same schema.
 
 // Flags every command takes, which a derived flag may not shadow.
-export const GLOBAL_FLAGS = [
+const GLOBAL_FLAGS = [
   'station',
   'token',
   'origin',
@@ -70,6 +70,8 @@ export type Operation = {
   readonly filterFields: readonly string[] | undefined;
   readonly payload: PayloadSpec | undefined;
   readonly list: ListInfo | undefined;
+  // Whether the endpoint declares request headers, all of them optional.
+  readonly takesHeaders: boolean;
   // Derived flags dropped because their name is taken, by a global flag or by
   // another flag of the same command. Their fields move to `--data`.
   readonly collisions: readonly string[];
@@ -164,6 +166,7 @@ const operationOf = (
     readonly path: string;
     readonly params: Schema.Top | undefined;
     readonly query: Schema.Top | undefined;
+    readonly headers: Schema.Top | undefined;
     readonly payload: ReadonlyMap<
       string,
       { readonly schemas: readonly [Schema.Top, ...Schema.Top[]] }
@@ -209,6 +212,7 @@ const operationOf = (
             .filter((field) => flagOf(field) === undefined)
             .map((field) => field.name),
         },
+    takesHeaders: isNonNil(endpoint.headers),
     list: isNil(resource) ? undefined : { resource, columns: columnsOf(resource) },
     collisions: [...query.dropped, ...payloadFlags.dropped],
   };

@@ -31,8 +31,6 @@ export declare const retentionRulesResource: {
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }>;
@@ -67,8 +65,6 @@ export declare const retentionRulesResource: {
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }>;
@@ -99,8 +95,6 @@ export declare const retentionRulesResource: {
         }>;
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
-        }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
         }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
@@ -152,8 +146,6 @@ export declare const retentionRulesResource: {
             readonly action: Schema.Union<readonly [Schema.Struct<{
                 readonly kind: Schema.Literal<"keep">;
             }>, Schema.Struct<{
-                readonly kind: Schema.Literal<"archive">;
-            }>, Schema.Struct<{
                 readonly kind: Schema.Literal<"delete">;
             }>]>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
@@ -187,8 +179,6 @@ export declare const retentionRulesResource: {
             readonly action: Schema.Union<readonly [Schema.Struct<{
                 readonly kind: Schema.Literal<"keep">;
             }>, Schema.Struct<{
-                readonly kind: Schema.Literal<"archive">;
-            }>, Schema.Struct<{
                 readonly kind: Schema.Literal<"delete">;
             }>]>;
         }>>;
@@ -207,7 +197,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -225,7 +214,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -243,7 +231,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -266,7 +253,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -284,7 +270,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -302,7 +287,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -322,7 +306,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -341,7 +324,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -360,7 +342,6 @@ export declare const retentionRunsResource: {
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -399,7 +380,6 @@ export declare const retentionRunsResource: {
             readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
             readonly stats: Schema.Struct<{
-                readonly archived: Schema.Int;
                 readonly trashed: Schema.Int;
                 readonly kept: Schema.Int;
                 readonly skippedInRotation: Schema.Int;
@@ -418,7 +398,6 @@ export declare const retentionRunsResource: {
             readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
             readonly stats: Schema.Struct<{
-                readonly archived: Schema.Int;
                 readonly trashed: Schema.Int;
                 readonly kept: Schema.Int;
                 readonly skippedInRotation: Schema.Int;
@@ -437,7 +416,6 @@ export declare const retentionRunsResource: {
             readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
             readonly stats: Schema.Struct<{
-                readonly archived: Schema.Int;
                 readonly trashed: Schema.Int;
                 readonly kept: Schema.Int;
                 readonly skippedInRotation: Schema.Int;
@@ -459,7 +437,6 @@ export declare const retentionRunsResource: {
             readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
             readonly stats: Schema.Struct<{
-                readonly archived: Schema.Int;
                 readonly trashed: Schema.Int;
                 readonly kept: Schema.Int;
                 readonly skippedInRotation: Schema.Int;
@@ -477,7 +454,6 @@ export declare const retentionRunsResource: {
             readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
             readonly stats: Schema.Struct<{
-                readonly archived: Schema.Int;
                 readonly trashed: Schema.Int;
                 readonly kept: Schema.Int;
                 readonly skippedInRotation: Schema.Int;
@@ -495,7 +471,6 @@ export declare const retentionRunsResource: {
             readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
             readonly stats: Schema.Struct<{
-                readonly archived: Schema.Int;
                 readonly trashed: Schema.Int;
                 readonly kept: Schema.Int;
                 readonly skippedInRotation: Schema.Int;
@@ -638,8 +613,6 @@ export declare const retentionDryRunInputSchema: Schema.Struct<{
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
         readonly priority: Schema.optionalKey<Schema.Int>;
@@ -650,14 +623,14 @@ export declare const retentionDryRunInputSchema: Schema.Struct<{
 export declare const retentionDryRunResultSchema: Schema.Struct<{
     readonly decisions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"track">;
         readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
     }>, Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"recording">;
@@ -683,8 +656,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     }>;
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
-    }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
@@ -716,8 +687,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     }>;
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
-    }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
@@ -754,8 +723,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
         readonly priority: Schema.optionalKey<Schema.Int>;
@@ -765,14 +732,14 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
 }>>, never, Schema.toCodecJson<Schema.Struct<{
     readonly decisions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"track">;
         readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
     }>, Schema.Struct<{
         readonly itemLabel: Schema.String;
-        readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+        readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
         readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
         readonly ruleName: Schema.NullOr<Schema.String>;
         readonly itemKind: Schema.Literal<"recording">;
@@ -827,8 +794,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
@@ -862,8 +827,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly action: Schema.Union<readonly [Schema.Struct<{
             readonly kind: Schema.Literal<"keep">;
         }>, Schema.Struct<{
-            readonly kind: Schema.Literal<"archive">;
-        }>, Schema.Struct<{
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }>>;
@@ -896,7 +859,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -915,7 +877,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -934,7 +895,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -956,7 +916,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -974,7 +933,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -992,7 +950,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly startedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly completedAt: Schema.NullOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>;
         readonly stats: Schema.Struct<{
-            readonly archived: Schema.Int;
             readonly trashed: Schema.Int;
             readonly kept: Schema.Int;
             readonly skippedInRotation: Schema.Int;
@@ -1022,15 +979,12 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly reason: string;
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Unauthorized, {
     readonly _tag: "Unauthorized";
-}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"restore", "POST", "/retention/trash/:kind/:itemId/restore", Schema.toCodecStringTree<Schema.Union<readonly [Schema.Struct<{
-    readonly kind: Schema.Literal<"track">;
-    readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
-}>, Schema.Struct<{
-    readonly kind: Schema.Literal<"recording">;
-    readonly itemId: Schema.refine<Uuid<Tape>, Schema.String>;
-}>]>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
+}, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"restore", "POST", "/retention/trash/:kind/:itemId/restore", Schema.toCodecStringTree<Schema.Struct<{
+    readonly kind: Schema.Literals<readonly ["track", "recording"]>;
+    readonly itemId: Schema.refine<Uuid<Tape | Track>, Schema.String>;
+}>>, never, never, never, Schema.toCodecJson<HttpApiSchema.NoContent>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -1115,8 +1069,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly action: Schema.optionalKey<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>>;
     readonly priority: Schema.optionalKey<Schema.optionalKey<Schema.Int>>;
@@ -1148,8 +1100,6 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
@@ -1157,7 +1107,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Conflict, {
     readonly _tag: "Conflict";
-    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
+    readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {

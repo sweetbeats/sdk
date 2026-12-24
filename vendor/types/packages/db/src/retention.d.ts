@@ -5,12 +5,10 @@ import type { Show } from './show.js';
 import type { Tape } from './tape.js';
 import type { Track } from './track.js';
 import type { Station } from './station.js';
-export declare const RetentionActionKind: readonly ['keep', 'archive', 'delete'];
+export declare const RetentionActionKind: readonly ['keep', 'delete'];
 export type RetentionActionKind = (typeof RetentionActionKind)[number];
 export declare const retentionActionSchema: Schema.Union<readonly [Schema.Struct<{
     readonly kind: Schema.Literal<"keep">;
-}>, Schema.Struct<{
-    readonly kind: Schema.Literal<"archive">;
 }>, Schema.Struct<{
     readonly kind: Schema.Literal<"delete">;
 }>]>;
@@ -78,8 +76,6 @@ export declare const retentionRuleSchema: Schema.Struct<{
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
 }>;
@@ -108,8 +104,6 @@ export declare const retentionRuleCreateInputSchema: Schema.Struct<{
     readonly action: Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>;
     readonly priority: Schema.optionalKey<Schema.Int>;
@@ -134,8 +128,6 @@ export declare const retentionRuleUpdateInputSchema: Schema.Struct<{
     }>>;
     readonly action: Schema.optionalKey<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
-    }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>>;
@@ -171,8 +163,6 @@ export declare const retentionRuleRowSchema: Schema.Struct<{
     readonly action: Schema.fromJsonString<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"keep">;
     }>, Schema.Struct<{
-        readonly kind: Schema.Literal<"archive">;
-    }>, Schema.Struct<{
         readonly kind: Schema.Literal<"delete">;
     }>]>>;
     readonly enabled: Schema.decodeTo<Schema.Boolean, Schema.Number, never, never>;
@@ -203,26 +193,24 @@ export declare const decodeRetentionRuleRow: (input: unknown, options?: import("
     readonly action: {
         readonly kind: "keep";
     } | {
-        readonly kind: "archive";
-    } | {
         readonly kind: "delete";
     };
     readonly enabled: boolean;
 }, Schema.SchemaError, never>;
 export declare const RetentionRunStatus: readonly ['running', 'completed', 'failed'];
 export type RetentionRunStatus = (typeof RetentionRunStatus)[number];
-export declare const RetentionOutcome: readonly ['archived', 'trashed', 'restored', 'kept', 'skippedInRotation', 'unmatched'];
+export declare const RetentionOutcome: readonly ['trashed', 'restored', 'kept', 'skippedInRotation', 'unmatched'];
 export type RetentionOutcome = (typeof RetentionOutcome)[number];
 export declare const retentionDecisionSchema: Schema.Union<readonly [Schema.Struct<{
     readonly itemLabel: Schema.String;
-    readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+    readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
     readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
     readonly ruleName: Schema.NullOr<Schema.String>;
     readonly itemKind: Schema.Literal<"track">;
     readonly itemId: Schema.refine<Uuid<Track>, Schema.String>;
 }>, Schema.Struct<{
     readonly itemLabel: Schema.String;
-    readonly outcome: Schema.Literals<readonly ["archived", "trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
+    readonly outcome: Schema.Literals<readonly ["trashed", "restored", "kept", "skippedInRotation", "unmatched"]>;
     readonly ruleId: Schema.NullOr<Schema.Union<readonly [Schema.refine<Uuid<RetentionRule>, Schema.String>, Schema.Literal<"plan-tier-retention">]>>;
     readonly ruleName: Schema.NullOr<Schema.String>;
     readonly itemKind: Schema.Literal<"recording">;
@@ -230,7 +218,6 @@ export declare const retentionDecisionSchema: Schema.Union<readonly [Schema.Stru
 }>]>;
 export type RetentionDecision = typeof retentionDecisionSchema.Type;
 export declare const retentionRunStatsSchema: Schema.Struct<{
-    readonly archived: Schema.Int;
     readonly trashed: Schema.Int;
     readonly kept: Schema.Int;
     readonly skippedInRotation: Schema.Int;
@@ -247,7 +234,6 @@ declare const retentionRunBaseSchema: Schema.Struct<{
     readonly startedAt: Schema.refine<Timestamp, Schema.String>;
     readonly completedAt: Schema.NullOr<Schema.refine<Timestamp, Schema.String>>;
     readonly stats: Schema.Struct<{
-        readonly archived: Schema.Int;
         readonly trashed: Schema.Int;
         readonly kept: Schema.Int;
         readonly skippedInRotation: Schema.Int;
@@ -266,7 +252,6 @@ export declare const retentionRunSchema: Schema.Union<readonly [Schema.Struct<{
     readonly startedAt: Schema.refine<Timestamp, Schema.String>;
     readonly completedAt: Schema.NullOr<Schema.refine<Timestamp, Schema.String>>;
     readonly stats: Schema.Struct<{
-        readonly archived: Schema.Int;
         readonly trashed: Schema.Int;
         readonly kept: Schema.Int;
         readonly skippedInRotation: Schema.Int;
@@ -284,7 +269,6 @@ export declare const retentionRunSchema: Schema.Union<readonly [Schema.Struct<{
     readonly startedAt: Schema.refine<Timestamp, Schema.String>;
     readonly completedAt: Schema.NullOr<Schema.refine<Timestamp, Schema.String>>;
     readonly stats: Schema.Struct<{
-        readonly archived: Schema.Int;
         readonly trashed: Schema.Int;
         readonly kept: Schema.Int;
         readonly skippedInRotation: Schema.Int;
@@ -302,7 +286,6 @@ export declare const retentionRunSchema: Schema.Union<readonly [Schema.Struct<{
     readonly startedAt: Schema.refine<Timestamp, Schema.String>;
     readonly completedAt: Schema.NullOr<Schema.refine<Timestamp, Schema.String>>;
     readonly stats: Schema.Struct<{
-        readonly archived: Schema.Int;
         readonly trashed: Schema.Int;
         readonly kept: Schema.Int;
         readonly skippedInRotation: Schema.Int;
@@ -325,7 +308,6 @@ export declare const decodeRetentionRunRow: (input: unknown, options?: import("e
     readonly cursorKind: null;
     readonly cursorId: null;
     readonly stats: {
-        readonly archived: number;
         readonly trashed: number;
         readonly kept: number;
         readonly skippedInRotation: number;
@@ -343,7 +325,6 @@ export declare const decodeRetentionRunRow: (input: unknown, options?: import("e
     readonly cursorKind: "track";
     readonly cursorId: Uuid<Track> | null;
     readonly stats: {
-        readonly archived: number;
         readonly trashed: number;
         readonly kept: number;
         readonly skippedInRotation: number;
@@ -361,7 +342,6 @@ export declare const decodeRetentionRunRow: (input: unknown, options?: import("e
     readonly cursorKind: "recording";
     readonly cursorId: Uuid<Tape> | null;
     readonly stats: {
-        readonly archived: number;
         readonly trashed: number;
         readonly kept: number;
         readonly skippedInRotation: number;

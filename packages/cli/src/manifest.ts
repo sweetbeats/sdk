@@ -31,7 +31,7 @@ const manifestSchema = Schema.Struct({
 export type Manifest = typeof manifestSchema.Type;
 export type StationEntries = Manifest['stations'][StationSlug];
 
-export const emptyManifest: Manifest = { version: 1, stations: {} };
+const emptyManifest: Manifest = { version: 1, stations: {} };
 
 const decodeManifest = Schema.decodeUnknownResult(Schema.fromJsonString(manifestSchema));
 const encodeManifest = Schema.encodeSync(Schema.fromJsonString(manifestSchema, { space: 2 }));

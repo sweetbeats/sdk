@@ -34,6 +34,9 @@ export declare const royaltyCredentialsPayloadSchema: Schema.Struct<{
 }>;
 export interface RoyaltyCredentialsPayload extends Schema.Struct.Type<typeof royaltyCredentialsPayloadSchema.fields> {
 }
+export declare const RoyaltyCredentialField: readonly ['username', 'password', 'totpSeed', 'sftpPrivateKey'];
+export type RoyaltyCredentialField = (typeof RoyaltyCredentialField)[number];
+export declare const royaltyCredentialFieldsSchema: Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>;
 export declare const royaltyTargetConfigSchema: Schema.Struct<{
     readonly createdAt: Schema.refine<Timestamp, Schema.String>;
     readonly updatedAt: Schema.refine<Timestamp, Schema.String>;
@@ -53,6 +56,7 @@ export declare const royaltyTargetConfigSchema: Schema.Struct<{
     readonly sftpPublicKey: Schema.optionalKey<Schema.NullishOr<Schema.refine<SshPublicKey, Schema.String>>>;
     readonly requireApproval: Schema.Boolean;
     readonly hasCredentials: Schema.Boolean;
+    readonly credentialFields: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Literals<readonly ["username", "password", "totpSeed", "sftpPrivateKey"]>>>>;
     readonly credentialsUpdatedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
     readonly hasSessionState: Schema.Boolean;
     readonly addedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
@@ -209,7 +213,9 @@ export declare const decodeRoyaltyTargetRow: (input: unknown, options?: import("
     readonly requireApproval: boolean;
     readonly hasCredentials: boolean;
     readonly hasSessionState: boolean;
+    readonly credentialFields?: readonly ("password" | "sftpPrivateKey" | "totpSeed" | "username")[] | null | undefined;
 }, Schema.SchemaError, never>;
+export declare const encodeRoyaltyCredentialFields: (input: readonly ("password" | "sftpPrivateKey" | "totpSeed" | "username")[], options?: import("effect/SchemaAST").ParseOptions) => string;
 export declare const decodeRoyaltySubmissionRow: (input: unknown, options?: import("effect/SchemaAST").ParseOptions) => import("effect/Effect").Effect<{
     readonly createdAt: Timestamp;
     readonly updatedAt: Timestamp;

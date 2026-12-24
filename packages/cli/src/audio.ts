@@ -33,11 +33,7 @@ export type Measured = { readonly contentType: MediaType; readonly durationMs: n
 // codecs, and `durationMs` is the term the rotation clock walks. The frames
 // are summed rather than estimated from size and bitrate, so a VBR file is
 // exact. Returns the reason on failure.
-export const measure = (name: string, bytes: Uint8Array): Measured | string => {
-  const extension = extname(name).toLowerCase();
-  if (!(extension in CUTTABLE)) {
-    return `${extension === '' ? 'a file with no extension' : extension} is not MP3 or AAC`;
-  }
+export const measure = (bytes: Uint8Array): Measured | string => {
   const body = stripPackedAudioId3(bytes);
   const framing = detectFraming(body);
   if (framing === null) {

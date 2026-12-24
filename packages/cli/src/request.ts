@@ -216,7 +216,10 @@ export const buildRequest = async (
       ),
     };
   })();
-  return { request: { ...params, ...query, ...payload }, fields: fieldsOfCall(call) };
+  // The client encodes an endpoint's headers whenever it declares some, and
+  // refuses a request that leaves the object out.
+  const headers = op.takesHeaders ? { headers: {} } : {};
+  return { request: { ...params, ...query, ...headers, ...payload }, fields: fieldsOfCall(call) };
 };
 
 export const wantsAll = (call: Call): boolean => isSet(call, 'all');

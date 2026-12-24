@@ -111,21 +111,6 @@ export const resolveContext = async (
   };
 };
 
-// For a command that only needs the station, which is the one thing a token
-// is not needed to name: `login` and `logout`.
-export const resolveStation = async (
-  flags: Pick<ContextFlags, 'station'>,
-  env: Env,
-  config: ConfigStore,
-): Promise<Result.Result<StationSlug, string>> => {
-  const text = flags.station ?? env['SWEETBEATS_STATION'] ?? (await config.get()).station;
-  return isNil(text)
-    ? Result.fail(
-        'no station: pass --station, set SWEETBEATS_STATION, or run: sweetbeats use <station>',
-      )
-    : decoded(decodeStation(text), 'the station is not a station slug', '');
-};
-
 export const decodeToken = (text: string): Result.Result<ApiToken, string> =>
   decoded(decodeApiToken(text), 'the token is not an API token', text);
 
