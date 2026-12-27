@@ -98,7 +98,7 @@ export declare const royaltyHostKeySchema: Schema.Struct<{
 }>;
 export interface RoyaltyHostKey extends Schema.Struct.Type<typeof royaltyHostKeySchema.fields> {
 }
-export declare const RoyaltyConnectionFailure: readonly ['not_configured', 'service_unavailable', 'host_not_allowed', 'unreachable', 'host_key_mismatch', 'auth_failed', 'path_missing', 'permission_denied', 'mfa_required', 'captcha', 'portal_off_origin', 'login_not_confirmed', 'model_unavailable', 'unknown'];
+export declare const RoyaltyConnectionFailure: readonly ['not_configured', 'service_unavailable', 'host_not_allowed', 'unreachable', 'host_key_mismatch', 'auth_failed', 'path_missing', 'permission_denied', 'mfa_required', 'captcha', 'portal_off_origin', 'portal_refused', 'page_not_loaded', 'login_not_confirmed', 'model_unavailable', 'unknown'];
 export type RoyaltyConnectionFailure = (typeof RoyaltyConnectionFailure)[number];
 export declare const royaltyHostKeyResultSchema: Schema.Union<readonly [Schema.Struct<{
     readonly ok: Schema.Literal<true>;
@@ -109,7 +109,7 @@ export declare const royaltyHostKeyResultSchema: Schema.Union<readonly [Schema.S
     }>;
 }>, Schema.Struct<{
     readonly ok: Schema.Literal<false>;
-    readonly failure: Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown"]>;
+    readonly failure: Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown"]>;
 }>]>;
 export type RoyaltyHostKeyResult = typeof royaltyHostKeyResultSchema.Type;
 export declare const RoyaltyTestableTransport: readonly ['sftp', 'browser'];
@@ -121,7 +121,7 @@ export declare const royaltyConnectionCheckSchema: Schema.Union<readonly [Schema
 }>, Schema.Struct<{
     readonly ok: Schema.Literal<false>;
     readonly transport: Schema.Literals<readonly ["sftp", "browser"]>;
-    readonly failure: Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown"]>;
+    readonly failure: Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown"]>;
     readonly checkedAt: Schema.refine<Timestamp, Schema.String>;
 }>]>;
 export type RoyaltyConnectionCheck = typeof royaltyConnectionCheckSchema.Type;
@@ -350,7 +350,7 @@ export interface PortalSurveyResult extends Schema.Struct.Type<typeof portalSurv
 }
 export declare const PortalSurveyStatus: readonly ['running', 'complete', 'failed'];
 export type PortalSurveyStatus = (typeof PortalSurveyStatus)[number];
-export declare const PortalSurveyFailure: readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"];
+export declare const PortalSurveyFailure: readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"];
 export type PortalSurveyFailure = (typeof PortalSurveyFailure)[number];
 export declare const portalSurveySchema: Schema.Struct<{
     readonly createdAt: Schema.refine<Timestamp, Schema.String>;
@@ -360,7 +360,7 @@ export declare const portalSurveySchema: Schema.Struct<{
     readonly stationId: Schema.refine<Uuid<Station>, Schema.String>;
     readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
     readonly status: Schema.Literals<readonly ["running", "complete", "failed"]>;
-    readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+    readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
     readonly result: Schema.optionalKey<Schema.NullishOr<Schema.Struct<{
         readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -399,7 +399,7 @@ export declare const decodePortalSurveyRow: (input: unknown, options?: import("e
     readonly stationId: Uuid<Station>;
     readonly target: "ascap" | "bmi" | "sesac" | "soundexchange";
     readonly status: "complete" | "failed" | "running";
-    readonly failure?: "auth_failed" | "captcha" | "host_key_mismatch" | "host_not_allowed" | "login_not_confirmed" | "mfa_required" | "model_unavailable" | "not_configured" | "path_missing" | "permission_denied" | "portal_off_origin" | "service_unavailable" | "survey_incomplete" | "unknown" | "unreachable" | null | undefined;
+    readonly failure?: "auth_failed" | "captcha" | "host_key_mismatch" | "host_not_allowed" | "login_not_confirmed" | "mfa_required" | "model_unavailable" | "not_configured" | "page_not_loaded" | "path_missing" | "permission_denied" | "portal_off_origin" | "portal_refused" | "service_unavailable" | "survey_incomplete" | "unknown" | "unreachable" | null | undefined;
     readonly workflowInstanceId?: ExternalId<"workflowInstance"> | null | undefined;
     readonly finishedAt?: Timestamp | null | undefined;
     readonly result?: {

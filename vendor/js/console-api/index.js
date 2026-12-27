@@ -32,8 +32,6 @@ import {
   historyImportSchema,
   historyMappingSchema,
   hostedShowSchema,
-  memberPreferenceInputSchema,
-  memberPreferenceSchema,
   nullish,
   playSchema,
   playlistCreateInputSchema,
@@ -85,7 +83,7 @@ import {
   trackUpdateInputSchema,
   webhookDeliverySchema,
   webhookSchema
-} from "../shared/chunk-H3SDCSBH.js";
+} from "../shared/chunk-XY3IOJQL.js";
 import "../shared/chunk-STG5QUVA.js";
 import {
   PLATFORM_SCRIPTS,
@@ -181,13 +179,13 @@ var platformAuxVocabulary = {
 };
 
 // packages/console-api/src/api.ts
-import { Schema as Schema31 } from "effect";
+import { Schema as Schema30 } from "effect";
 import {
   HttpApi,
-  HttpApiEndpoint as HttpApiEndpoint10,
-  HttpApiGroup as HttpApiGroup10,
+  HttpApiEndpoint as HttpApiEndpoint9,
+  HttpApiGroup as HttpApiGroup9,
   HttpApiSchema as HttpApiSchema10,
-  OpenApi as OpenApi3
+  OpenApi as OpenApi2
 } from "effect/unstable/httpapi";
 
 // packages/entitlements/src/definitions.ts
@@ -3716,22 +3714,6 @@ var webhooksGroup = HttpApiGroup8.make("webhooks").add(
   )
 );
 
-// packages/console-api/src/preferences.ts
-import { Schema as Schema30 } from "effect";
-import { HttpApiEndpoint as HttpApiEndpoint9, HttpApiGroup as HttpApiGroup9, OpenApi as OpenApi2 } from "effect/unstable/httpapi";
-var preferencesGroup = HttpApiGroup9.make("preferences").add(
-  HttpApiEndpoint9.get("list", "/preferences", {
-    success: Schema30.Array(memberPreferenceSchema),
-    error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
-  })
-).add(
-  HttpApiEndpoint9.put("put", "/preferences", {
-    payload: memberPreferenceInputSchema,
-    success: memberPreferenceSchema,
-    error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
-  })
-).annotate(OpenApi2.Exclude, true);
-
 // packages/console-api/src/api.ts
 var filterableFields = (fields) => strongKeys(fields);
 var trackParams = { trackId: Uuid() };
@@ -3739,20 +3721,20 @@ var playlistParams = { playlistId: Uuid() };
 var showParams = { showId: Uuid() };
 var playParams = { playId: Uuid() };
 var tapeParams = { tapeSlug: TapeSlug };
-var tagsPayloadSchema = Schema31.Struct({ tags: Schema31.Array(Schema31.NonEmptyString) });
-var sinceQuery2 = { since: Schema31.optional(sinceMark) };
-var viewerGroup = HttpApiGroup10.make("viewer").add(
+var tagsPayloadSchema = Schema30.Struct({ tags: Schema30.Array(Schema30.NonEmptyString) });
+var sinceQuery2 = { since: Schema30.optional(sinceMark) };
+var viewerGroup = HttpApiGroup9.make("viewer").add(
   documented(
-    HttpApiEndpoint10.get("me", "/me", {
+    HttpApiEndpoint9.get("me", "/me", {
       success: viewerSchema,
       error: UnauthorizedSchema
     }),
     "viewer.me"
   )
 );
-var stationGroup = HttpApiGroup10.make("station").add(
+var stationGroup = HttpApiGroup9.make("station").add(
   documented(
-    HttpApiEndpoint10.get("get", "/station", {
+    HttpApiEndpoint9.get("get", "/station", {
       success: withEtag(stationWithAvailabilitySchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
     }),
@@ -3760,9 +3742,9 @@ var stationGroup = HttpApiGroup10.make("station").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("update", "/station", {
+    HttpApiEndpoint9.patch("update", "/station", {
       payload: stationUpdateInputSchema,
-      headers: { "if-match": Schema31.optional(Schema31.String) },
+      headers: { "if-match": Schema30.optional(Schema30.String) },
       success: withEtag(stationWithAvailabilitySchema),
       error: [
         UnauthorizedSchema,
@@ -3777,27 +3759,16 @@ var stationGroup = HttpApiGroup10.make("station").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("dashboard", "/station/dashboard", {
+    HttpApiEndpoint9.get("dashboard", "/station/dashboard", {
       success: dashboardSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
     }),
     "station.dashboard"
   )
 );
-var airGroup = HttpApiGroup10.make("air").add(
-  HttpApiEndpoint10.post("goOffAir", "/station/off-air", {
-    success: airStatusSchema,
-    error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
-  })
-).add(
-  HttpApiEndpoint10.post("markDiscontinuity", "/station/discontinuity", {
-    success: HttpApiSchema10.NoContent,
-    error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
-  })
-).annotate(OpenApi3.Exclude, true);
-var teamGroup = HttpApiGroup10.make("team").add(
+var teamGroup = HttpApiGroup9.make("team").add(
   documented(
-    HttpApiEndpoint10.get("members", "/team/members", {
+    HttpApiEndpoint9.get("members", "/team/members", {
       query: teamMembersResource.query,
       success: teamMembersResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -3807,7 +3778,7 @@ var teamGroup = HttpApiGroup10.make("team").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("invitations", "/team/invitations", {
+    HttpApiEndpoint9.get("invitations", "/team/invitations", {
       query: teamInvitationsResource.query,
       success: teamInvitationsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -3817,7 +3788,7 @@ var teamGroup = HttpApiGroup10.make("team").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("updateMember", "/team/:memberId", {
+    HttpApiEndpoint9.patch("updateMember", "/team/:memberId", {
       params: { memberId: MemberId },
       payload: teamMemberUpdateInputSchema,
       success: memberSchema,
@@ -3833,7 +3804,7 @@ var teamGroup = HttpApiGroup10.make("team").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("cancelInvitation", "/team/invitations/:invitationId/cancel", {
+    HttpApiEndpoint9.post("cancelInvitation", "/team/invitations/:invitationId/cancel", {
       params: { invitationId: ExternalId("authInvitation") },
       success: HttpApiSchema10.NoContent,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -3842,7 +3813,7 @@ var teamGroup = HttpApiGroup10.make("team").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("resendInvitation", "/team/invitations/:invitationId/resend", {
+    HttpApiEndpoint9.post("resendInvitation", "/team/invitations/:invitationId/resend", {
       params: { invitationId: ExternalId("authInvitation") },
       success: invitationLinkSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -3851,7 +3822,7 @@ var teamGroup = HttpApiGroup10.make("team").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("getInvitation", "/team/invitations/:invitationId", {
+    HttpApiEndpoint9.get("getInvitation", "/team/invitations/:invitationId", {
       params: { invitationId: ExternalId("authInvitation") },
       success: invitationLookupSchema,
       error: [NotFoundSchema]
@@ -3859,14 +3830,14 @@ var teamGroup = HttpApiGroup10.make("team").add(
     "team.getInvitation"
   )
 );
-var rolesGroup = HttpApiGroup10.make("roles").add(
+var rolesGroup = HttpApiGroup9.make("roles").add(
   // Small — the built-ins plus whatever a station has created — and paged in
   // memory rather than by a SQL keyset: the built-ins are a compiled array,
   // not rows, so there is no single column both halves could be ordered by
   // in the database. No filterable field of its own; the envelope is worth
   // having for consistency even here. issue#177.
   documented(
-    HttpApiEndpoint10.get("list", "/roles", {
+    HttpApiEndpoint9.get("list", "/roles", {
       query: rolesResource.query,
       success: rolesResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -3876,7 +3847,7 @@ var rolesGroup = HttpApiGroup10.make("roles").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("get", "/roles/:roleId", {
+    HttpApiEndpoint9.get("get", "/roles/:roleId", {
       params: { roleId: ExternalId("authRole") },
       success: roleSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -3885,7 +3856,7 @@ var rolesGroup = HttpApiGroup10.make("roles").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("create", "/roles", {
+    HttpApiEndpoint9.post("create", "/roles", {
       payload: roleCreateInputSchema,
       success: roleSchema.pipe(HttpApiSchema10.status(201)),
       error: [
@@ -3900,7 +3871,7 @@ var rolesGroup = HttpApiGroup10.make("roles").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("update", "/roles/:roleId", {
+    HttpApiEndpoint9.patch("update", "/roles/:roleId", {
       params: { roleId: ExternalId("authRole") },
       payload: roleUpdateInputSchema,
       success: roleSchema,
@@ -3916,7 +3887,7 @@ var rolesGroup = HttpApiGroup10.make("roles").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.make("DELETE")("remove", "/roles/:roleId", {
+    HttpApiEndpoint9.make("DELETE")("remove", "/roles/:roleId", {
       params: { roleId: ExternalId("authRole") },
       success: HttpApiSchema10.NoContent,
       error: [
@@ -3930,9 +3901,9 @@ var rolesGroup = HttpApiGroup10.make("roles").add(
     "roles.remove"
   )
 );
-var liveGrantsGroup = HttpApiGroup10.make("liveGrants").add(
+var liveGrantsGroup = HttpApiGroup9.make("liveGrants").add(
   documented(
-    HttpApiEndpoint10.get("list", "/live-grants", {
+    HttpApiEndpoint9.get("list", "/live-grants", {
       query: liveGrantsResource.query,
       success: liveGrantsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -3942,7 +3913,7 @@ var liveGrantsGroup = HttpApiGroup10.make("liveGrants").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("update", "/live-grants", {
+    HttpApiEndpoint9.patch("update", "/live-grants", {
       payload: liveGrantUpdateInputSchema,
       success: liveGrantSchema,
       error: [
@@ -3957,9 +3928,9 @@ var liveGrantsGroup = HttpApiGroup10.make("liveGrants").add(
     "liveGrants.update"
   )
 );
-var sourceKeyGroup = HttpApiGroup10.make("sourceKey").add(
+var sourceKeyGroup = HttpApiGroup9.make("sourceKey").add(
   documented(
-    HttpApiEndpoint10.get("status", "/source-key", {
+    HttpApiEndpoint9.get("status", "/source-key", {
       success: sourceKeyStatusSchema,
       error: [UnauthorizedSchema, NotFoundSchema]
     }),
@@ -3967,7 +3938,7 @@ var sourceKeyGroup = HttpApiGroup10.make("sourceKey").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("mint", "/source-key", {
+    HttpApiEndpoint9.post("mint", "/source-key", {
       success: sourceKeySecretSchema.pipe(HttpApiSchema10.status(201)),
       error: [
         UnauthorizedSchema,
@@ -3981,7 +3952,7 @@ var sourceKeyGroup = HttpApiGroup10.make("sourceKey").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("mintBrowser", "/source-key/browser", {
+    HttpApiEndpoint9.post("mintBrowser", "/source-key/browser", {
       success: sourceKeySecretSchema.pipe(HttpApiSchema10.status(201)),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
@@ -3989,7 +3960,7 @@ var sourceKeyGroup = HttpApiGroup10.make("sourceKey").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("regenerate", "/source-key/:memberId/regenerate", {
+    HttpApiEndpoint9.post("regenerate", "/source-key/:memberId/regenerate", {
       params: { memberId: MemberId },
       success: sourceKeySecretSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -3998,7 +3969,7 @@ var sourceKeyGroup = HttpApiGroup10.make("sourceKey").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.make("DELETE")("revoke", "/source-keys/:memberId", {
+    HttpApiEndpoint9.make("DELETE")("revoke", "/source-keys/:memberId", {
       params: { memberId: MemberId },
       success: HttpApiSchema10.NoContent,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4006,25 +3977,25 @@ var sourceKeyGroup = HttpApiGroup10.make("sourceKey").add(
     "sourceKey.revoke"
   )
 );
-var libraryGroup = HttpApiGroup10.make("library").add(
+var libraryGroup = HttpApiGroup9.make("library").add(
   documented(
-    HttpApiEndpoint10.get("tracks", "/tracks", {
+    HttpApiEndpoint9.get("tracks", "/tracks", {
       query: {
         ...sinceQuery2,
         ...tracksResource.query,
-        search: Schema31.optional(Schema31.String),
+        search: Schema30.optional(Schema30.String),
         // Repeatable. Several tags mean "carries all of these", not "any" —
         // narrowing is what a filter is for. Kept as its own query param
         // rather than folded into `filter[tag]`: the shared filter grammar's
         // `in` means "any of", and this means "all of" — a second op the
         // grammar has no name for, so this stays what it already was rather
         // than a filter that lies about its own semantics.
-        tag: Schema31.optional(Schema31.Array(Schema31.String)),
+        tag: Schema30.optional(Schema30.Array(Schema30.String)),
         // A saved view by id or slug, applied server-side before the page is cut:
         // the view's search, tags and columns, on top of any other filter here.
         // Resolved among the views the caller can see; a station view wins over a
         // personal view with the same slug.
-        view: Schema31.optional(ViewRef)
+        view: Schema30.optional(ViewRef)
       },
       success: tracksResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4034,7 +4005,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("get", "/tracks/:trackId", {
+    HttpApiEndpoint9.get("get", "/tracks/:trackId", {
       params: trackParams,
       success: taggedTrackSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -4043,7 +4014,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("createTrack", "/tracks", {
+    HttpApiEndpoint9.post("createTrack", "/tracks", {
       payload: trackCreateInputSchema,
       success: taggedTrackSchema.pipe(HttpApiSchema10.status(201)),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4052,7 +4023,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("updateTrack", "/tracks/:trackId", {
+    HttpApiEndpoint9.patch("updateTrack", "/tracks/:trackId", {
       params: trackParams,
       payload: trackUpdateInputSchema,
       success: taggedTrackSchema,
@@ -4062,7 +4033,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("setTags", "/tracks/:trackId/tags", {
+    HttpApiEndpoint9.put("setTags", "/tracks/:trackId/tags", {
       params: trackParams,
       payload: tagsPayloadSchema,
       success: taggedTrackSchema,
@@ -4072,7 +4043,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.make("DELETE")("removeTrack", "/tracks/:trackId", {
+    HttpApiEndpoint9.make("DELETE")("removeTrack", "/tracks/:trackId", {
       params: trackParams,
       success: HttpApiSchema10.NoContent,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4081,7 +4052,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("resegment", "/tracks/:trackId/segment", {
+    HttpApiEndpoint9.post("resegment", "/tracks/:trackId/segment", {
       params: trackParams,
       success: taggedTrackSchema,
       error: [
@@ -4096,7 +4067,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("rejectMatch", "/tracks/:trackId/reject-match", {
+    HttpApiEndpoint9.post("rejectMatch", "/tracks/:trackId/reject-match", {
       params: trackParams,
       success: taggedTrackSchema,
       error: [
@@ -4111,7 +4082,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("processing", "/processing", {
+    HttpApiEndpoint9.get("processing", "/processing", {
       query: processingResource.query,
       success: processingResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4121,7 +4092,7 @@ var libraryGroup = HttpApiGroup10.make("library").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("tags", "/tags", {
+    HttpApiEndpoint9.get("tags", "/tags", {
       // Small and station-curated — issue#177's own point that the envelope is
       // worth having for consistency even here, since a real cursor walk over
       // a station's tag vocabulary rarely matters. No filterable field of its
@@ -4134,8 +4105,8 @@ var libraryGroup = HttpApiGroup10.make("library").add(
     tagsResource.extras
   )
 );
-var playlistsFilterSchema = Schema31.Struct({
-  showId: Schema31.optional(filterValueSchema)
+var playlistsFilterSchema = Schema30.Struct({
+  showId: Schema30.optional(filterValueSchema)
 });
 var playlistsQuery = {
   ...sinceQuery2,
@@ -4144,12 +4115,12 @@ var playlistsQuery = {
   // the view's search, tags and columns, on top of any other filter here.
   // Resolved among the views the caller can see; a station view wins over a
   // personal view with the same slug.
-  view: Schema31.optional(ViewRef),
-  filter: Schema31.optional(Schema31.fromJsonString(playlistsFilterSchema))
+  view: Schema30.optional(ViewRef),
+  filter: Schema30.optional(Schema30.fromJsonString(playlistsFilterSchema))
 };
-var playlistsGroup = HttpApiGroup10.make("playlists").add(
+var playlistsGroup = HttpApiGroup9.make("playlists").add(
   documented(
-    HttpApiEndpoint10.get("list", "/playlists", {
+    HttpApiEndpoint9.get("list", "/playlists", {
       query: playlistsQuery,
       success: playlistsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4159,7 +4130,7 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("get", "/playlists/:playlistId", {
+    HttpApiEndpoint9.get("get", "/playlists/:playlistId", {
       params: playlistParams,
       success: playlistSummarySchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -4168,7 +4139,7 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("create", "/playlists", {
+    HttpApiEndpoint9.post("create", "/playlists", {
       payload: playlistCreateInputSchema,
       success: playlistSchema.pipe(HttpApiSchema10.status(201)),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4177,7 +4148,7 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("setTags", "/playlists/:playlistId/tags", {
+    HttpApiEndpoint9.put("setTags", "/playlists/:playlistId/tags", {
       params: playlistParams,
       payload: tagsPayloadSchema,
       success: playlistSummarySchema,
@@ -4190,7 +4161,7 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   // thousands of entries is exactly what this pages against; there is
   // nothing on it to filter by, so the envelope carries only `limit`/`cursor`.
   documented(
-    HttpApiEndpoint10.get("entries", "/playlists/:playlistId/entries", {
+    HttpApiEndpoint9.get("entries", "/playlists/:playlistId/entries", {
       params: playlistParams,
       query: entriesResource.query,
       success: entriesResource.success,
@@ -4201,11 +4172,11 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("setEntries", "/playlists/:playlistId/entries", {
+    HttpApiEndpoint9.put("setEntries", "/playlists/:playlistId/entries", {
       params: playlistParams,
-      payload: Schema31.Struct({ entries: Schema31.Array(playlistEntryCreateInputSchema) }),
-      headers: { "if-match": Schema31.optional(Schema31.String) },
-      success: Schema31.Array(describedPlaylistEntrySchema),
+      payload: Schema30.Struct({ entries: Schema30.Array(playlistEntryCreateInputSchema) }),
+      headers: { "if-match": Schema30.optional(Schema30.String) },
+      success: Schema30.Array(describedPlaylistEntrySchema),
       error: [
         UnauthorizedSchema,
         NotFoundSchema,
@@ -4219,7 +4190,7 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
 ).add(
   // Bounded to one playlist's own edit history — issue#183.
   documented(
-    HttpApiEndpoint10.get("history", "/playlists/:playlistId/history", {
+    HttpApiEndpoint9.get("history", "/playlists/:playlistId/history", {
       params: playlistParams,
       query: historyResource.query,
       success: historyResource.success,
@@ -4230,7 +4201,7 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("versions", "/playlists/:playlistId/versions", {
+    HttpApiEndpoint9.get("versions", "/playlists/:playlistId/versions", {
       params: playlistParams,
       query: versionsResource.query,
       success: versionsResource.success,
@@ -4241,16 +4212,16 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("restoreVersion", "/playlists/:playlistId/versions/:versionId/restore", {
+    HttpApiEndpoint9.post("restoreVersion", "/playlists/:playlistId/versions/:versionId/restore", {
       params: { ...playlistParams, versionId: Uuid() },
-      success: Schema31.Array(describedPlaylistEntrySchema),
+      success: Schema30.Array(describedPlaylistEntrySchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
     "playlists.restoreVersion"
   )
 );
-var showsFilterSchema = Schema31.Struct({
-  hostId: Schema31.optional(filterValueSchema)
+var showsFilterSchema = Schema30.Struct({
+  hostId: Schema30.optional(filterValueSchema)
 });
 var showsQuery = {
   ...sinceQuery2,
@@ -4259,12 +4230,12 @@ var showsQuery = {
   // the view's search, tags and columns, on top of any other filter here.
   // Resolved among the views the caller can see; a station view wins over a
   // personal view with the same slug.
-  view: Schema31.optional(ViewRef),
-  filter: Schema31.optional(Schema31.fromJsonString(showsFilterSchema))
+  view: Schema30.optional(ViewRef),
+  filter: Schema30.optional(Schema30.fromJsonString(showsFilterSchema))
 };
-var showsGroup = HttpApiGroup10.make("shows").add(
+var showsGroup = HttpApiGroup9.make("shows").add(
   documented(
-    HttpApiEndpoint10.get("list", "/shows", {
+    HttpApiEndpoint9.get("list", "/shows", {
       query: showsQuery,
       success: showsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4274,7 +4245,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("get", "/shows/:showId", {
+    HttpApiEndpoint9.get("get", "/shows/:showId", {
       params: showParams,
       success: hostedShowSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -4283,7 +4254,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("create", "/shows", {
+    HttpApiEndpoint9.post("create", "/shows", {
       payload: showCreateInputSchema,
       success: showSchema.pipe(HttpApiSchema10.status(201)),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4292,10 +4263,10 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("update", "/shows/:showId", {
+    HttpApiEndpoint9.patch("update", "/shows/:showId", {
       params: showParams,
       payload: showUpdateInputSchema,
-      headers: { "if-match": Schema31.optional(Schema31.String) },
+      headers: { "if-match": Schema30.optional(Schema30.String) },
       success: withEtag(showSchema),
       error: [
         UnauthorizedSchema,
@@ -4309,7 +4280,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.make("DELETE")("remove", "/shows/:showId", {
+    HttpApiEndpoint9.make("DELETE")("remove", "/shows/:showId", {
       params: showParams,
       success: HttpApiSchema10.NoContent,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4321,7 +4292,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   // is exactly what this pages against; the envelope carries only
   // `limit`/`cursor`, since nothing on it is filterable.
   documented(
-    HttpApiEndpoint10.get("airings", "/shows/:showId/airings", {
+    HttpApiEndpoint9.get("airings", "/shows/:showId/airings", {
       params: showParams,
       query: airingsResource.query,
       success: airingsResource.success,
@@ -4332,9 +4303,9 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("setHost", "/shows/:showId/host", {
+    HttpApiEndpoint9.put("setHost", "/shows/:showId/host", {
       params: showParams,
-      payload: Schema31.Struct({ hostId: Schema31.NullOr(MemberId) }),
+      payload: Schema30.Struct({ hostId: Schema30.NullOr(MemberId) }),
       success: showSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
@@ -4342,7 +4313,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("setTags", "/shows/:showId/tags", {
+    HttpApiEndpoint9.put("setTags", "/shows/:showId/tags", {
       params: showParams,
       payload: tagsPayloadSchema,
       success: hostedShowSchema,
@@ -4351,19 +4322,19 @@ var showsGroup = HttpApiGroup10.make("shows").add(
     "shows.setTags"
   )
 );
-var scheduleFilterSchema = Schema31.Struct({
-  kind: Schema31.optional(filterValueSchema),
-  source: Schema31.optional(filterValueSchema),
-  showId: Schema31.optional(filterValueSchema)
+var scheduleFilterSchema = Schema30.Struct({
+  kind: Schema30.optional(filterValueSchema),
+  source: Schema30.optional(filterValueSchema),
+  showId: Schema30.optional(filterValueSchema)
 });
 var scheduleQuery = {
   ...sinceQuery2,
   ...scheduleResource.query,
-  filter: Schema31.optional(Schema31.fromJsonString(scheduleFilterSchema))
+  filter: Schema30.optional(Schema30.fromJsonString(scheduleFilterSchema))
 };
-var scheduleGroup = HttpApiGroup10.make("schedule").add(
+var scheduleGroup = HttpApiGroup9.make("schedule").add(
   documented(
-    HttpApiEndpoint10.get("list", "/schedule", {
+    HttpApiEndpoint9.get("list", "/schedule", {
       query: scheduleQuery,
       success: scheduleResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4373,7 +4344,7 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("occurrences", "/schedule/occurrences", {
+    HttpApiEndpoint9.get("occurrences", "/schedule/occurrences", {
       query: scheduleOccurrencesQuery,
       success: scheduleOccurrencesSuccess,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4382,7 +4353,7 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("get", "/schedule/:entryId", {
+    HttpApiEndpoint9.get("get", "/schedule/:entryId", {
       params: { entryId: Uuid() },
       success: scheduleEntrySchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -4391,7 +4362,7 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("create", "/schedule", {
+    HttpApiEndpoint9.post("create", "/schedule", {
       payload: scheduleEntryCreateInputSchema,
       success: scheduleEntrySchema.pipe(HttpApiSchema10.status(201)),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4400,7 +4371,7 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("update", "/schedule/:entryId", {
+    HttpApiEndpoint9.patch("update", "/schedule/:entryId", {
       params: { entryId: Uuid() },
       payload: scheduleEntryUpdateInputSchema,
       success: scheduleEntrySchema,
@@ -4410,7 +4381,7 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.make("DELETE")("remove", "/schedule/:entryId", {
+    HttpApiEndpoint9.make("DELETE")("remove", "/schedule/:entryId", {
       params: { entryId: Uuid() },
       success: HttpApiSchema10.NoContent,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4418,22 +4389,22 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
     "schedule.remove"
   )
 );
-var recordingsFilterSchema = Schema31.Struct({
-  showId: Schema31.optional(filterValueSchema)
+var recordingsFilterSchema = Schema30.Struct({
+  showId: Schema30.optional(filterValueSchema)
 });
 var recordingsQuery = {
-  since: Schema31.optional(sinceMark),
+  since: Schema30.optional(sinceMark),
   ...recordingsResource.query,
   // A saved view by id or slug, applied server-side before the page is cut:
   // the view's search, tags and columns, on top of any other filter here.
   // Resolved among the views the caller can see; a station view wins over a
   // personal view with the same slug.
-  view: Schema31.optional(ViewRef),
-  filter: Schema31.optional(Schema31.fromJsonString(recordingsFilterSchema))
+  view: Schema30.optional(ViewRef),
+  filter: Schema30.optional(Schema30.fromJsonString(recordingsFilterSchema))
 };
-var recordingsGroup = HttpApiGroup10.make("recordings").add(
+var recordingsGroup = HttpApiGroup9.make("recordings").add(
   documented(
-    HttpApiEndpoint10.get("list", "/recordings", {
+    HttpApiEndpoint9.get("list", "/recordings", {
       query: recordingsQuery,
       success: recordingsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4443,7 +4414,7 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("get", "/recordings/:tapeSlug", {
+    HttpApiEndpoint9.get("get", "/recordings/:tapeSlug", {
       params: tapeParams,
       success: taggedMaterializedTapeSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -4452,9 +4423,9 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("setPublished", "/recordings/:tapeSlug", {
+    HttpApiEndpoint9.patch("setPublished", "/recordings/:tapeSlug", {
       params: tapeParams,
-      payload: Schema31.Struct({ published: Schema31.Boolean }),
+      payload: Schema30.Struct({ published: Schema30.Boolean }),
       success: taggedMaterializedTapeSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
@@ -4462,7 +4433,7 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("previewUrl", "/recordings/:tapeSlug/preview-url", {
+    HttpApiEndpoint9.post("previewUrl", "/recordings/:tapeSlug/preview-url", {
       params: tapeParams,
       success: tapePreviewUrlSchema.pipe(HttpApiSchema10.status(201)),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4471,7 +4442,7 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("setTags", "/recordings/:tapeSlug/tags", {
+    HttpApiEndpoint9.put("setTags", "/recordings/:tapeSlug/tags", {
       params: tapeParams,
       payload: tagsPayloadSchema,
       success: taggedMaterializedTapeSchema,
@@ -4480,27 +4451,27 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
     "recordings.setTags"
   )
 );
-var playsFilterSchema = Schema31.Struct({
-  startedAt: Schema31.optional(filterValueSchema),
-  source: Schema31.optional(filterValueSchema),
-  showId: Schema31.optional(filterValueSchema),
-  playlistId: Schema31.optional(filterValueSchema)
+var playsFilterSchema = Schema30.Struct({
+  startedAt: Schema30.optional(filterValueSchema),
+  source: Schema30.optional(filterValueSchema),
+  showId: Schema30.optional(filterValueSchema),
+  playlistId: Schema30.optional(filterValueSchema)
 });
 var playsQuery = {
   // The aux send's watermark delta, unrelated to pagination: a bounded read
   // of what changed, always answered as a single page (`nextCursor: null`).
-  since: Schema31.optional(sinceMark),
+  since: Schema30.optional(sinceMark),
   ...playsResource.query,
   // Decoded from JSON rather than a nested struct directly: the wire format
   // a caller actually sends is `?filter[field][op]=value` bracket notation
   // (public-api.html §Conventions), which `denestFilterParams` collapses into
   // a single `filter=<json>` key before this ever runs — see that function's
   // own comment for why the router cannot decode the brackets itself.
-  filter: Schema31.optional(Schema31.fromJsonString(playsFilterSchema))
+  filter: Schema30.optional(Schema30.fromJsonString(playsFilterSchema))
 };
-var playsGroup = HttpApiGroup10.make("plays").add(
+var playsGroup = HttpApiGroup9.make("plays").add(
   documented(
-    HttpApiEndpoint10.get("list", "/plays", {
+    HttpApiEndpoint9.get("list", "/plays", {
       query: playsQuery,
       success: playsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4514,7 +4485,7 @@ var playsGroup = HttpApiGroup10.make("plays").add(
   // looked up again; the words the encoder sent are untouched. Only a matched
   // play can be rejected, so anything else answers 409.
   documented(
-    HttpApiEndpoint10.post("rejectMatch", "/plays/:playId/reject-match", {
+    HttpApiEndpoint9.post("rejectMatch", "/plays/:playId/reject-match", {
       params: playParams,
       success: playSchema,
       error: [
@@ -4532,9 +4503,9 @@ var playsGroup = HttpApiGroup10.make("plays").add(
   // only tracks. Marking a play as talk or a station ID clears a match it
   // holds, and the play is not looked up again.
   documented(
-    HttpApiEndpoint10.put("setKind", "/plays/:playId/kind", {
+    HttpApiEndpoint9.put("setKind", "/plays/:playId/kind", {
       params: playParams,
-      payload: Schema31.Struct({ kind: Schema31.Literals(PlayKind) }),
+      payload: Schema30.Struct({ kind: Schema30.Literals(PlayKind) }),
       success: playSchema,
       error: [
         UnauthorizedSchema,
@@ -4547,21 +4518,21 @@ var playsGroup = HttpApiGroup10.make("plays").add(
     "plays.setKind"
   )
 );
-var auditFilterSchema = Schema31.Struct({
-  actorId: Schema31.optional(filterValueSchema),
-  kind: Schema31.optional(filterValueSchema),
-  subjectType: Schema31.optional(filterValueSchema),
-  subjectId: Schema31.optional(filterValueSchema),
-  at: Schema31.optional(filterValueSchema)
+var auditFilterSchema = Schema30.Struct({
+  actorId: Schema30.optional(filterValueSchema),
+  kind: Schema30.optional(filterValueSchema),
+  subjectType: Schema30.optional(filterValueSchema),
+  subjectId: Schema30.optional(filterValueSchema),
+  at: Schema30.optional(filterValueSchema)
 });
 var auditQuery = {
   ...sinceQuery2,
   ...auditResource.query,
-  filter: Schema31.optional(Schema31.fromJsonString(auditFilterSchema))
+  filter: Schema30.optional(Schema30.fromJsonString(auditFilterSchema))
 };
-var auditGroup = HttpApiGroup10.make("audit").add(
+var auditGroup = HttpApiGroup9.make("audit").add(
   documented(
-    HttpApiEndpoint10.get("list", "/audit", {
+    HttpApiEndpoint9.get("list", "/audit", {
       query: auditQuery,
       success: auditResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4570,9 +4541,9 @@ var auditGroup = HttpApiGroup10.make("audit").add(
     { filterable: filterableFields(auditFilterSchema.fields), ...auditResource.extras }
   )
 );
-var importGroup = HttpApiGroup10.make("import").add(
+var importGroup = HttpApiGroup9.make("import").add(
   documented(
-    HttpApiEndpoint10.post("preview", "/import/preview", {
+    HttpApiEndpoint9.post("preview", "/import/preview", {
       payload: importRequestSchema,
       success: importPreviewSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4581,7 +4552,7 @@ var importGroup = HttpApiGroup10.make("import").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("apply", "/import", {
+    HttpApiEndpoint9.post("apply", "/import", {
       payload: importRequestSchema,
       success: importRunSchema.pipe(HttpApiSchema10.status(202)),
       error: [
@@ -4596,7 +4567,7 @@ var importGroup = HttpApiGroup10.make("import").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("runs", "/import/runs", {
+    HttpApiEndpoint9.get("runs", "/import/runs", {
       query: importRunsResource.query,
       success: importRunsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4606,7 +4577,7 @@ var importGroup = HttpApiGroup10.make("import").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("run", "/import/runs/:importId", {
+    HttpApiEndpoint9.get("run", "/import/runs/:importId", {
       params: { importId: Uuid() },
       success: importRunSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
@@ -4614,9 +4585,9 @@ var importGroup = HttpApiGroup10.make("import").add(
     "import.run"
   )
 );
-var reportsGroup = HttpApiGroup10.make("reports").add(
+var reportsGroup = HttpApiGroup9.make("reports").add(
   documented(
-    HttpApiEndpoint10.get("station", "/report", {
+    HttpApiEndpoint9.get("station", "/report", {
       success: accountReportSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
     }),
@@ -4624,7 +4595,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("royalty", "/reports/royalty", {
+    HttpApiEndpoint9.get("royalty", "/reports/royalty", {
       query: reportPeriodQuery,
       success: royaltyReportSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4633,7 +4604,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("audience", "/reports/audience", {
+    HttpApiEndpoint9.get("audience", "/reports/audience", {
       query: reportPeriodQuery,
       success: audienceReportSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4642,7 +4613,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("deliverySettings", "/reports/delivery", {
+    HttpApiEndpoint9.get("deliverySettings", "/reports/delivery", {
       success: reportDeliverySettingsSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
     }),
@@ -4650,7 +4621,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("updateDeliverySettings", "/reports/delivery", {
+    HttpApiEndpoint9.put("updateDeliverySettings", "/reports/delivery", {
       payload: reportDeliverySettingsInputSchema,
       success: reportDeliverySettingsSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4659,7 +4630,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("deliveries", "/reports/deliveries", {
+    HttpApiEndpoint9.get("deliveries", "/reports/deliveries", {
       query: { ...reportDeliveriesSinceQuery, ...reportDeliveriesResource.query },
       success: reportDeliveriesResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4669,16 +4640,16 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("preflight", "/reports/preflight", {
+    HttpApiEndpoint9.get("preflight", "/reports/preflight", {
       query: royaltyPreflightQuery,
-      success: Schema31.Array(royaltyPreflightTargetSchema),
+      success: Schema30.Array(royaltyPreflightTargetSchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
     }),
     "reports.preflight"
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("dataGaps", "/reports/data-gaps", {
+    HttpApiEndpoint9.get("dataGaps", "/reports/data-gaps", {
       query: dataGapsQuery,
       success: dataGapsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4688,7 +4659,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("enrich", "/reports/enrich", {
+    HttpApiEndpoint9.post("enrich", "/reports/enrich", {
       payload: royaltyEnrichPeriodInputSchema,
       success: royaltyEnrichPeriodResultSchema,
       error: [
@@ -4703,15 +4674,15 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("targets", "/reports/targets", {
-      success: Schema31.Array(royaltyTargetConfigSchema),
+    HttpApiEndpoint9.get("targets", "/reports/targets", {
+      success: Schema30.Array(royaltyTargetConfigSchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
     }),
     "reports.targets"
   )
 ).add(
   documented(
-    HttpApiEndpoint10.put("updateTarget", "/reports/targets/:target", {
+    HttpApiEndpoint9.put("updateTarget", "/reports/targets/:target", {
       params: royaltyTargetParams,
       payload: royaltyTargetConfigInputSchema,
       success: royaltyTargetConfigSchema,
@@ -4727,7 +4698,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.delete("clearTargetCredentials", "/reports/targets/:target/credentials", {
+    HttpApiEndpoint9.delete("clearTargetCredentials", "/reports/targets/:target/credentials", {
       params: royaltyTargetParams,
       success: royaltyTargetConfigSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4736,7 +4707,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.delete(
+    HttpApiEndpoint9.delete(
       "removeTargetCredential",
       "/reports/targets/:target/credentials/:field",
       {
@@ -4749,7 +4720,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("readTargetHostKey", "/reports/targets/:target/host-key", {
+    HttpApiEndpoint9.post("readTargetHostKey", "/reports/targets/:target/host-key", {
       params: royaltyTargetParams,
       payload: royaltyHostKeyRequestSchema,
       success: royaltyHostKeyResultSchema,
@@ -4765,7 +4736,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("generateTargetKey", "/reports/targets/:target/ssh-key", {
+    HttpApiEndpoint9.post("generateTargetKey", "/reports/targets/:target/ssh-key", {
       params: royaltyTargetParams,
       success: royaltyTargetConfigSchema,
       error: [
@@ -4780,7 +4751,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("testTarget", "/reports/targets/:target/test", {
+    HttpApiEndpoint9.post("testTarget", "/reports/targets/:target/test", {
       params: royaltyTargetParams,
       success: royaltyConnectionCheckSchema,
       error: [
@@ -4795,7 +4766,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("surveyTarget", "/reports/targets/:target/survey", {
+    HttpApiEndpoint9.post("surveyTarget", "/reports/targets/:target/survey", {
       params: royaltyTargetParams,
       success: portalSurveySchema.pipe(HttpApiSchema10.status(202)),
       error: [
@@ -4810,7 +4781,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("surveys", "/reports/surveys", {
+    HttpApiEndpoint9.get("surveys", "/reports/surveys", {
       query: { ...royaltySinceQuery, ...portalSurveysResource.query },
       success: portalSurveysResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4820,7 +4791,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("submissions", "/reports/submissions", {
+    HttpApiEndpoint9.get("submissions", "/reports/submissions", {
       query: { ...royaltySinceQuery, ...royaltySubmissionsResource.query },
       success: royaltySubmissionsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4830,7 +4801,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("submitPeriod", "/reports/submissions", {
+    HttpApiEndpoint9.post("submitPeriod", "/reports/submissions", {
       payload: royaltySubmitPeriodInputSchema,
       success: royaltySubmissionSchema,
       error: [
@@ -4846,7 +4817,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("filingPreview", "/reports/submissions/:submissionId/preview", {
+    HttpApiEndpoint9.get("filingPreview", "/reports/submissions/:submissionId/preview", {
       params: royaltySubmissionParams,
       success: royaltyFilingPreviewSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4855,7 +4826,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("filingCheck", "/reports/submissions/:submissionId/check", {
+    HttpApiEndpoint9.get("filingCheck", "/reports/submissions/:submissionId/check", {
       params: royaltySubmissionParams,
       success: royaltyFilingCheckSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4864,7 +4835,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("filingRows", "/reports/submissions/:submissionId/rows", {
+    HttpApiEndpoint9.get("filingRows", "/reports/submissions/:submissionId/rows", {
       params: royaltySubmissionParams,
       query: { ...royaltyFilingRowsResource.query, ...royaltyFilingRowsFilterFields },
       success: royaltyFilingRowsResource.success,
@@ -4875,7 +4846,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("actSubmission", "/reports/submissions/:submissionId/action", {
+    HttpApiEndpoint9.post("actSubmission", "/reports/submissions/:submissionId/action", {
       params: royaltySubmissionParams,
       payload: royaltySubmissionActionInputSchema,
       success: royaltySubmissionSchema,
@@ -4892,7 +4863,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.get("issues", "/reports/issues", {
+    HttpApiEndpoint9.get("issues", "/reports/issues", {
       query: { ...royaltySinceQuery, ...royaltyIssuesResource.query },
       success: royaltyIssuesResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4902,7 +4873,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("actIssue", "/reports/issues/:issueId/action", {
+    HttpApiEndpoint9.post("actIssue", "/reports/issues/:issueId/action", {
       params: royaltyIssueParams,
       payload: royaltyIssueActionInputSchema,
       success: royaltyIssueSchema,
@@ -4921,11 +4892,11 @@ var viewParams = { viewId: Uuid() };
 var viewsQuery = {
   ...sinceQuery2,
   ...viewsResource.query,
-  kind: Schema31.optional(Schema31.Literals(ViewKind))
+  kind: Schema30.optional(Schema30.Literals(ViewKind))
 };
-var viewsGroup = HttpApiGroup10.make("views").add(
+var viewsGroup = HttpApiGroup9.make("views").add(
   documented(
-    HttpApiEndpoint10.get("list", "/views", {
+    HttpApiEndpoint9.get("list", "/views", {
       query: viewsQuery,
       success: viewsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4935,7 +4906,7 @@ var viewsGroup = HttpApiGroup10.make("views").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.post("create", "/views", {
+    HttpApiEndpoint9.post("create", "/views", {
       payload: savedViewCreateInputSchema,
       success: savedViewSchema.pipe(HttpApiSchema10.status(201)),
       error: [
@@ -4950,7 +4921,7 @@ var viewsGroup = HttpApiGroup10.make("views").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.patch("update", "/views/:viewId", {
+    HttpApiEndpoint9.patch("update", "/views/:viewId", {
       params: viewParams,
       payload: savedViewUpdateInputSchema,
       success: savedViewSchema,
@@ -4967,7 +4938,7 @@ var viewsGroup = HttpApiGroup10.make("views").add(
   )
 ).add(
   documented(
-    HttpApiEndpoint10.make("DELETE")("remove", "/views/:viewId", {
+    HttpApiEndpoint9.make("DELETE")("remove", "/views/:viewId", {
       params: viewParams,
       success: HttpApiSchema10.NoContent,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
@@ -4976,7 +4947,7 @@ var viewsGroup = HttpApiGroup10.make("views").add(
   )
 );
 var PublicApi = HttpApi.make("console").add(viewerGroup).add(stationGroup).add(teamGroup).add(rolesGroup).add(liveGrantsGroup).add(sourceKeyGroup).add(libraryGroup).add(playlistsGroup).add(showsGroup).add(scheduleGroup).add(recordingsGroup).add(viewsGroup).add(playsGroup).add(auditGroup).add(reportsGroup).add(importGroup).add(tokensGroup).add(appsGroup).add(webhooksGroup).add(billingGroup).add(bugReportsGroup).add(retentionGroup).add(historyGroup).add(audienceGroup).prefix("/api/v1").annotateMerge(
-  OpenApi3.annotations({
+  OpenApi2.annotations({
     title: "sweet.beats.studio",
     version: "1.0.0",
     description: "Each station serves its API on its own host: https://<slug>.sweetbeats.studio/api/v1. Tokens work only on the station that issued them. Changes within v1 are additive: we may add fields, never remove or redefine existing fields, endpoints or methods.",
@@ -5005,9 +4976,6 @@ var PublicApi = HttpApi.make("console").add(viewerGroup).add(stationGroup).add(t
       security: [{ bearerAuth: [] }]
     })
   })
-);
-var ConsoleApi = PublicApi.add(airGroup.prefix("/api/v1")).add(
-  preferencesGroup.prefix("/api/v1")
 );
 
 // packages/console-api/src/dereference.ts
@@ -5189,9 +5157,9 @@ var withListing = (client) => ({
 });
 
 // packages/console-api/src/plays-csv.ts
-import { Schema as Schema32 } from "effect";
+import { Schema as Schema31 } from "effect";
 var PLAYS_CSV_PATH = "/api/plays.csv";
-var playsCsvQuery = Schema32.Struct({ from: PlaysBound, to: PlaysBound });
+var playsCsvQuery = Schema31.Struct({ from: PlaysBound, to: PlaysBound });
 export {
   AccentContrast,
   AccentContrastSchema,

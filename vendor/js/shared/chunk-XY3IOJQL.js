@@ -49,7 +49,7 @@ var AuditedAuxEntity = [
   "royaltySurvey",
   "audienceImport"
 ];
-var ConsoleAuxEntity = [...AuditedAuxEntity, "preference"];
+var ConsoleAuxEntity = [...AuditedAuxEntity, "preference", "royaltyPeriodCheck"];
 var ConsoleEventName = [
   "play.started",
   "play.ended",
@@ -1457,6 +1457,11 @@ var RoyaltyConnectionFailure = [
   "captcha",
   // The portal sent the browser to a host outside the body's domains.
   "portal_off_origin",
+  // The portal answered 403 before the browser had signed in: it does not
+  // admit an automated browser.
+  "portal_refused",
+  // The browser could not load the page: no such host, or no answer from it.
+  "page_not_loaded",
   // The browser finished without reaching a signed-in page.
   "login_not_confirmed",
   // The portal opened, but the model that reads it refused the request or did
@@ -2207,8 +2212,6 @@ export {
   historyImportSchema,
   PlayKind,
   playSchema,
-  memberPreferenceSchema,
-  memberPreferenceInputSchema,
   playlistSchema,
   playlistCreateInputSchema,
   playlistEntryCreateInputSchema,

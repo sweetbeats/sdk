@@ -139,7 +139,7 @@ export declare const portalSurveysResource: {
         readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
         readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
         readonly status: Schema.Literals<readonly ["running", "complete", "failed"]>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
         readonly result: Schema.optionalKey<Schema.NullishOr<Schema.Struct<{
             readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -180,7 +180,7 @@ export declare const portalSurveysResource: {
         readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
         readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
         readonly status: Schema.Literals<readonly ["running", "complete", "failed"]>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
         readonly result: Schema.optionalKey<Schema.NullishOr<Schema.Struct<{
             readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -218,7 +218,7 @@ export declare const portalSurveysResource: {
         readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
         readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
         readonly status: Schema.Literals<readonly ["running", "complete", "failed"]>;
-        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+        readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
         readonly result: Schema.optionalKey<Schema.NullishOr<Schema.Struct<{
             readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -275,7 +275,7 @@ export declare const portalSurveysResource: {
             readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
             readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
             readonly status: Schema.Literals<readonly ["running", "complete", "failed"]>;
-            readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+            readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
             readonly result: Schema.optionalKey<Schema.NullishOr<Schema.Struct<{
                 readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
                 readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -315,7 +315,7 @@ export declare const portalSurveysResource: {
             readonly stationId: Schema.refine<Uuid<import("../../db/src/index.js").Station>, Schema.String>;
             readonly target: Schema.Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
             readonly status: Schema.Literals<readonly ["running", "complete", "failed"]>;
-            readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+            readonly failure: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
             readonly result: Schema.optionalKey<Schema.NullishOr<Schema.Struct<{
                 readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
                 readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;

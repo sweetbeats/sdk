@@ -24,6 +24,7 @@ type ErrorOf<Method> = Method extends (request: never) => Effect.Effect<unknown,
 type ServicesOf<Method> = Method extends (request: never) => Effect.Effect<unknown, unknown, infer Services> ? Services : never;
 export declare const isListedPage: <Resource extends ListedResource, Request>(resource: Resource, request: Request, answer: unknown) => answer is ListedPage<Resource, QueryOf<Request>>;
 export declare const mismatch: (request: unknown) => Error;
+export declare const listing: <Resource extends ListedResource, Method extends (request: RequestOf<Method>) => Effect.Effect<unknown, ErrorOf<Method>, ServicesOf<Method>>>(resource: Resource, method: Method) => ListMethod<Resource, RequestOf<Method>, ErrorOf<Method>, ServicesOf<Method>>;
 export declare const clientLists: {
     roles: {
         list: {
@@ -6076,7 +6077,7 @@ export declare const clientLists: {
                 readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
                 readonly target: import("effect/Schema").Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
                 readonly status: import("effect/Schema").Literals<readonly ["running", "complete", "failed"]>;
-                readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+                readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
                 readonly result: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Struct<{
                     readonly accountNumber: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly licenseeName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -6117,7 +6118,7 @@ export declare const clientLists: {
                 readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
                 readonly target: import("effect/Schema").Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
                 readonly status: import("effect/Schema").Literals<readonly ["running", "complete", "failed"]>;
-                readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+                readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
                 readonly result: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Struct<{
                     readonly accountNumber: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly licenseeName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -6155,7 +6156,7 @@ export declare const clientLists: {
                 readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
                 readonly target: import("effect/Schema").Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
                 readonly status: import("effect/Schema").Literals<readonly ["running", "complete", "failed"]>;
-                readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+                readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
                 readonly result: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Struct<{
                     readonly accountNumber: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly licenseeName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -6212,7 +6213,7 @@ export declare const clientLists: {
                     readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
                     readonly target: import("effect/Schema").Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
                     readonly status: import("effect/Schema").Literals<readonly ["running", "complete", "failed"]>;
-                    readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+                    readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
                     readonly result: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Struct<{
                         readonly accountNumber: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                         readonly licenseeName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -6252,7 +6253,7 @@ export declare const clientLists: {
                     readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
                     readonly target: import("effect/Schema").Literals<readonly ["soundexchange", "bmi", "ascap", "sesac"]>;
                     readonly status: import("effect/Schema").Literals<readonly ["running", "complete", "failed"]>;
-                    readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
+                    readonly failure: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown", "survey_incomplete"]>>>;
                     readonly result: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Struct<{
                         readonly accountNumber: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                         readonly licenseeName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
