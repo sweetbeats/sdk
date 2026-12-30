@@ -71,6 +71,7 @@ export declare const royaltyRowSchema: Schema.Struct<{
     readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<Iswc, Schema.String>, Schema.String, never, never>>>;
     readonly trackId: Schema.optionalKey<Schema.NullishOr<Schema.refine<Uuid<Track>, Schema.String>>>;
+    readonly playId: Schema.optionalKey<Schema.NullishOr<Schema.refine<Uuid<Play>, Schema.String>>>;
     readonly reportedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
     readonly reportedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly performances: Schema.Int;
@@ -143,6 +144,7 @@ export declare const royaltyReportSchema: Schema.Struct<{
         readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<Iswc, Schema.String>, Schema.String, never, never>>>;
         readonly trackId: Schema.optionalKey<Schema.NullishOr<Schema.refine<Uuid<Track>, Schema.String>>>;
+        readonly playId: Schema.optionalKey<Schema.NullishOr<Schema.refine<Uuid<Play>, Schema.String>>>;
         readonly reportedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
         readonly reportedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly performances: Schema.Int;

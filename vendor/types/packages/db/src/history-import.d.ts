@@ -6,6 +6,8 @@ export declare const HistoryRole: readonly ['startedAt', 'endedAt', 'duration', 
 export type HistoryRole = (typeof HistoryRole)[number];
 export declare const DurationUnit: readonly ['seconds', 'milliseconds', 'clock'];
 export type DurationUnit = (typeof DurationUnit)[number];
+export declare const DateOrder: readonly ['monthFirst', 'dayFirst'];
+export type DateOrder = (typeof DateOrder)[number];
 export declare const historyMappingSchema: Schema.Struct<{
     readonly columns: Schema.Struct<{
         readonly startedAt: Schema.optionalKey<Schema.Int>;
@@ -24,6 +26,7 @@ export declare const historyMappingSchema: Schema.Struct<{
     }>;
     readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
     readonly timeZone: Schema.NullOr<Schema.refine<TimeZone, Schema.String>>;
+    readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
 }>;
 export type HistoryMapping = typeof historyMappingSchema.Type;
 export declare const HistoryImportStatus: readonly ['review', 'applying', 'applied', 'undoing', 'undone'];
@@ -57,6 +60,7 @@ export declare const historyImportSchema: Schema.Struct<{
         }>;
         readonly durationUnit: Schema.Literals<readonly ["seconds", "milliseconds", "clock"]>;
         readonly timeZone: Schema.NullOr<Schema.refine<TimeZone, Schema.String>>;
+        readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
     }>;
     readonly keepLines: Schema.$Array<Schema.Int>;
     readonly playsWritten: Schema.Int;
@@ -99,6 +103,7 @@ export declare const decodeHistoryImportRow: (input: unknown, options?: import("
         };
         readonly durationUnit: "clock" | "milliseconds" | "seconds";
         readonly timeZone: TimeZone | null;
+        readonly dateOrder?: "dayFirst" | "monthFirst";
     };
     readonly keepLines: readonly number[];
 }, Schema.SchemaError, never>;

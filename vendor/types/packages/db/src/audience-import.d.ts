@@ -13,6 +13,7 @@ export declare const audienceMappingSchema: Schema.Struct<{
         readonly group: Schema.optionalKey<Schema.Int>;
     }>;
     readonly timeZone: Schema.NullOr<Schema.refine<TimeZone, Schema.String>>;
+    readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
 }>;
 export type AudienceMapping = typeof audienceMappingSchema.Type;
 export declare const alwaysOnDecisionSchema: Schema.Struct<{
@@ -43,6 +44,7 @@ export declare const audienceImportSchema: Schema.Struct<{
             readonly group: Schema.optionalKey<Schema.Int>;
         }>;
         readonly timeZone: Schema.NullOr<Schema.refine<TimeZone, Schema.String>>;
+        readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
     }>;
     readonly decisions: Schema.$Array<Schema.Struct<{
         readonly group: Schema.NullOr<Schema.String>;
@@ -86,6 +88,7 @@ export declare const decodeAudienceImportRow: (input: unknown, options?: import(
             readonly group?: number;
         };
         readonly timeZone: TimeZone | null;
+        readonly dateOrder?: "dayFirst" | "monthFirst";
     };
     readonly decisions: readonly {
         readonly group: string | null;

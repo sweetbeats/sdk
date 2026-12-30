@@ -3763,6 +3763,9 @@ export declare const playsResource: {
         readonly label: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Iswc, Schema.String>, Schema.String, never, never>>>;
+        readonly correctedIsrc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Isrc, Schema.String>, Schema.String, never, never>>>;
+        readonly correctedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly correctedComposer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly matchedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
         readonly matchedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly matchedAlbum: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -3911,7 +3914,7 @@ export declare const playsResource: {
             readonly tags: Schema.$Array<Schema.NonEmptyString>;
         }>>;
     };
-    fields: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
+    fields: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
     full: Schema.Struct<{
         readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly updatedAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
@@ -3937,6 +3940,9 @@ export declare const playsResource: {
         readonly label: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Iswc, Schema.String>, Schema.String, never, never>>>;
+        readonly correctedIsrc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Isrc, Schema.String>, Schema.String, never, never>>>;
+        readonly correctedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly correctedComposer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly matchedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
         readonly matchedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly matchedAlbum: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -4107,6 +4113,9 @@ export declare const playsResource: {
         readonly label: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Iswc, Schema.String>, Schema.String, never, never>>>;
+        readonly correctedIsrc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Isrc, Schema.String>, Schema.String, never, never>>>;
+        readonly correctedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly correctedComposer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly matchedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
         readonly matchedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly matchedAlbum: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -4255,12 +4264,12 @@ export declare const playsResource: {
     listQuery: {
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "listeners" | "startedAt" | "title" | "updatedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly ("playlist" | "show" | "tape" | "track")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
-        fields: Schema.optional<Schema.refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+        fields: Schema.optional<Schema.refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     };
     extras: {
         sortable: readonly ["startedAt", "createdAt", "updatedAt", "title", "listeners"];
         expandable: ("playlist" | "show" | "tape" | "track")[];
-        selectable: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
+        selectable: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
@@ -4268,7 +4277,7 @@ export declare const playsResource: {
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "listeners" | "startedAt" | "title" | "updatedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly ("playlist" | "show" | "tape" | "track")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
-        fields: Schema.optional<Schema.refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
+        fields: Schema.optional<Schema.refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     };
     success: Schema.Union<readonly [Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -4297,6 +4306,9 @@ export declare const playsResource: {
             readonly label: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Iswc, Schema.String>, Schema.String, never, never>>>;
+            readonly correctedIsrc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Isrc, Schema.String>, Schema.String, never, never>>>;
+            readonly correctedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+            readonly correctedComposer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly matchedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
             readonly matchedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly matchedAlbum: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -4443,7 +4455,7 @@ export declare const playsResource: {
             }>>;
         }>>>;
         readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
-        readonly fields: Schema.$Array<Schema.Literals<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[]>>;
+        readonly fields: Schema.$Array<Schema.Literals<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
             readonly createdAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
@@ -4470,6 +4482,9 @@ export declare const playsResource: {
             readonly label: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Iswc, Schema.String>, Schema.String, never, never>>>;
+            readonly correctedIsrc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<import("../../types/src/index.js").Isrc, Schema.String>, Schema.String, never, never>>>;
+            readonly correctedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+            readonly correctedComposer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly matchedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
             readonly matchedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly matchedAlbum: Schema.optionalKey<Schema.NullishOr<Schema.String>>;

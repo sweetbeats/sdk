@@ -5,6 +5,7 @@ import { contractCommand } from './contract-command.ts';
 import { kebabCase } from './flags.ts';
 import { walkContract, type Operation } from './contract.ts';
 import { eventsTailCommand } from './events-command.ts';
+import { playExportsDownloadCommand } from './play-exports-download.ts';
 import { playsExportCommand } from './plays-export.ts';
 import { reportsExportCommand } from './royalty-export.ts';
 import { loginCommand, logoutCommand, useCommand, whoamiCommand } from './session-commands.ts';
@@ -28,6 +29,7 @@ const builtins = [
   whoamiCommand,
   eventsTailCommand,
   playsExportCommand,
+  playExportsDownloadCommand,
   reportsExportCommand,
   tracksUploadCommand,
 ] as const satisfies readonly Command[];

@@ -130,8 +130,15 @@ export declare const operationScopes: {
     readonly 'audience.undo': OperationScope;
     readonly 'audience.discard': OperationScope;
     readonly 'plays.list': OperationScope;
+    readonly 'playExports.list': OperationScope;
+    readonly 'playExports.create': OperationScope;
+    readonly 'playExports.get': OperationScope;
+    readonly 'playExports.remove': OperationScope;
     readonly 'plays.rejectMatch': OperationScope;
     readonly 'plays.setKind': OperationScope;
+    readonly 'plays.credits': OperationScope;
+    readonly 'plays.applyCredits': OperationScope;
+    readonly 'plays.setCredits': OperationScope;
     readonly 'audit.list': OperationScope;
     readonly 'import.preview': OperationScope;
     readonly 'import.apply': OperationScope;

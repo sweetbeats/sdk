@@ -28,6 +28,7 @@ export const aliases = [
   { words: ['tracks', 'resegment'], target: ['library', 'resegment'] },
   { words: ['tracks', 'reject-match'], target: ['library', 'rejectMatch'] },
   { words: ['roles', 'delete'], target: ['roles', 'remove'] },
+  { words: ['play-exports', 'delete'], target: ['playExports', 'remove'] },
   { words: ['shows', 'delete'], target: ['shows', 'remove'] },
   { words: ['schedule', 'delete'], target: ['schedule', 'remove'] },
   { words: ['views', 'delete'], target: ['views', 'remove'] },

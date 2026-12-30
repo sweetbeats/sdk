@@ -4,6 +4,7 @@ import {
   CalendarDate,
   type HistoryImport,
   type Play,
+  type PlayExport,
   type Playlist,
   type PlaylistVersion,
   type RetentionRule,
@@ -39,6 +40,7 @@ export const invitationId = Schema.decodeUnknownSync(ExternalId('authInvitation'
 export const issueId = Schema.decodeUnknownSync(Uuid<RoyaltyIssue>());
 export const memberId = Schema.decodeUnknownSync(MemberId);
 export const pageCursor = Schema.decodeUnknownSync(PageCursor);
+export const playExportId = Schema.decodeUnknownSync(Uuid<PlayExport>());
 export const playId = Schema.decodeUnknownSync(Uuid<Play>());
 export const playlistId = Schema.decodeUnknownSync(Uuid<Playlist>());
 export const roleId = Schema.decodeUnknownSync(ExternalId('authRole'));

@@ -41,6 +41,9 @@ export declare const playSchema: Schema.Struct<{
     readonly label: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly composer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly iswc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<Iswc, Schema.String>, Schema.String, never, never>>>;
+    readonly correctedIsrc: Schema.optionalKey<Schema.NullishOr<Schema.decodeTo<Schema.refine<Isrc, Schema.String>, Schema.String, never, never>>>;
+    readonly correctedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly correctedComposer: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly matchedTitle: Schema.optionalKey<Schema.NullishOr<Schema.NonEmptyString>>;
     readonly matchedArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly matchedAlbum: Schema.optionalKey<Schema.NullishOr<Schema.String>>;

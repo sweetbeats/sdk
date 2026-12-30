@@ -1,5 +1,11 @@
 import isNil from 'lodash/isNil.js';
-import { calendarDate, exportPlaysStream, timestamp, type PlaysBound } from '@sweet.beats/sdk';
+import {
+  calendarDate,
+  exportPlaysStream,
+  PlaysExportTimedOut,
+  timestamp,
+  type PlaysBound,
+} from '@sweet.beats/sdk';
 import { Result } from 'effect';
 import {
   COMMON_OPTIONS,
@@ -13,10 +19,10 @@ import { resolveContext } from './context.ts';
 import { renderFailure } from './failure.ts';
 
 // `plays export --from --to`: the airplay log as CSV on stdout, through the
-// SDK's `exportPlaysStream`. The route answers `text/csv`, which no schema
-// describes, so it is not a method of the generated client; its refusals are
-// the contract's problem errors all the same. The file is written chunk by
-// chunk as it arrives, so a year of plays is never held in memory.
+// SDK's `exportPlaysStream`, which starts an export on the station, waits for
+// it and inflates the zip as it arrives. The file is written chunk by chunk, so
+// a year of plays is never held in memory. The contract's own operations on an
+// export are the derived `play-exports` commands.
 
 // A bare date, `2026-07-01`, is whole days in the station's timezone; anything
 // else must be an ISO 8601 instant. The route reads them; the CLI only decides
@@ -36,7 +42,7 @@ const bound = (call: Call, name: 'from' | 'to'): PlaysBound | undefined => {
 
 type Range = { readonly from: PlaysBound; readonly to: PlaysBound };
 
-const copy = async (stream: ReadableStream<Uint8Array>, deps: Deps): Promise<void> => {
+export const copy = async (stream: ReadableStream<Uint8Array>, deps: Deps): Promise<void> => {
   const reader = stream.getReader();
   const next = async (): Promise<void> => {
     const chunk = await reader.read();
@@ -49,7 +55,22 @@ const copy = async (stream: ReadableStream<Uint8Array>, deps: Deps): Promise<voi
   await next();
 };
 
-const download = async (range: Range, call: Call, deps: Deps): Promise<number> => {
+// Seconds, as `--wait` gives them, or the SDK's own wait when it is not given.
+const waitOf = (call: Call): { readonly timeoutMs?: number } | undefined => {
+  const text = textOf(call, 'wait');
+  if (isNil(text)) {
+    return {};
+  }
+  const seconds = Number(text);
+  return Number.isFinite(seconds) && seconds > 0 ? { timeoutMs: seconds * 1000 } : undefined;
+};
+
+const download = async (
+  range: Range,
+  wait: { readonly timeoutMs?: number },
+  call: Call,
+  deps: Deps,
+): Promise<number> => {
   const resolution = await resolveContext(
     contextFlagsOf(call),
     deps.env,
@@ -61,10 +82,17 @@ const download = async (range: Range, call: Call, deps: Deps): Promise<number> =
     return 2;
   }
   const { config, secrets } = resolution.resolved;
-  const stream = await exportPlaysStream({ ...config, fetch: deps.fetch }, range).then(
+  const stream = await exportPlaysStream({ ...config, fetch: deps.fetch }, range, {
+    ...wait,
+    signal: deps.signal,
+  }).then(
     (opened) => opened,
     (error: unknown) => {
-      deps.out.stderr(renderFailure(error, { json: false, secrets }));
+      deps.out.stderr(
+        error instanceof PlaysExportTimedOut
+          ? `sweetbeats: export ${error.exportId} is still being written. Fetch it later with:\n  sweetbeats play-exports download ${error.exportId}`
+          : renderFailure(error, { json: false, secrets }),
+      );
       return undefined;
     },
   );
@@ -75,9 +103,8 @@ const download = async (range: Range, call: Call, deps: Deps): Promise<number> =
     await copy(stream, deps);
     return 0;
   } catch (error) {
-    // The station sends a 200 before it has read the last page, so a failure
-    // after that is not a status; it ends the stream in an error, and what was
-    // already written is a file that stops early.
+    // A download that breaks after its first byte ends the stream in an error,
+    // and what was already written is a file that stops early.
     deps.out.stderr(
       `sweetbeats: the airplay log stopped before its end, so the file is incomplete\n${renderFailure(error, { json: false, secrets })}`,
     );
@@ -96,14 +123,17 @@ export const playsExportCommand: Command = {
     help: COMMON_OPTIONS.help,
     from: { type: 'string' },
     to: { type: 'string' },
+    wait: { type: 'string' },
   },
   passthrough: false,
   help: `usage: sweetbeats plays export --from <date|time> --to <date|time> [options] > plays.csv
 
 Writes the airplay log for a period as CSV, oldest play first, every play in it.
-The file is written as it is read, so a long period uses no more memory than a
-short one. A period is at most 400 days. Needs the plays:view scope, or
-plays:view-own for the plays of the shows you host.
+The station first writes the file, and the command waits up to 15 minutes for
+it. A wait that runs out names the export, which \`sweetbeats play-exports
+download\` fetches once it is written. A long period uses no more memory here than a short one. A period is at most
+400 days. Needs the plays:view scope, or plays:view-own for the plays of the
+shows you host.
 
 Each end is a date or a time. A date, like 2026-07-01, is that whole day in the
 station's own timezone, and --to includes the day it names, so
@@ -115,10 +145,14 @@ The kind column says track, talk or station-id. Reports for royalties count
 tracks only.
 
 If the download stops early, the command says so and exits 1. The file is then
-incomplete: run it again, or cut the period in two.
+incomplete: run it again.
+
+The station keeps the zipped file for 7 days. \`sweetbeats play-exports list\`
+shows it, and \`sweetbeats play-exports download <id>\` fetches it again.
 
   --from <date|time>  first day or moment of the period (required)
   --to <date|time>    last day or moment of the period (required)
+  --wait <seconds>    how long to wait for the file (default 900)
   --station <slug>    the station (or SWEETBEATS_STATION, or \`sweetbeats use\`)
   --origin <url>      the station's address when it is not <slug>.sweetbeats.studio
   --token <token>     an API token (or SWEETBEATS_TOKEN, or \`sweetbeats login\`)
@@ -133,6 +167,11 @@ incomplete: run it again, or cut the period in two.
       );
       return 2;
     }
-    return download({ from, to }, call, deps);
+    const wait = waitOf(call);
+    if (isNil(wait)) {
+      deps.out.stderr('sweetbeats: --wait takes a number of seconds');
+      return 2;
+    }
+    return download({ from, to }, wait, call, deps);
   },
 };

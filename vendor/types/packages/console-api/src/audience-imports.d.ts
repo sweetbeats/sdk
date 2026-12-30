@@ -6,6 +6,10 @@ declare const audienceQuestionSchema: Schema.Union<readonly [Schema.Struct<{
     readonly kind: Schema.Literal<"column">;
     readonly role: Schema.Literals<readonly ["at", "listeners"]>;
 }>, Schema.Struct<{
+    readonly kind: Schema.Literal<"dateOrder">;
+    readonly sample: Schema.String;
+    readonly suggested: Schema.Literals<readonly ["monthFirst", "dayFirst"]>;
+}>, Schema.Struct<{
     readonly kind: Schema.Literal<"timeZone">;
     readonly sample: Schema.String;
 }>, Schema.Struct<{
@@ -37,6 +41,7 @@ export declare const audienceReviewSchema: Schema.Struct<{
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -55,6 +60,10 @@ export declare const audienceReviewSchema: Schema.Struct<{
     readonly questions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"column">;
         readonly role: Schema.Literals<readonly ["at", "listeners"]>;
+    }>, Schema.Struct<{
+        readonly kind: Schema.Literal<"dateOrder">;
+        readonly sample: Schema.String;
+        readonly suggested: Schema.Literals<readonly ["monthFirst", "dayFirst"]>;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"timeZone">;
         readonly sample: Schema.String;
@@ -109,6 +118,7 @@ export declare const audienceImportsResource: {
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -146,6 +156,7 @@ export declare const audienceImportsResource: {
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -180,6 +191,7 @@ export declare const audienceImportsResource: {
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -233,6 +245,7 @@ export declare const audienceImportsResource: {
                     readonly group: Schema.optionalKey<Schema.Int>;
                 }>;
                 readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+                readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
             }>;
             readonly decisions: Schema.$Array<Schema.Struct<{
                 readonly group: Schema.NullOr<Schema.String>;
@@ -269,6 +282,7 @@ export declare const audienceImportsResource: {
                     readonly group: Schema.optionalKey<Schema.Int>;
                 }>;
                 readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+                readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
             }>;
             readonly decisions: Schema.$Array<Schema.Struct<{
                 readonly group: Schema.NullOr<Schema.String>;
@@ -307,6 +321,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
             readonly group: Schema.optionalKey<Schema.Int>;
         }>;
         readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
     }>;
     readonly decisions: Schema.$Array<Schema.Struct<{
         readonly group: Schema.NullOr<Schema.String>;
@@ -353,6 +368,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
             readonly group: Schema.optionalKey<Schema.Int>;
         }>;
         readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
     }>;
     readonly decisions: Schema.$Array<Schema.Struct<{
         readonly group: Schema.NullOr<Schema.String>;
@@ -407,6 +423,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -443,6 +460,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -460,7 +478,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
     readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
-    readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
+    readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {
@@ -489,6 +507,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -507,6 +526,10 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
     readonly questions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"column">;
         readonly role: Schema.Literals<readonly ["at", "listeners"]>;
+    }>, Schema.Struct<{
+        readonly kind: Schema.Literal<"dateOrder">;
+        readonly sample: Schema.String;
+        readonly suggested: Schema.Literals<readonly ["monthFirst", "dayFirst"]>;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"timeZone">;
         readonly sample: Schema.String;
@@ -565,6 +588,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
             readonly group: Schema.optionalKey<Schema.Int>;
         }>;
         readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
     }>;
     readonly decisions: Schema.$Array<Schema.Struct<{
         readonly group: Schema.NullOr<Schema.String>;
@@ -603,6 +627,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
             readonly group: Schema.optionalKey<Schema.Int>;
         }>;
         readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+        readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
     }>;
     readonly decisions: Schema.$Array<Schema.Struct<{
         readonly group: Schema.NullOr<Schema.String>;
@@ -629,6 +654,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -647,6 +673,10 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
     readonly questions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"column">;
         readonly role: Schema.Literals<readonly ["at", "listeners"]>;
+    }>, Schema.Struct<{
+        readonly kind: Schema.Literal<"dateOrder">;
+        readonly sample: Schema.String;
+        readonly suggested: Schema.Literals<readonly ["monthFirst", "dayFirst"]>;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"timeZone">;
         readonly sample: Schema.String;
@@ -713,6 +743,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
                 readonly group: Schema.optionalKey<Schema.Int>;
             }>;
             readonly timeZone: Schema.NullOr<Schema.refine<import("../../db/src/index.js").TimeZone, Schema.String>>;
+            readonly dateOrder: Schema.optionalKey<Schema.Literals<readonly ["monthFirst", "dayFirst"]>>;
         }>;
         readonly decisions: Schema.$Array<Schema.Struct<{
             readonly group: Schema.NullOr<Schema.String>;
@@ -731,6 +762,10 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
     readonly questions: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
         readonly kind: Schema.Literal<"column">;
         readonly role: Schema.Literals<readonly ["at", "listeners"]>;
+    }>, Schema.Struct<{
+        readonly kind: Schema.Literal<"dateOrder">;
+        readonly sample: Schema.String;
+        readonly suggested: Schema.Literals<readonly ["monthFirst", "dayFirst"]>;
     }>, Schema.Struct<{
         readonly kind: Schema.Literal<"timeZone">;
         readonly sample: Schema.String;
@@ -764,7 +799,7 @@ export declare const audienceGroup: HttpApiGroup.HttpApiGroup<"audience", HttpAp
     readonly plays: Schema.Int;
 }>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
-    readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
+    readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").Forbidden, {
     readonly _tag: "Forbidden";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never> | Schema.decodeTo<Schema.Codec<import("./errors.js").NotFound, {

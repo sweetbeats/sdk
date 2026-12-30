@@ -4078,6 +4078,9 @@ export declare const clientLists: {
                 readonly label: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly composer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly iswc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Iswc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                readonly correctedIsrc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Isrc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                readonly correctedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                readonly correctedComposer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly matchedTitle: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").NonEmptyString>>;
                 readonly matchedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly matchedAlbum: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -4226,7 +4229,7 @@ export declare const clientLists: {
                     readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                 }>>;
             };
-            fields: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
+            fields: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
             full: import("effect/Schema").Struct<{
                 readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
@@ -4252,6 +4255,9 @@ export declare const clientLists: {
                 readonly label: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly composer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly iswc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Iswc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                readonly correctedIsrc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Isrc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                readonly correctedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                readonly correctedComposer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly matchedTitle: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").NonEmptyString>>;
                 readonly matchedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly matchedAlbum: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -4422,6 +4428,9 @@ export declare const clientLists: {
                 readonly label: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly composer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly iswc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Iswc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                readonly correctedIsrc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Isrc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                readonly correctedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                readonly correctedComposer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly matchedTitle: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").NonEmptyString>>;
                 readonly matchedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 readonly matchedAlbum: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -4570,12 +4579,12 @@ export declare const clientLists: {
             listQuery: {
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "listeners" | "startedAt" | "title" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("playlist" | "show" | "tape" | "track")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
-                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
             };
             extras: {
                 sortable: readonly ["startedAt", "createdAt", "updatedAt", "title", "listeners"];
                 expandable: ("playlist" | "show" | "tape" | "track")[];
-                selectable: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
+                selectable: readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[];
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
@@ -4583,7 +4592,7 @@ export declare const clientLists: {
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "listeners" | "startedAt" | "title" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("playlist" | "show" | "tape" | "track")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
-                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
             };
             success: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -4612,6 +4621,9 @@ export declare const clientLists: {
                     readonly label: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly composer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly iswc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Iswc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                    readonly correctedIsrc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Isrc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                    readonly correctedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                    readonly correctedComposer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly matchedTitle: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").NonEmptyString>>;
                     readonly matchedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly matchedAlbum: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -4758,7 +4770,7 @@ export declare const clientLists: {
                     }>>;
                 }>>>;
                 readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
-                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[]>>;
+                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
@@ -4785,6 +4797,9 @@ export declare const clientLists: {
                     readonly label: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly composer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly iswc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Iswc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                    readonly correctedIsrc: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").decodeTo<import("effect/Schema").refine<import("../../types/src/index.js").Isrc, import("effect/Schema").String>, import("effect/Schema").String, never, never>>>;
+                    readonly correctedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                    readonly correctedComposer: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly matchedTitle: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").NonEmptyString>>;
                     readonly matchedArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly matchedAlbum: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
@@ -4928,6 +4943,126 @@ export declare const clientLists: {
                         readonly totalDurationMs: import("effect/Schema").Int;
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>>;
+                }>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+            }>]>;
+        };
+    };
+    playExports: {
+        list: {
+            name: string;
+            item: import("effect/Schema").Struct<{
+                readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly deletedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
+                readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlayExport>, import("effect/Schema").String>;
+                readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
+                readonly ownedBy: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>;
+                readonly from: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                readonly to: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                readonly startsAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly endsBefore: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly status: import("effect/Schema").Literals<readonly ["queued", "running", "ready", "failed"]>;
+                readonly playCount: import("effect/Schema").Int;
+                readonly sizeBytes: import("effect/Schema").NullOr<import("effect/Schema").Int>;
+                readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
+                readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+            }>;
+            key: "id";
+            sortable: readonly ["createdAt", "updatedAt"];
+            relations: {};
+            fields: readonly ("createdAt" | "deletedAt" | "downloadPath" | "endsBefore" | "expiresAt" | "from" | "id" | "ownedBy" | "playCount" | "sizeBytes" | "startsAt" | "stationId" | "status" | "to" | "updatedAt")[];
+            full: import("effect/Schema").Struct<{
+                readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly deletedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
+                readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlayExport>, import("effect/Schema").String>;
+                readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
+                readonly ownedBy: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>;
+                readonly from: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                readonly to: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                readonly startsAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly endsBefore: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly status: import("effect/Schema").Literals<readonly ["queued", "running", "ready", "failed"]>;
+                readonly playCount: import("effect/Schema").Int;
+                readonly sizeBytes: import("effect/Schema").NullOr<import("effect/Schema").Int>;
+                readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
+                readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+            }>;
+            projected: import("effect/Schema").Struct<{
+                readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlayExport>, import("effect/Schema").String>;
+            } & import("./list-resource.js").OptionalFields<{
+                readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly deletedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
+                readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
+                readonly ownedBy: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>;
+                readonly from: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                readonly to: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                readonly startsAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly endsBefore: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                readonly status: import("effect/Schema").Literals<readonly ["queued", "running", "ready", "failed"]>;
+                readonly playCount: import("effect/Schema").Int;
+                readonly sizeBytes: import("effect/Schema").NullOr<import("effect/Schema").Int>;
+                readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
+                readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+            }> & import("./list-resource.js").RelationFields<{}>>;
+            listQuery: {
+                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("createdAt" | "deletedAt" | "downloadPath" | "endsBefore" | "expiresAt" | "from" | "id" | "ownedBy" | "playCount" | "sizeBytes" | "startsAt" | "stationId" | "status" | "to" | "updatedAt")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+            };
+            extras: {
+                sortable: readonly ["createdAt", "updatedAt"];
+                expandable: never[];
+                selectable: readonly ("createdAt" | "deletedAt" | "downloadPath" | "endsBefore" | "expiresAt" | "from" | "id" | "ownedBy" | "playCount" | "sizeBytes" | "startsAt" | "stationId" | "status" | "to" | "updatedAt")[];
+            };
+            query: {
+                limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                q: import("effect/Schema").optional<import("effect/Schema").String>;
+                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("createdAt" | "deletedAt" | "downloadPath" | "endsBefore" | "expiresAt" | "from" | "id" | "ownedBy" | "playCount" | "sizeBytes" | "startsAt" | "stationId" | "status" | "to" | "updatedAt")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+            };
+            success: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
+                readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                    readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlayExport>, import("effect/Schema").String>;
+                } & import("./list-resource.js").OptionalFields<{
+                    readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly deletedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
+                    readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
+                    readonly ownedBy: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>;
+                    readonly from: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                    readonly to: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                    readonly startsAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly endsBefore: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly status: import("effect/Schema").Literals<readonly ["queued", "running", "ready", "failed"]>;
+                    readonly playCount: import("effect/Schema").Int;
+                    readonly sizeBytes: import("effect/Schema").NullOr<import("effect/Schema").Int>;
+                    readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
+                    readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                }> & import("./list-resource.js").RelationFields<{}>>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "deletedAt" | "downloadPath" | "endsBefore" | "expiresAt" | "from" | "id" | "ownedBy" | "playCount" | "sizeBytes" | "startsAt" | "stationId" | "status" | "to" | "updatedAt")[]>>;
+            }>, import("effect/Schema").Struct<{
+                readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                    readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly deletedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
+                    readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlayExport>, import("effect/Schema").String>;
+                    readonly stationId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Station>, import("effect/Schema").String>;
+                    readonly ownedBy: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>;
+                    readonly from: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                    readonly to: import("effect/Schema").Union<readonly [import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>, import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>]>;
+                    readonly startsAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly endsBefore: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
+                    readonly status: import("effect/Schema").Literals<readonly ["queued", "running", "ready", "failed"]>;
+                    readonly playCount: import("effect/Schema").Int;
+                    readonly sizeBytes: import("effect/Schema").NullOr<import("effect/Schema").Int>;
+                    readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
+                    readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
                 readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
@@ -6457,6 +6592,7 @@ export declare const clientLists: {
             name: string;
             item: import("effect/Schema").Struct<{
                 readonly line: import("effect/Schema").Int;
+                readonly playId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Play>, import("effect/Schema").String>>;
                 readonly title: import("effect/Schema").String;
                 readonly artist: import("effect/Schema").String;
                 readonly album: import("effect/Schema").String;
@@ -6470,9 +6606,10 @@ export declare const clientLists: {
             key: "id" | "line";
             sortable: readonly ["line", "title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"];
             relations: {};
-            fields: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[];
+            fields: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "playId" | "plays" | "title" | "writer")[];
             full: import("effect/Schema").Struct<{
                 readonly line: import("effect/Schema").Int;
+                readonly playId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Play>, import("effect/Schema").String>>;
                 readonly title: import("effect/Schema").String;
                 readonly artist: import("effect/Schema").String;
                 readonly album: import("effect/Schema").String;
@@ -6486,6 +6623,7 @@ export declare const clientLists: {
             projected: import("effect/Schema").Struct<{
                 readonly line: import("effect/Schema").Int;
             } & import("./list-resource.js").OptionalFields<{
+                readonly playId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Play>, import("effect/Schema").String>>;
                 readonly title: import("effect/Schema").String;
                 readonly artist: import("effect/Schema").String;
                 readonly album: import("effect/Schema").String;
@@ -6499,12 +6637,12 @@ export declare const clientLists: {
             listQuery: {
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
-                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "playId" | "plays" | "title" | "writer")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
             };
             extras: {
                 sortable: readonly ["line", "title", "artist", "album", "label", "isrc", "writer", "plays", "listeners"];
                 expandable: never[];
-                selectable: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[];
+                selectable: readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "playId" | "plays" | "title" | "writer")[];
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
@@ -6512,12 +6650,13 @@ export declare const clientLists: {
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
-                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "playId" | "plays" | "title" | "writer")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
             };
             success: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly line: import("effect/Schema").Int;
                 } & import("./list-resource.js").OptionalFields<{
+                    readonly playId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Play>, import("effect/Schema").String>>;
                     readonly title: import("effect/Schema").String;
                     readonly artist: import("effect/Schema").String;
                     readonly album: import("effect/Schema").String;
@@ -6529,10 +6668,11 @@ export declare const clientLists: {
                     readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
                 readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
-                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer")[]>>;
+                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "playId" | "plays" | "title" | "writer")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly line: import("effect/Schema").Int;
+                    readonly playId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Play>, import("effect/Schema").String>>;
                     readonly title: import("effect/Schema").String;
                     readonly artist: import("effect/Schema").String;
                     readonly album: import("effect/Schema").String;
@@ -7507,6 +7647,7 @@ export declare const clientLists: {
                     }>;
                     readonly durationUnit: import("effect/Schema").Literals<readonly ["seconds", "milliseconds", "clock"]>;
                     readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                    readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                 }>;
                 readonly keepLines: import("effect/Schema").$Array<import("effect/Schema").Int>;
                 readonly playsWritten: import("effect/Schema").Int;
@@ -7546,6 +7687,7 @@ export declare const clientLists: {
                     }>;
                     readonly durationUnit: import("effect/Schema").Literals<readonly ["seconds", "milliseconds", "clock"]>;
                     readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                    readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                 }>;
                 readonly keepLines: import("effect/Schema").$Array<import("effect/Schema").Int>;
                 readonly playsWritten: import("effect/Schema").Int;
@@ -7582,6 +7724,7 @@ export declare const clientLists: {
                     }>;
                     readonly durationUnit: import("effect/Schema").Literals<readonly ["seconds", "milliseconds", "clock"]>;
                     readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                    readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                 }>;
                 readonly keepLines: import("effect/Schema").$Array<import("effect/Schema").Int>;
                 readonly playsWritten: import("effect/Schema").Int;
@@ -7637,6 +7780,7 @@ export declare const clientLists: {
                         }>;
                         readonly durationUnit: import("effect/Schema").Literals<readonly ["seconds", "milliseconds", "clock"]>;
                         readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                        readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                     }>;
                     readonly keepLines: import("effect/Schema").$Array<import("effect/Schema").Int>;
                     readonly playsWritten: import("effect/Schema").Int;
@@ -7675,6 +7819,7 @@ export declare const clientLists: {
                         }>;
                         readonly durationUnit: import("effect/Schema").Literals<readonly ["seconds", "milliseconds", "clock"]>;
                         readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                        readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                     }>;
                     readonly keepLines: import("effect/Schema").$Array<import("effect/Schema").Int>;
                     readonly playsWritten: import("effect/Schema").Int;
@@ -8044,6 +8189,7 @@ export declare const clientLists: {
                         readonly group: import("effect/Schema").optionalKey<import("effect/Schema").Int>;
                     }>;
                     readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                    readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                 }>;
                 readonly decisions: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly group: import("effect/Schema").NullOr<import("effect/Schema").String>;
@@ -8081,6 +8227,7 @@ export declare const clientLists: {
                         readonly group: import("effect/Schema").optionalKey<import("effect/Schema").Int>;
                     }>;
                     readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                    readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                 }>;
                 readonly decisions: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly group: import("effect/Schema").NullOr<import("effect/Schema").String>;
@@ -8115,6 +8262,7 @@ export declare const clientLists: {
                         readonly group: import("effect/Schema").optionalKey<import("effect/Schema").Int>;
                     }>;
                     readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                    readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                 }>;
                 readonly decisions: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly group: import("effect/Schema").NullOr<import("effect/Schema").String>;
@@ -8168,6 +8316,7 @@ export declare const clientLists: {
                             readonly group: import("effect/Schema").optionalKey<import("effect/Schema").Int>;
                         }>;
                         readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                        readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                     }>;
                     readonly decisions: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                         readonly group: import("effect/Schema").NullOr<import("effect/Schema").String>;
@@ -8204,6 +8353,7 @@ export declare const clientLists: {
                             readonly group: import("effect/Schema").optionalKey<import("effect/Schema").Int>;
                         }>;
                         readonly timeZone: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../db/src/index.js").TimeZone, import("effect/Schema").String>>;
+                        readonly dateOrder: import("effect/Schema").optionalKey<import("effect/Schema").Literals<readonly ["monthFirst", "dayFirst"]>>;
                     }>;
                     readonly decisions: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                         readonly group: import("effect/Schema").NullOr<import("effect/Schema").String>;

@@ -29,16 +29,16 @@ export declare const ConflictSchema: Schema.decodeTo<Schema.Codec<Conflict, {
     readonly _tag: "Conflict";
     readonly reason: "audienceImportChanged" | "audiencePlatformOverlaps" | "builtInRoleImmutable" | "historyImportNotApplied" | "historyImportNotInReview" | "historyImportRunning" | "historyImportUnanswered" | "importFileMalformed" | "importRunOpen" | "lastOwner" | "noAudioToSegment" | "oauthClientRegistrationRefused" | "playNotMatched" | "retentionItemPurged" | "roleInUse" | "roleNameTaken" | "royaltyImportRunning" | "royaltyPeriodAlreadyFiled" | "royaltySurveyRunning" | "royaltyTransitionRefused" | "secretAlreadyIssued" | "sourceKeyExists" | "tokenAlreadyRotated" | "tokenExpired" | "trackNotMatched" | "viewSlugTaken";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>;
-export declare const BadRequestReason: readonly ['cursorMalformed', 'cursorDisagreesWithQuery', 'notFilterable', 'notSortable', 'viewKindImmutable', 'unknownView', 'periodIncomplete', 'periodInverted', 'periodTooLong', 'boundUnreadable', 'spanTooLong', 'preferenceMalformed', 'royaltyEmailNotAllowed', 'historyFileEmpty', 'royaltyTransportNotTestable', 'royaltyTransportNotOffered'];
+export declare const BadRequestReason: readonly ['cursorMalformed', 'cursorDisagreesWithQuery', 'notFilterable', 'notSortable', 'viewKindImmutable', 'unknownView', 'periodIncomplete', 'periodInverted', 'periodTooLong', 'creditHeldByTrack', 'boundUnreadable', 'spanTooLong', 'preferenceMalformed', 'royaltyEmailNotAllowed', 'historyFileEmpty', 'royaltyTransportNotTestable', 'royaltyTransportNotOffered'];
 export type BadRequestReason = (typeof BadRequestReason)[number];
 declare const BadRequest_base: Schema.Class<BadRequest, Schema.TaggedStruct<"BadRequest", {
-    readonly reason: Schema.Literals<readonly ["cursorMalformed", "cursorDisagreesWithQuery", "notFilterable", "notSortable", "viewKindImmutable", "unknownView", "periodIncomplete", "periodInverted", "periodTooLong", "boundUnreadable", "spanTooLong", "preferenceMalformed", "royaltyEmailNotAllowed", "historyFileEmpty", "royaltyTransportNotTestable", "royaltyTransportNotOffered"]>;
+    readonly reason: Schema.Literals<readonly ["cursorMalformed", "cursorDisagreesWithQuery", "notFilterable", "notSortable", "viewKindImmutable", "unknownView", "periodIncomplete", "periodInverted", "periodTooLong", "creditHeldByTrack", "boundUnreadable", "spanTooLong", "preferenceMalformed", "royaltyEmailNotAllowed", "historyFileEmpty", "royaltyTransportNotTestable", "royaltyTransportNotOffered"]>;
 }>, import("effect/Cause").YieldableError>;
 export declare class BadRequest extends BadRequest_base {
 }
 export declare const BadRequestSchema: Schema.decodeTo<Schema.Codec<BadRequest, {
     readonly _tag: "BadRequest";
-    readonly reason: "boundUnreadable" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
+    readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>;
 declare const PreconditionFailed_base: Schema.Class<PreconditionFailed, Schema.TaggedStruct<"PreconditionFailed", {
     readonly current: Schema.String;

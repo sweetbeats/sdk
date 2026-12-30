@@ -14,6 +14,8 @@ export type Deps = {
   readonly stores: { readonly config: ConfigStore; readonly credentials: CredentialStore };
   readonly files: FilePort;
   readonly readText: (path: string) => Promise<string>;
+  // Writes a stream to a file, which is left as it was if the stream fails.
+  readonly saveFile: (path: string, bytes: ReadableStream<Uint8Array>) => Promise<void>;
   readonly fetch: typeof globalThis.fetch | undefined;
   // Raised when the person interrupts the run.
   readonly signal: AbortSignal;

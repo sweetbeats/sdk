@@ -12,6 +12,7 @@ export {
   issueId,
   memberId,
   pageCursor,
+  playExportId,
   playId,
   playlistId,
   roleId,
@@ -43,9 +44,17 @@ export type { ListedPage, ListedRowOf } from '@sweet.beats/console-api';
 export type { SweetBeatsConfig, SweetBeatsToken } from './config.ts';
 export { AudioUploadRefused, uploadTrackAudio, type AudioUpload } from './upload.ts';
 export {
+  downloadPlaysExport,
+  downloadPlaysExportStream,
+  downloadPlaysExportZip,
   exportPlays,
   exportPlaysStream,
+  PlaysExportFailed,
+  PlaysExportNotReady,
   PlaysExportRefused,
+  PlaysExportTimedOut,
+  type PlaysDownloadOptions,
+  type PlaysExportOptions,
   type PlaysExportRange,
 } from './plays-export.ts';
 export {

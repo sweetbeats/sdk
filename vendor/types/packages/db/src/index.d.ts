@@ -7,6 +7,7 @@ export * from './live-grant.js';
 export * from './member-profile.js';
 export * from './model.js';
 export * from './play.js';
+export * from './play-export.js';
 export * from './preference.js';
 export * from './playlist.js';
 export * from './report-delivery.js';

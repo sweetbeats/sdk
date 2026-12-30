@@ -49,7 +49,12 @@ var AuditedAuxEntity = [
   "royaltySurvey",
   "audienceImport"
 ];
-var ConsoleAuxEntity = [...AuditedAuxEntity, "preference", "royaltyPeriodCheck"];
+var ConsoleAuxEntity = [
+  ...AuditedAuxEntity,
+  "preference",
+  "royaltyPeriodCheck",
+  "playExport"
+];
 var ConsoleEventName = [
   "play.started",
   "play.ended",
@@ -161,6 +166,11 @@ var playSchema = Schema4.Struct({
   // recording's own ISRC and label. Null until a catalogue supplies them.
   composer: nullish(Schema4.String),
   iswc: nullish(Iswc),
+  // A member's correction, which a royalty report reads before anything above.
+  // A lookup never writes these.
+  correctedIsrc: nullish(Isrc),
+  correctedArtist: nullish(Schema4.String),
+  correctedComposer: nullish(Schema4.String),
   matchedTitle: nullish(Schema4.NonEmptyString),
   matchedArtist: nullish(Schema4.String),
   matchedAlbum: nullish(Schema4.String),
@@ -256,6 +266,9 @@ var royaltyRowSchema = Schema6.Struct({
   // platform did not match, or a clock play, which carry only a title and an
   // artist) cannot be.
   trackId: nullish(Uuid()),
+  // The first play of this recording: the one a correction of the row is made
+  // on.
+  playId: nullish(Uuid()),
   // The words a DJ's encoder sent for the first play of this recording that
   // was matched, when they are not the recording's own title and artist. Null
   // for a row with no matched play.
@@ -834,42 +847,125 @@ var decodeSavedViewRow = Schema10.decodeUnknownEffect(savedViewRowSchema);
 var decodeSavedViewShape = Schema10.decodeUnknownEffect(savedViewSchema);
 
 // packages/db/src/audience-import.ts
+import { Schema as Schema12 } from "effect";
+
+// packages/db/src/history-import.ts
 import { Schema as Schema11 } from "effect";
+var HistoryRole = [
+  "startedAt",
+  "endedAt",
+  "duration",
+  "title",
+  "artist",
+  "album",
+  "label",
+  "isrc",
+  "iswc",
+  "composer",
+  "spotifyId",
+  "show",
+  "listeners"
+];
+var DurationUnit = ["seconds", "milliseconds", "clock"];
+var DateOrder = ["monthFirst", "dayFirst"];
 var ColumnIndex = Schema11.Int.check(Schema11.isGreaterThanOrEqualTo(0));
-var audienceMappingSchema = Schema11.Struct({
+var historyMappingSchema = Schema11.Struct({
+  // Each role's column, by position in the header. A role with no key has no
+  // column.
   columns: Schema11.Struct({
-    // When a row's stretch of time begins.
-    at: Schema11.optionalKey(ColumnIndex),
-    // How many were listening, on average or at most, or the seconds they
-    // listened between them. Seconds are used over an average, and an average
-    // over a peak.
-    average: Schema11.optionalKey(ColumnIndex),
-    peak: Schema11.optionalKey(ColumnIndex),
-    seconds: Schema11.optionalKey(ColumnIndex),
-    // What a row is broken down by, a country or a player. Rows of one time
-    // are summed.
-    group: Schema11.optionalKey(ColumnIndex)
+    startedAt: Schema11.optionalKey(ColumnIndex),
+    endedAt: Schema11.optionalKey(ColumnIndex),
+    duration: Schema11.optionalKey(ColumnIndex),
+    title: Schema11.optionalKey(ColumnIndex),
+    artist: Schema11.optionalKey(ColumnIndex),
+    album: Schema11.optionalKey(ColumnIndex),
+    label: Schema11.optionalKey(ColumnIndex),
+    isrc: Schema11.optionalKey(ColumnIndex),
+    iswc: Schema11.optionalKey(ColumnIndex),
+    composer: Schema11.optionalKey(ColumnIndex),
+    spotifyId: Schema11.optionalKey(ColumnIndex),
+    show: Schema11.optionalKey(ColumnIndex),
+    listeners: Schema11.optionalKey(ColumnIndex)
   }),
-  timeZone: Schema11.NullOr(TimeZone)
+  durationUnit: Schema11.Literals(DurationUnit),
+  // The IANA zone a timestamp without an offset is read in. Null until a
+  // member names one; a file whose timestamps all carry an offset never
+  // needs it.
+  timeZone: Schema11.NullOr(TimeZone),
+  // How slashed dates are read. Absent until a member says, and read month
+  // first until then. A file with no slashed date, or with one that only reads
+  // month first, is never asked.
+  dateOrder: Schema11.optionalKey(Schema11.Literals(DateOrder))
 });
-var alwaysOnDecisionSchema = Schema11.Struct({
-  group: Schema11.NullOr(Schema11.String),
-  include: Schema11.Boolean
-});
-var MissingMeans = ["nobody", "unknown"];
-var AudienceImportStatus = ["review", "applied", "undone"];
-var audienceImportSchema = Schema11.Struct({
+var HistoryImportStatus = ["review", "applying", "applied", "undoing", "undone"];
+var HistoryImportFailure = ["unanswered", "stopped"];
+var LineNumber = Schema11.Int.check(Schema11.isGreaterThanOrEqualTo(2));
+var historyImportSchema = Schema11.Struct({
   ...modelFields(),
   stationId: Uuid(),
   filename: Schema11.NonEmptyString,
   bodyKey: ObjectKey,
+  status: Schema11.Literals(HistoryImportStatus),
+  mapping: historyMappingSchema,
+  // Lines review kept as plays of their own rather than folding them into
+  // the claim that replaced them.
+  keepLines: Schema11.Array(LineNumber),
+  // How many plays are in the airplay log: it climbs while applying and falls
+  // while undoing.
+  playsWritten: Schema11.Int.check(Schema11.isGreaterThanOrEqualTo(0)),
+  // How many there will be. Null until the file has been read.
+  playsPlanned: nullish(Schema11.Int.check(Schema11.isGreaterThanOrEqualTo(0))),
+  failure: nullish(Schema11.Literals(HistoryImportFailure)),
+  appliedAt: nullish(Timestamp),
+  undoneAt: nullish(Timestamp)
+});
+var decodeHistoryImportRow = Schema11.decodeUnknownEffect(
+  historyImportSchema.mapFields((fields) => ({
+    ...fields,
+    mapping: Schema11.fromJsonString(fields.mapping),
+    keepLines: Schema11.fromJsonString(fields.keepLines)
+  }))
+);
+
+// packages/db/src/audience-import.ts
+var ColumnIndex2 = Schema12.Int.check(Schema12.isGreaterThanOrEqualTo(0));
+var audienceMappingSchema = Schema12.Struct({
+  columns: Schema12.Struct({
+    // When a row's stretch of time begins.
+    at: Schema12.optionalKey(ColumnIndex2),
+    // How many were listening, on average or at most, or the seconds they
+    // listened between them. Seconds are used over an average, and an average
+    // over a peak.
+    average: Schema12.optionalKey(ColumnIndex2),
+    peak: Schema12.optionalKey(ColumnIndex2),
+    seconds: Schema12.optionalKey(ColumnIndex2),
+    // What a row is broken down by, a country or a player. Rows of one time
+    // are summed.
+    group: Schema12.optionalKey(ColumnIndex2)
+  }),
+  timeZone: Schema12.NullOr(TimeZone),
+  // Whether a slashed date writes the day or the month first. Left out, it is
+  // month first, and the review asks where the file does not settle it.
+  dateOrder: Schema12.optionalKey(Schema12.Literals(DateOrder))
+});
+var alwaysOnDecisionSchema = Schema12.Struct({
+  group: Schema12.NullOr(Schema12.String),
+  include: Schema12.Boolean
+});
+var MissingMeans = ["nobody", "unknown"];
+var AudienceImportStatus = ["review", "applied", "undone"];
+var audienceImportSchema = Schema12.Struct({
+  ...modelFields(),
+  stationId: Uuid(),
+  filename: Schema12.NonEmptyString,
+  bodyKey: ObjectKey,
   // The platform the figures came from, as a member names it. Empty until one
   // is named.
-  platform: Schema11.String,
-  status: Schema11.Literals(AudienceImportStatus),
+  platform: Schema12.String,
+  status: Schema12.Literals(AudienceImportStatus),
   mapping: audienceMappingSchema,
-  decisions: Schema11.Array(alwaysOnDecisionSchema),
-  missingMeans: nullish(Schema11.Literals(MissingMeans)),
+  decisions: Schema12.Array(alwaysOnDecisionSchema),
+  missingMeans: nullish(Schema12.Literals(MissingMeans)),
   // The span the file covers, set when it is applied.
   coversFrom: nullish(Timestamp),
   coversTo: nullish(Timestamp),
@@ -883,28 +979,28 @@ var audienceImportSchema = Schema11.Struct({
   countedKey: nullish(ObjectKey),
   undoneAt: nullish(Timestamp)
 });
-var decodeAudienceImportRow = Schema11.decodeUnknownEffect(
+var decodeAudienceImportRow = Schema12.decodeUnknownEffect(
   audienceImportSchema.mapFields((fields) => ({
     ...fields,
-    mapping: Schema11.fromJsonString(fields.mapping),
-    decisions: Schema11.fromJsonString(fields.decisions)
+    mapping: Schema12.fromJsonString(fields.mapping),
+    decisions: Schema12.fromJsonString(fields.decisions)
   }))
 );
 
 // packages/db/src/audit.ts
-import { Option, Schema as Schema14 } from "effect";
+import { Option, Schema as Schema15 } from "effect";
 import isNil2 from "lodash/isNil.js";
 
 // packages/db/src/live-grant.ts
-import { Schema as Schema13 } from "effect";
+import { Schema as Schema14 } from "effect";
 
 // packages/db/src/role.ts
-import { Schema as Schema12 } from "effect";
+import { Schema as Schema13 } from "effect";
 var BuiltInRoleName = ["owner", "manager", "dj", "observer", "guest"];
 var isBuiltInRole = (role) => BuiltInRoleName.some((name) => name === role);
 var isCustomRoleNameString = (value) => value.length > 0 && !isBuiltInRole(value);
-var CustomRoleName = Schema12.String.pipe(Schema12.refine(isCustomRoleNameString));
-var RoleName = Schema12.Union([Schema12.Literals(BuiltInRoleName), CustomRoleName]);
+var CustomRoleName = Schema13.String.pipe(Schema13.refine(isCustomRoleNameString));
+var RoleName = Schema13.Union([Schema13.Literals(BuiltInRoleName), CustomRoleName]);
 
 // packages/db/src/live-grant.ts
 var LiveGrantCapability = [
@@ -923,25 +1019,25 @@ var LiveGrantCapability = [
   // issue#282.
   "takeover"
 ];
-var liveGrantSchema = Schema13.Struct({
+var liveGrantSchema = Schema14.Struct({
   stationId: Uuid(),
   role: RoleName,
-  capability: Schema13.Literals(LiveGrantCapability),
-  granted: Schema13.Boolean,
+  capability: Schema14.Literals(LiveGrantCapability),
+  granted: Schema14.Boolean,
   createdAt: Timestamp,
   updatedAt: Timestamp
 });
 var isLiveGrantKey = (value) => {
   const at = value.lastIndexOf(":");
   const capability = value.slice(at + 1);
-  return at > 0 && Schema13.is(RoleName)(value.slice(0, at)) && LiveGrantCapability.some((known) => known === capability);
+  return at > 0 && Schema14.is(RoleName)(value.slice(0, at)) && LiveGrantCapability.some((known) => known === capability);
 };
-var LiveGrantKey = Schema13.String.pipe(Schema13.refine(isLiveGrantKey));
+var LiveGrantKey = Schema14.String.pipe(Schema14.refine(isLiveGrantKey));
 
 // packages/db/src/audit.ts
-var decodeStaffId = Schema14.decodeUnknownOption(ExternalId("staff"));
-var decodeApiKeyId = Schema14.decodeUnknownOption(ExternalId("authApiKey"));
-var decodeOauthClientId = Schema14.decodeUnknownOption(ExternalId("oauthClient"));
+var decodeStaffId = Schema15.decodeUnknownOption(ExternalId("staff"));
+var decodeApiKeyId = Schema15.decodeUnknownOption(ExternalId("authApiKey"));
+var decodeOauthClientId = Schema15.decodeUnknownOption(ExternalId("oauthClient"));
 var AuditActorKind = [
   "member",
   "platform",
@@ -1032,13 +1128,13 @@ var AuditVerb = [
   "archived",
   "skipped-in-rotation"
 ];
-var AuditLifecycleKind = Schema14.TemplateLiteral([
-  Schema14.Literals(AuditSubjectType),
+var AuditLifecycleKind = Schema15.TemplateLiteral([
+  Schema15.Literals(AuditSubjectType),
   ".",
-  Schema14.Literals(AuditVerb)
+  Schema15.Literals(AuditVerb)
 ]);
-var AuditEventKind = Schema14.Union([Schema14.Literals(AuditKind), AuditLifecycleKind]);
-var UnrecognisedAuditKind = Schema14.String.pipe(Schema14.refine(anyOf()));
+var AuditEventKind = Schema15.Union([Schema15.Literals(AuditKind), AuditLifecycleKind]);
+var UnrecognisedAuditKind = Schema15.String.pipe(Schema15.refine(anyOf()));
 var auditSubjectId = {
   station: Uuid(),
   track: Uuid(),
@@ -1067,98 +1163,25 @@ var auditSubjectId = {
   auth: MemberId,
   air: Uuid()
 };
-var auditEventSchema = Schema14.Struct({
+var auditEventSchema = Schema15.Struct({
   id: Uuid(),
   at: Timestamp,
   stationId: Uuid(),
-  actorKind: Schema14.Literals(AuditActorKind),
-  actorId: Schema14.NullOr(Schema14.String),
-  actorLabel: Schema14.NullOr(Schema14.String),
-  kind: Schema14.Union([AuditEventKind, UnrecognisedAuditKind]),
+  actorKind: Schema15.Literals(AuditActorKind),
+  actorId: Schema15.NullOr(Schema15.String),
+  actorLabel: Schema15.NullOr(Schema15.String),
+  kind: Schema15.Union([AuditEventKind, UnrecognisedAuditKind]),
   // The columns as stored; `auditSubjectOf` is how they are read, the same
   // way `auditActorOf` reads `actorKind`/`actorId`.
-  subjectType: Schema14.NullOr(Schema14.String),
-  subjectId: Schema14.NullOr(Schema14.String),
+  subjectType: Schema15.NullOr(Schema15.String),
+  subjectId: Schema15.NullOr(Schema15.String),
   // The patch payload for an update, `{ id }` for a create, `{ id, ...display
   // fields }` for a delete, `{ ip, userAgent, method }` for an auth event —
   // shape follows `kind`, so this is `Unknown` at the row level rather than a
   // union the schema would have to keep in step with every write site.
-  detail: Schema14.Unknown,
-  requestId: Schema14.NullOr(ExternalId("cloudflareRay"))
+  detail: Schema15.Unknown,
+  requestId: Schema15.NullOr(ExternalId("cloudflareRay"))
 });
-
-// packages/db/src/history-import.ts
-import { Schema as Schema15 } from "effect";
-var HistoryRole = [
-  "startedAt",
-  "endedAt",
-  "duration",
-  "title",
-  "artist",
-  "album",
-  "label",
-  "isrc",
-  "iswc",
-  "composer",
-  "spotifyId",
-  "show",
-  "listeners"
-];
-var DurationUnit = ["seconds", "milliseconds", "clock"];
-var ColumnIndex2 = Schema15.Int.check(Schema15.isGreaterThanOrEqualTo(0));
-var historyMappingSchema = Schema15.Struct({
-  // Each role's column, by position in the header. A role with no key has no
-  // column.
-  columns: Schema15.Struct({
-    startedAt: Schema15.optionalKey(ColumnIndex2),
-    endedAt: Schema15.optionalKey(ColumnIndex2),
-    duration: Schema15.optionalKey(ColumnIndex2),
-    title: Schema15.optionalKey(ColumnIndex2),
-    artist: Schema15.optionalKey(ColumnIndex2),
-    album: Schema15.optionalKey(ColumnIndex2),
-    label: Schema15.optionalKey(ColumnIndex2),
-    isrc: Schema15.optionalKey(ColumnIndex2),
-    iswc: Schema15.optionalKey(ColumnIndex2),
-    composer: Schema15.optionalKey(ColumnIndex2),
-    spotifyId: Schema15.optionalKey(ColumnIndex2),
-    show: Schema15.optionalKey(ColumnIndex2),
-    listeners: Schema15.optionalKey(ColumnIndex2)
-  }),
-  durationUnit: Schema15.Literals(DurationUnit),
-  // The IANA zone a timestamp without an offset is read in. Null until a
-  // member names one; a file whose timestamps all carry an offset never
-  // needs it.
-  timeZone: Schema15.NullOr(TimeZone)
-});
-var HistoryImportStatus = ["review", "applying", "applied", "undoing", "undone"];
-var HistoryImportFailure = ["unanswered", "stopped"];
-var LineNumber = Schema15.Int.check(Schema15.isGreaterThanOrEqualTo(2));
-var historyImportSchema = Schema15.Struct({
-  ...modelFields(),
-  stationId: Uuid(),
-  filename: Schema15.NonEmptyString,
-  bodyKey: ObjectKey,
-  status: Schema15.Literals(HistoryImportStatus),
-  mapping: historyMappingSchema,
-  // Lines review kept as plays of their own rather than folding them into
-  // the claim that replaced them.
-  keepLines: Schema15.Array(LineNumber),
-  // How many plays are in the airplay log: it climbs while applying and falls
-  // while undoing.
-  playsWritten: Schema15.Int.check(Schema15.isGreaterThanOrEqualTo(0)),
-  // How many there will be. Null until the file has been read.
-  playsPlanned: nullish(Schema15.Int.check(Schema15.isGreaterThanOrEqualTo(0))),
-  failure: nullish(Schema15.Literals(HistoryImportFailure)),
-  appliedAt: nullish(Timestamp),
-  undoneAt: nullish(Timestamp)
-});
-var decodeHistoryImportRow = Schema15.decodeUnknownEffect(
-  historyImportSchema.mapFields((fields) => ({
-    ...fields,
-    mapping: Schema15.fromJsonString(fields.mapping),
-    keepLines: Schema15.fromJsonString(fields.keepLines)
-  }))
-);
 
 // packages/db/src/member-profile.ts
 import { Schema as Schema16 } from "effect";
@@ -1173,8 +1196,36 @@ var memberProfileSchema = Schema16.Struct({
   updatedAt: Timestamp
 });
 
+// packages/db/src/play-export.ts
+import { Schema as Schema17 } from "effect";
+var PlayExportStatus = ["queued", "running", "ready", "failed"];
+var PlayExportDownloadPath = Schema17.String.pipe(Schema17.brand("PlayExportDownloadPath"));
+var playExportSchema = Schema17.Struct({
+  ...modelFields(),
+  stationId: Uuid(),
+  // Whose plays the file holds, fixed when it was asked for: every play when
+  // null, and otherwise the plays of the shows this member hosts.
+  ownedBy: Schema17.NullOr(MemberId),
+  // The period as it was asked for.
+  from: PlaysBound,
+  to: PlaysBound,
+  // The same period as instants, read in the station's timezone of the time.
+  startsAt: Timestamp,
+  endsBefore: Timestamp,
+  status: Schema17.Literals(PlayExportStatus),
+  // Plays written so far, and in all once `ready`.
+  playCount: Schema17.Int,
+  // The zip's size, once `ready`.
+  sizeBytes: Schema17.NullOr(Schema17.Int),
+  // The zip's address, once `ready`. Read with the credential that reads the row.
+  downloadPath: Schema17.NullOr(PlayExportDownloadPath),
+  // When the row and its file are removed.
+  expiresAt: Timestamp
+});
+var decodePlayExport = Schema17.decodeUnknownEffect(playExportSchema);
+
 // packages/db/src/preference.ts
-import { Schema as Schema17, Struct as Struct6 } from "effect";
+import { Schema as Schema18, Struct as Struct6 } from "effect";
 var preferenceFields = {
   memberId: MemberId,
   createdAt: Timestamp,
@@ -1182,60 +1233,60 @@ var preferenceFields = {
 };
 var preferenceVariants = {
   // The Getting started card on the home page. `false` is a card put back.
-  gettingStartedDismissed: Schema17.Struct({
+  gettingStartedDismissed: Schema18.Struct({
     ...preferenceFields,
-    key: Schema17.Literal("gettingStartedDismissed"),
-    value: Schema17.Boolean
+    key: Schema18.Literal("gettingStartedDismissed"),
+    value: Schema18.Boolean
   })
 };
-var memberPreferenceSchema = Schema17.Union([preferenceVariants.gettingStartedDismissed]);
-var memberPreferenceInputSchema = Schema17.Union([
+var memberPreferenceSchema = Schema18.Union([preferenceVariants.gettingStartedDismissed]);
+var memberPreferenceInputSchema = Schema18.Union([
   preferenceVariants.gettingStartedDismissed.mapFields(Struct6.pick(["key", "value"]))
 ]);
 
 // packages/db/src/playlist.ts
-import { Schema as Schema18, Struct as Struct7 } from "effect";
-var playlistSchema = Schema18.Struct({
+import { Schema as Schema19, Struct as Struct7 } from "effect";
+var playlistSchema = Schema19.Struct({
   ...modelFields(),
-  name: Schema18.NonEmptyString,
-  description: nullish(Schema18.String),
+  name: Schema19.NonEmptyString,
+  description: nullish(Schema19.String),
   // Whose it is. A show's playlists are its host's to manage; a station
   // playlist — null here — belongs to whoever runs the station.
   showId: nullish(Uuid())
 });
 var playlistCreateInputSchema = playlistSchema.mapFields(Struct7.omit([...MODEL_OMIT]));
-var playlistUpdateInputSchema = Schema18.Struct(
-  Struct7.map(playlistCreateInputSchema.fields, Schema18.optionalKey)
+var playlistUpdateInputSchema = Schema19.Struct(
+  Struct7.map(playlistCreateInputSchema.fields, Schema19.optionalKey)
 );
 var PlaylistEntryKind = ["track", "tape", "rule"];
 var RuleSelects = ["track", "tape"];
 var RuleSelection = ["random", "newest", "oldest"];
-var playlistEntrySchema = Schema18.Struct({
+var playlistEntrySchema = Schema19.Struct({
   ...modelFields(),
   playlistId: Uuid(),
-  position: Schema18.Int.check(Schema18.isGreaterThanOrEqualTo(0)),
-  kind: Schema18.Literals(PlaylistEntryKind),
+  position: Schema19.Int.check(Schema19.isGreaterThanOrEqualTo(0)),
+  kind: Schema19.Literals(PlaylistEntryKind),
   // Set by `kind`. Two nullable columns rather than one polymorphic id,
   // because a foreign key that could point at either table enforces neither.
   trackId: nullish(Uuid()),
   tapeId: nullish(Uuid()),
   // `rule` entries only.
-  selects: nullish(Schema18.Literals(RuleSelects)),
+  selects: nullish(Schema19.Literals(RuleSelects)),
   tagId: nullish(Uuid()),
-  count: nullish(Schema18.Int.check(Schema18.isGreaterThanOrEqualTo(1))),
-  selection: nullish(Schema18.Literals(RuleSelection))
+  count: nullish(Schema19.Int.check(Schema19.isGreaterThanOrEqualTo(1))),
+  selection: nullish(Schema19.Literals(RuleSelection))
 });
 var playlistEntryCreateInputSchema = playlistEntrySchema.mapFields(
   Struct7.omit([...MODEL_OMIT, "playlistId"])
 );
-var describedPlaylistEntrySchema = Schema18.Struct({
+var describedPlaylistEntrySchema = Schema19.Struct({
   ...playlistEntrySchema.fields,
-  title: nullish(Schema18.String),
-  artist: nullish(Schema18.String),
-  tagName: nullish(Schema18.String),
-  durationMs: nullish(Schema18.Int)
+  title: nullish(Schema19.String),
+  artist: nullish(Schema19.String),
+  tagName: nullish(Schema19.String),
+  durationMs: nullish(Schema19.Int)
 });
-var playlistEntryPlaySchema = Schema18.Struct({
+var playlistEntryPlaySchema = Schema19.Struct({
   id: Uuid(),
   createdAt: Timestamp,
   playlistId: Uuid(),
@@ -1246,69 +1297,69 @@ var playlistEntryPlaySchema = Schema18.Struct({
   tapeId: nullish(Uuid()),
   playedAt: Timestamp
 });
-var playlistVersionSchema = Schema18.Struct({
+var playlistVersionSchema = Schema19.Struct({
   id: Uuid(),
   createdAt: Timestamp,
   playlistId: Uuid(),
-  entries: Schema18.fromJsonString(Schema18.Array(playlistEntryCreateInputSchema))
+  entries: Schema19.fromJsonString(Schema19.Array(playlistEntryCreateInputSchema))
 });
-var playlistSummarySchema = Schema18.Struct({
+var playlistSummarySchema = Schema19.Struct({
   ...playlistSchema.fields,
   // The show that owns it, resolved to a name so a row reads without a second
   // lookup. Null is a station playlist — nobody's but the schedule's.
-  ownerName: nullish(Schema18.String),
-  entryCount: Schema18.Int,
-  ruleCount: Schema18.Int,
-  totalDurationMs: Schema18.Int,
-  tags: Schema18.Array(Schema18.NonEmptyString)
+  ownerName: nullish(Schema19.String),
+  entryCount: Schema19.Int,
+  ruleCount: Schema19.Int,
+  totalDurationMs: Schema19.Int,
+  tags: Schema19.Array(Schema19.NonEmptyString)
 }).annotate({ identifier: "PlaylistSummary" });
 
 // packages/db/src/report-delivery.ts
-import { Schema as Schema19, Struct as Struct8 } from "effect";
+import { Schema as Schema20, Struct as Struct8 } from "effect";
 var REPORT_DELIVERY_MAX_RECIPIENTS = 10;
-var reportDeliverySettingsSchema = Schema19.Struct({
+var reportDeliverySettingsSchema = Schema20.Struct({
   ...modelFields(),
-  enabled: Schema19.Boolean,
-  recipients: Schema19.Array(Email).check(Schema19.isMaxLength(REPORT_DELIVERY_MAX_RECIPIENTS)),
-  format: Schema19.Literals(RoyaltyExportFormat),
+  enabled: Schema20.Boolean,
+  recipients: Schema20.Array(Email).check(Schema20.isMaxLength(REPORT_DELIVERY_MAX_RECIPIENTS)),
+  format: Schema20.Literals(RoyaltyExportFormat),
   // The category transmission code the SoundExchange file states.
-  transmissionCategory: Schema19.Literals(TransmissionCategory)
+  transmissionCategory: Schema20.Literals(TransmissionCategory)
 });
 var reportDeliverySettingsInputSchema = reportDeliverySettingsSchema.mapFields(
   Struct8.omit([...MODEL_OMIT])
 );
 var ReportDeliveryOutcome = ["pending", "sent", "failed"];
-var reportDeliverySchema = Schema19.Struct({
+var reportDeliverySchema = Schema20.Struct({
   ...modelFields(),
   stationId: Uuid(),
   periodFrom: CalendarDate,
   periodTo: CalendarDate,
   // Stored rows may still name the retired 'prs' layout; they are read, never
   // written.
-  format: Schema19.Literals(StoredRoyaltyFormat),
-  recipients: Schema19.Array(Email),
-  outcome: Schema19.Literals(ReportDeliveryOutcome),
-  attempts: Schema19.Int.check(Schema19.isGreaterThanOrEqualTo(1)),
-  error: nullish(Schema19.String),
+  format: Schema20.Literals(StoredRoyaltyFormat),
+  recipients: Schema20.Array(Email),
+  outcome: Schema20.Literals(ReportDeliveryOutcome),
+  attempts: Schema20.Int.check(Schema20.isGreaterThanOrEqualTo(1)),
+  error: nullish(Schema20.String),
   claimedAt: Timestamp,
   sentAt: nullish(Timestamp)
 });
-var decodeReportDeliverySettingsRow = Schema19.decodeUnknownEffect(
+var decodeReportDeliverySettingsRow = Schema20.decodeUnknownEffect(
   reportDeliverySettingsSchema.mapFields((fields) => ({
     ...fields,
     enabled: BooleanFromInteger,
-    recipients: Schema19.fromJsonString(fields.recipients)
+    recipients: Schema20.fromJsonString(fields.recipients)
   }))
 );
-var decodeReportDeliveryRow = Schema19.decodeUnknownEffect(
+var decodeReportDeliveryRow = Schema20.decodeUnknownEffect(
   reportDeliverySchema.mapFields((fields) => ({
     ...fields,
-    recipients: Schema19.fromJsonString(fields.recipients)
+    recipients: Schema20.fromJsonString(fields.recipients)
   }))
 );
 
 // packages/db/src/royalty-filing.ts
-import { Schema as Schema20 } from "effect";
+import { Schema as Schema21 } from "effect";
 var RoyaltyTarget = ["soundexchange", "bmi", "ascap", "sesac"];
 var RoyaltyTransport = ["email", "sftp", "browser"];
 var RoyaltySubmissionStatus = [
@@ -1356,19 +1407,19 @@ var RoyaltyExportIssueCode = [
   "lossy_ascii",
   "unknown_audience"
 ];
-var royaltyPreflightIssueSchema = Schema20.Struct({
-  severity: Schema20.Literals(["error", "warning"]),
-  code: Schema20.Literals(RoyaltyExportIssueCode),
-  count: Schema20.Int.check(Schema20.isGreaterThanOrEqualTo(0))
+var royaltyPreflightIssueSchema = Schema21.Struct({
+  severity: Schema21.Literals(["error", "warning"]),
+  code: Schema21.Literals(RoyaltyExportIssueCode),
+  count: Schema21.Int.check(Schema21.isGreaterThanOrEqualTo(0))
 });
-var royaltyCredentialsPayloadSchema = Schema20.Struct({
-  username: nullish(Schema20.String),
+var royaltyCredentialsPayloadSchema = Schema21.Struct({
+  username: nullish(Schema21.String),
   password: nullish(Secret("royaltyCredential")),
   // Base32 RFC 6238 authenticator seed for automated TOTP MFA.
   totpSeed: nullish(Secret("royaltyCredential")),
   // PEM or OpenSSH private key for SFTP transport.
   sftpPrivateKey: nullish(Secret("royaltyCredential")),
-  accountNumber: nullish(Schema20.String)
+  accountNumber: nullish(Schema21.String)
 });
 var RoyaltyCredentialField = [
   "username",
@@ -1376,60 +1427,60 @@ var RoyaltyCredentialField = [
   "totpSeed",
   "sftpPrivateKey"
 ];
-var royaltyCredentialFieldsSchema = Schema20.Array(Schema20.Literals(RoyaltyCredentialField));
-var royaltyTargetConfigSchema = Schema20.Struct({
+var royaltyCredentialFieldsSchema = Schema21.Array(Schema21.Literals(RoyaltyCredentialField));
+var royaltyTargetConfigSchema = Schema21.Struct({
   ...modelFields(),
   stationId: Uuid(),
-  target: Schema20.Literals(RoyaltyTarget),
-  enabled: Schema20.Boolean,
-  transport: Schema20.Literals(RoyaltyTransport),
-  transmissionCategory: Schema20.Literals(TransmissionCategory),
-  accountNumber: nullish(Schema20.String),
+  target: Schema21.Literals(RoyaltyTarget),
+  enabled: Schema21.Boolean,
+  transport: Schema21.Literals(RoyaltyTransport),
+  transmissionCategory: Schema21.Literals(TransmissionCategory),
+  accountNumber: nullish(Schema21.String),
   destinationEmail: nullish(Email),
-  sftpHost: nullish(Schema20.String),
-  sftpPort: Schema20.Int.check(Schema20.isBetween({ minimum: 1, maximum: 65535 })),
-  sftpPath: nullish(Schema20.String),
+  sftpHost: nullish(Schema21.String),
+  sftpPort: Schema21.Int.check(Schema21.isBetween({ minimum: 1, maximum: 65535 })),
+  sftpPath: nullish(Schema21.String),
   sftpHostKeyFingerprint: nullish(SshHostKeyFingerprint),
   // The public half of a keypair the console generated for this target. The
   // private half is in the credential vault.
   sftpPublicKey: nullish(SshPublicKey),
   // Financial / legal certification steps always require human approval; this
   // gate also pauses data-only uploads for review before final submit.
-  requireApproval: Schema20.Boolean,
-  hasCredentials: Schema20.Boolean,
+  requireApproval: Schema21.Boolean,
+  hasCredentials: Schema21.Boolean,
   // Which fields the vault holds, by name and never by value. Null while
   // `hasCredentials` is true means the credentials were stored before this was
   // recorded, so which fields they are is not known.
   credentialFields: nullish(royaltyCredentialFieldsSchema),
   credentialsUpdatedAt: nullish(Timestamp),
-  hasSessionState: Schema20.Boolean,
+  hasSessionState: Schema21.Boolean,
   // When a member finished adding this body. Null for a body the station has
   // not added: the Royalties page does not show it and nothing files to it.
   addedAt: nullish(Timestamp)
 });
-var royaltyTargetConfigInputSchema = Schema20.Struct({
-  enabled: Schema20.Boolean,
-  transport: Schema20.Literals(RoyaltyTransport),
-  transmissionCategory: Schema20.Literals(TransmissionCategory),
-  accountNumber: nullish(Schema20.String),
+var royaltyTargetConfigInputSchema = Schema21.Struct({
+  enabled: Schema21.Boolean,
+  transport: Schema21.Literals(RoyaltyTransport),
+  transmissionCategory: Schema21.Literals(TransmissionCategory),
+  accountNumber: nullish(Schema21.String),
   destinationEmail: nullish(Email),
-  sftpHost: nullish(Schema20.String),
-  sftpPort: Schema20.optionalKey(Schema20.Int.check(Schema20.isBetween({ minimum: 1, maximum: 65535 }))),
-  sftpPath: nullish(Schema20.String),
+  sftpHost: nullish(Schema21.String),
+  sftpPort: Schema21.optionalKey(Schema21.Int.check(Schema21.isBetween({ minimum: 1, maximum: 65535 }))),
+  sftpPath: nullish(Schema21.String),
   sftpHostKeyFingerprint: nullish(SshHostKeyFingerprint),
-  requireApproval: Schema20.Boolean,
+  requireApproval: Schema21.Boolean,
   // Adds the body to the station (true) or removes it (false). Absent keeps
   // it as it is.
-  added: Schema20.optionalKey(Schema20.Boolean),
+  added: Schema21.optionalKey(Schema21.Boolean),
   // Omitting `credentials` keeps the existing encrypted blob untouched.
-  credentials: Schema20.optionalKey(royaltyCredentialsPayloadSchema)
+  credentials: Schema21.optionalKey(royaltyCredentialsPayloadSchema)
 });
-var sftpPort = Schema20.Int.check(Schema20.isBetween({ minimum: 1, maximum: 65535 }));
-var royaltyHostKeyRequestSchema = Schema20.Struct({
+var sftpPort = Schema21.Int.check(Schema21.isBetween({ minimum: 1, maximum: 65535 }));
+var royaltyHostKeyRequestSchema = Schema21.Struct({
   host: Hostname,
   port: sftpPort
 });
-var royaltyHostKeySchema = Schema20.Struct({
+var royaltyHostKeySchema = Schema21.Struct({
   host: Hostname,
   port: sftpPort,
   fingerprint: SshHostKeyFingerprint
@@ -1469,142 +1520,142 @@ var RoyaltyConnectionFailure = [
   "model_unavailable",
   "unknown"
 ];
-var royaltyHostKeyResultSchema = Schema20.Union([
-  Schema20.Struct({ ok: Schema20.Literal(true), hostKey: royaltyHostKeySchema }),
-  Schema20.Struct({ ok: Schema20.Literal(false), failure: Schema20.Literals(RoyaltyConnectionFailure) })
+var royaltyHostKeyResultSchema = Schema21.Union([
+  Schema21.Struct({ ok: Schema21.Literal(true), hostKey: royaltyHostKeySchema }),
+  Schema21.Struct({ ok: Schema21.Literal(false), failure: Schema21.Literals(RoyaltyConnectionFailure) })
 ]);
 var RoyaltyTestableTransport = ["sftp", "browser"];
-var royaltyConnectionCheckSchema = Schema20.Union([
-  Schema20.Struct({
-    ok: Schema20.Literal(true),
-    transport: Schema20.Literals(RoyaltyTestableTransport),
+var royaltyConnectionCheckSchema = Schema21.Union([
+  Schema21.Struct({
+    ok: Schema21.Literal(true),
+    transport: Schema21.Literals(RoyaltyTestableTransport),
     checkedAt: Timestamp
   }),
-  Schema20.Struct({
-    ok: Schema20.Literal(false),
-    transport: Schema20.Literals(RoyaltyTestableTransport),
-    failure: Schema20.Literals(RoyaltyConnectionFailure),
+  Schema21.Struct({
+    ok: Schema21.Literal(false),
+    transport: Schema21.Literals(RoyaltyTestableTransport),
+    failure: Schema21.Literals(RoyaltyConnectionFailure),
     checkedAt: Timestamp
   })
 ]);
-var royaltyFinancialInputsSchema = Schema20.Struct({
-  advertisingRevenue: Schema20.optionalKey(Schema20.String),
-  commissionsAndReferralFees: Schema20.optionalKey(Schema20.String),
-  donationsAndContributions: Schema20.optionalKey(Schema20.String),
-  tradeAndBarter: Schema20.optionalKey(Schema20.String),
-  badDebtsRecovered: Schema20.optionalKey(Schema20.String),
-  lessAgencyCommissions: Schema20.optionalKey(Schema20.String),
-  lessBadDebts: Schema20.optionalKey(Schema20.String),
-  note: Schema20.optionalKey(Schema20.String)
+var royaltyFinancialInputsSchema = Schema21.Struct({
+  advertisingRevenue: Schema21.optionalKey(Schema21.String),
+  commissionsAndReferralFees: Schema21.optionalKey(Schema21.String),
+  donationsAndContributions: Schema21.optionalKey(Schema21.String),
+  tradeAndBarter: Schema21.optionalKey(Schema21.String),
+  badDebtsRecovered: Schema21.optionalKey(Schema21.String),
+  lessAgencyCommissions: Schema21.optionalKey(Schema21.String),
+  lessBadDebts: Schema21.optionalKey(Schema21.String),
+  note: Schema21.optionalKey(Schema21.String)
 });
-var royaltySubmissionSchema = Schema20.Struct({
+var royaltySubmissionSchema = Schema21.Struct({
   ...modelFields(),
   stationId: Uuid(),
-  target: Schema20.Literals(RoyaltyTarget),
-  transport: Schema20.Literals(RoyaltyTransport),
+  target: Schema21.Literals(RoyaltyTarget),
+  transport: Schema21.Literals(RoyaltyTransport),
   periodFrom: CalendarDate,
   periodTo: CalendarDate,
-  status: Schema20.Literals(RoyaltySubmissionStatus),
-  attempt: Schema20.Int.check(Schema20.isGreaterThanOrEqualTo(1)),
+  status: Schema21.Literals(RoyaltySubmissionStatus),
+  attempt: Schema21.Int.check(Schema21.isGreaterThanOrEqualTo(1)),
   workflowInstanceId: nullish(ExternalId("workflowInstance")),
   artifactKey: nullish(ObjectKey),
   proofKey: nullish(ObjectKey),
   liveViewUrl: nullish(Url),
-  preflightIssues: Schema20.Array(royaltyPreflightIssueSchema),
+  preflightIssues: Schema21.Array(royaltyPreflightIssueSchema),
   // Redacted step-by-step log of actions taken by the Browser Run AI agent.
-  agentTrace: Schema20.Array(Schema20.String),
-  externalReference: nullish(Schema20.String),
-  lastError: nullish(Schema20.String),
+  agentTrace: Schema21.Array(Schema21.String),
+  externalReference: nullish(Schema21.String),
+  lastError: nullish(Schema21.String),
   submittedAt: nullish(Timestamp),
   resolvedAt: nullish(Timestamp)
 });
-var royaltyIssueSchema = Schema20.Struct({
+var royaltyIssueSchema = Schema21.Struct({
   ...modelFields(),
   stationId: Uuid(),
   submissionId: nullish(Uuid()),
-  target: Schema20.Literals(RoyaltyTarget),
-  source: Schema20.Literals(RoyaltyIssueSource),
-  tier: Schema20.Literals(RoyaltyIssueTier),
-  category: Schema20.Literals(RoyaltyIssueCategory),
-  summary: Schema20.NonEmptyString,
+  target: Schema21.Literals(RoyaltyTarget),
+  source: Schema21.Literals(RoyaltyIssueSource),
+  tier: Schema21.Literals(RoyaltyIssueTier),
+  category: Schema21.Literals(RoyaltyIssueCategory),
+  summary: Schema21.NonEmptyString,
   rawMailKey: nullish(ObjectKey),
-  affectedRows: Schema20.Array(Schema20.String),
-  status: Schema20.Literals(RoyaltyIssueStatus),
-  proposedAction: nullish(Schema20.String),
-  resolutionNote: nullish(Schema20.String),
+  affectedRows: Schema21.Array(Schema21.String),
+  status: Schema21.Literals(RoyaltyIssueStatus),
+  proposedAction: nullish(Schema21.String),
+  resolutionNote: nullish(Schema21.String),
   // Grounded diagnostic summary produced by the Phase 4 AI issue-resolution
   // agent after inspecting station plays, archived reports, and catalogues.
-  agentAnalysis: nullish(Schema20.String),
+  agentAnalysis: nullish(Schema21.String),
   // Human-reviewable draft email reply; never transmitted without explicit admin action.
   draftReplyTo: nullish(Email),
-  draftReplySubject: nullish(Schema20.String),
-  draftReplyBody: nullish(Schema20.String),
+  draftReplySubject: nullish(Schema21.String),
+  draftReplyBody: nullish(Schema21.String),
   replySentAt: nullish(Timestamp)
 });
-var decodeRoyaltyTargetRow = Schema20.decodeUnknownEffect(
+var decodeRoyaltyTargetRow = Schema21.decodeUnknownEffect(
   royaltyTargetConfigSchema.mapFields((fields) => ({
     ...fields,
     enabled: BooleanFromInteger,
     requireApproval: BooleanFromInteger,
     hasCredentials: BooleanFromInteger,
     hasSessionState: BooleanFromInteger,
-    credentialFields: nullish(Schema20.fromJsonString(royaltyCredentialFieldsSchema))
+    credentialFields: nullish(Schema21.fromJsonString(royaltyCredentialFieldsSchema))
   }))
 );
-var encodeRoyaltyCredentialFields = Schema20.encodeSync(
-  Schema20.fromJsonString(royaltyCredentialFieldsSchema)
+var encodeRoyaltyCredentialFields = Schema21.encodeSync(
+  Schema21.fromJsonString(royaltyCredentialFieldsSchema)
 );
-var decodeRoyaltySubmissionRow = Schema20.decodeUnknownEffect(
+var decodeRoyaltySubmissionRow = Schema21.decodeUnknownEffect(
   royaltySubmissionSchema.mapFields((fields) => ({
     ...fields,
-    preflightIssues: Schema20.fromJsonString(fields.preflightIssues),
-    agentTrace: Schema20.fromJsonString(fields.agentTrace)
+    preflightIssues: Schema21.fromJsonString(fields.preflightIssues),
+    agentTrace: Schema21.fromJsonString(fields.agentTrace)
   }))
 );
-var decodeRoyaltyIssueRow = Schema20.decodeUnknownEffect(
+var decodeRoyaltyIssueRow = Schema21.decodeUnknownEffect(
   royaltyIssueSchema.mapFields((fields) => ({
     ...fields,
-    affectedRows: Schema20.fromJsonString(fields.affectedRows)
+    affectedRows: Schema21.fromJsonString(fields.affectedRows)
   }))
 );
 var PortalPeriodStatus = ["filed", "outstanding", "in_progress", "unknown"];
-var portalPeriodClaimSchema = Schema20.Struct({
+var portalPeriodClaimSchema = Schema21.Struct({
   from: CalendarDate,
   to: CalendarDate,
-  status: Schema20.Literals(PortalPeriodStatus),
+  status: Schema21.Literals(PortalPeriodStatus),
   // What the portal says it is: a Report of Use, a statement of account, a
   // music-use report, an ATH certification.
-  kind: Schema20.String,
+  kind: Schema21.String,
   dueOn: nullish(CalendarDate),
-  reference: nullish(Schema20.String),
-  evidence: Schema20.NonEmptyString
+  reference: nullish(Schema21.String),
+  evidence: Schema21.NonEmptyString
 });
-var portalPeriodSchema = Schema20.Struct({
+var portalPeriodSchema = Schema21.Struct({
   ...portalPeriodClaimSchema.fields,
   source: nullish(Url)
 });
-var portalLicenseSchema = Schema20.Struct({
-  name: Schema20.NonEmptyString,
-  status: nullish(Schema20.String),
+var portalLicenseSchema = Schema21.Struct({
+  name: Schema21.NonEmptyString,
+  status: nullish(Schema21.String),
   startsOn: nullish(CalendarDate),
   endsOn: nullish(CalendarDate),
-  evidence: Schema20.NonEmptyString
+  evidence: Schema21.NonEmptyString
 });
-var portalSurveyClaimsSchema = Schema20.Struct({
-  accountNumber: nullish(Schema20.String),
-  licenseeName: nullish(Schema20.String),
-  licenses: Schema20.Array(portalLicenseSchema),
-  periods: Schema20.Array(portalPeriodClaimSchema),
+var portalSurveyClaimsSchema = Schema21.Struct({
+  accountNumber: nullish(Schema21.String),
+  licenseeName: nullish(Schema21.String),
+  licenses: Schema21.Array(portalLicenseSchema),
+  periods: Schema21.Array(portalPeriodClaimSchema),
   // An amount the portal shows as owed, as the portal writes it.
-  balance: nullish(Schema20.String),
+  balance: nullish(Schema21.String),
   // Anything else the portal flags: a notice, a hold, a missing document.
-  notices: Schema20.Array(Schema20.NonEmptyString)
+  notices: Schema21.Array(Schema21.NonEmptyString)
 });
-var portalSurveyResultSchema = Schema20.Struct({
+var portalSurveyResultSchema = Schema21.Struct({
   ...portalSurveyClaimsSchema.fields,
-  periods: Schema20.Array(portalPeriodSchema),
+  periods: Schema21.Array(portalPeriodSchema),
   // Reading stopped before every page was read.
-  incomplete: nullish(Schema20.Boolean)
+  incomplete: nullish(Schema21.Boolean)
 });
 var PortalSurveyStatus = ["running", "complete", "failed"];
 var PortalSurveyFailure = [
@@ -1612,88 +1663,88 @@ var PortalSurveyFailure = [
   // Signed in, but the agent ran out of steps before it reported.
   "survey_incomplete"
 ];
-var portalSurveySchema = Schema20.Struct({
+var portalSurveySchema = Schema21.Struct({
   ...modelFields(),
   stationId: Uuid(),
-  target: Schema20.Literals(RoyaltyTarget),
-  status: Schema20.Literals(PortalSurveyStatus),
-  failure: nullish(Schema20.Literals(PortalSurveyFailure)),
+  target: Schema21.Literals(RoyaltyTarget),
+  status: Schema21.Literals(PortalSurveyStatus),
+  failure: nullish(Schema21.Literals(PortalSurveyFailure)),
   result: nullish(portalSurveyResultSchema),
-  agentTrace: Schema20.Array(Schema20.String),
+  agentTrace: Schema21.Array(Schema21.String),
   workflowInstanceId: nullish(ExternalId("workflowInstance")),
   finishedAt: nullish(Timestamp)
 });
-var decodePortalSurveyRow = Schema20.decodeUnknownEffect(
+var decodePortalSurveyRow = Schema21.decodeUnknownEffect(
   portalSurveySchema.mapFields((fields) => ({
     ...fields,
-    result: nullish(Schema20.fromJsonString(portalSurveyResultSchema)),
-    agentTrace: Schema20.fromJsonString(fields.agentTrace)
+    result: nullish(Schema21.fromJsonString(portalSurveyResultSchema)),
+    agentTrace: Schema21.fromJsonString(fields.agentTrace)
   }))
 );
 
 // packages/db/src/retention.ts
-import { Schema as Schema21, Struct as Struct9 } from "effect";
-var retentionActionSchema = Schema21.Union([
-  Schema21.Struct({ kind: Schema21.Literal("keep") }),
-  Schema21.Struct({ kind: Schema21.Literal("delete") })
+import { Schema as Schema22, Struct as Struct9 } from "effect";
+var retentionActionSchema = Schema22.Union([
+  Schema22.Struct({ kind: Schema22.Literal("keep") }),
+  Schema22.Struct({ kind: Schema22.Literal("delete") })
 ]);
 var RetentionMatchKind = ["track", "recording"];
 var RetentionTagMode = ["any", "all", "none"];
-var retentionTagMatchSchema = Schema21.Struct({
-  mode: Schema21.Literals(RetentionTagMode),
-  tags: Schema21.Array(Schema21.NonEmptyString)
+var retentionTagMatchSchema = Schema22.Struct({
+  mode: Schema22.Literals(RetentionTagMode),
+  tags: Schema22.Array(Schema22.NonEmptyString)
 });
 var RetentionAgeField = ["created", "lastPlayed"];
-var retentionAgeMatchSchema = Schema21.Struct({
-  field: Schema21.Literals(RetentionAgeField),
-  olderThanDays: Schema21.Int.check(Schema21.isGreaterThan(0))
+var retentionAgeMatchSchema = Schema22.Struct({
+  field: Schema22.Literals(RetentionAgeField),
+  olderThanDays: Schema22.Int.check(Schema22.isGreaterThan(0))
 });
-var retentionSizeMatchSchema = Schema21.Struct({
-  overBytes: Schema21.Int.check(Schema21.isGreaterThan(0))
+var retentionSizeMatchSchema = Schema22.Struct({
+  overBytes: Schema22.Int.check(Schema22.isGreaterThan(0))
 });
-var retentionMatchSchema = Schema21.Struct({
-  kind: Schema21.optionalKey(Schema21.Literals(RetentionMatchKind)),
-  tags: Schema21.optionalKey(retentionTagMatchSchema),
-  age: Schema21.optionalKey(retentionAgeMatchSchema),
-  size: Schema21.optionalKey(retentionSizeMatchSchema),
-  showId: Schema21.optionalKey(Uuid())
+var retentionMatchSchema = Schema22.Struct({
+  kind: Schema22.optionalKey(Schema22.Literals(RetentionMatchKind)),
+  tags: Schema22.optionalKey(retentionTagMatchSchema),
+  age: Schema22.optionalKey(retentionAgeMatchSchema),
+  size: Schema22.optionalKey(retentionSizeMatchSchema),
+  showId: Schema22.optionalKey(Uuid())
 });
-var retentionRuleSchema = Schema21.Struct({
+var retentionRuleSchema = Schema22.Struct({
   ...modelFields(),
   stationId: Uuid(),
-  name: Schema21.NonEmptyString,
+  name: Schema22.NonEmptyString,
   // Evaluation order, lowest first — the same "stated rather than inferred
   // from creation order" reasoning `ScheduleEntry.priority` already carries,
   // so reordering rules is an edit, not a delete-and-recreate.
-  priority: Schema21.Int.check(Schema21.isGreaterThanOrEqualTo(0)),
-  enabled: Schema21.Boolean,
+  priority: Schema22.Int.check(Schema22.isGreaterThanOrEqualTo(0)),
+  enabled: Schema22.Boolean,
   match: retentionMatchSchema,
   action: retentionActionSchema
 });
 var BUILT_IN_RETENTION_RULE_ID = "plan-tier-retention";
-var RetentionRuleRef = Schema21.Union([
+var RetentionRuleRef = Schema22.Union([
   Uuid(),
-  Schema21.Literal(BUILT_IN_RETENTION_RULE_ID)
+  Schema22.Literal(BUILT_IN_RETENTION_RULE_ID)
 ]);
 var retentionRuleCreateInputSchema = retentionRuleSchema.mapFields(Struct9.omit([...MODEL_OMIT, "stationId"])).mapFields((fields) => ({
   ...fields,
-  priority: Schema21.optionalKey(fields.priority),
-  enabled: Schema21.optionalKey(fields.enabled)
+  priority: Schema22.optionalKey(fields.priority),
+  enabled: Schema22.optionalKey(fields.enabled)
 }));
-var retentionRuleUpdateInputSchema = Schema21.Struct(
-  Struct9.map(retentionRuleCreateInputSchema.fields, Schema21.optionalKey)
+var retentionRuleUpdateInputSchema = Schema22.Struct(
+  Struct9.map(retentionRuleCreateInputSchema.fields, Schema22.optionalKey)
 );
-var retentionRuleRowSchema = Schema21.Struct({
+var retentionRuleRowSchema = Schema22.Struct({
   ...Struct9.omit(retentionRuleSchema.fields, ["match", "action", "enabled"]),
-  match: Schema21.fromJsonString(retentionMatchSchema),
-  action: Schema21.fromJsonString(retentionActionSchema),
+  match: Schema22.fromJsonString(retentionMatchSchema),
+  action: Schema22.fromJsonString(retentionActionSchema),
   // SQLite has no boolean column type — `createRetentionRule`/`updateRetentionRule`
   // write it as 0/1 (`workers/console/src/db/retention.ts`), so the row this
   // decodes is always an integer, the same reason `station.ts`'s row schema
   // gives `introHoldsLive`/`guestSignInEnabled` the same treatment.
   enabled: BooleanFromInteger
 });
-var decodeRetentionRuleRow = Schema21.decodeUnknownEffect(retentionRuleRowSchema);
+var decodeRetentionRuleRow = Schema22.decodeUnknownEffect(retentionRuleRowSchema);
 var RetentionRunStatus = ["running", "completed", "failed"];
 var RetentionOutcome = [
   "trashed",
@@ -1707,86 +1758,86 @@ var retentionItemId = {
   recording: Uuid()
 };
 var decisionFields = {
-  itemLabel: Schema21.String,
-  outcome: Schema21.Literals(RetentionOutcome),
-  ruleId: Schema21.NullOr(RetentionRuleRef),
-  ruleName: Schema21.NullOr(Schema21.String)
+  itemLabel: Schema22.String,
+  outcome: Schema22.Literals(RetentionOutcome),
+  ruleId: Schema22.NullOr(RetentionRuleRef),
+  ruleName: Schema22.NullOr(Schema22.String)
 };
-var retentionDecisionSchema = Schema21.Union([
-  Schema21.Struct({
-    itemKind: Schema21.Literal("track"),
+var retentionDecisionSchema = Schema22.Union([
+  Schema22.Struct({
+    itemKind: Schema22.Literal("track"),
     itemId: retentionItemId.track,
     ...decisionFields
   }),
-  Schema21.Struct({
-    itemKind: Schema21.Literal("recording"),
+  Schema22.Struct({
+    itemKind: Schema22.Literal("recording"),
     itemId: retentionItemId.recording,
     ...decisionFields
   })
 ]);
-var retentionRunStatsSchema = Schema21.Struct({
-  trashed: Schema21.Int,
-  kept: Schema21.Int,
-  skippedInRotation: Schema21.Int,
-  scanned: Schema21.Int
+var retentionRunStatsSchema = Schema22.Struct({
+  trashed: Schema22.Int,
+  kept: Schema22.Int,
+  skippedInRotation: Schema22.Int,
+  scanned: Schema22.Int
 });
-var retentionRunBaseSchema = Schema21.Struct({
+var retentionRunBaseSchema = Schema22.Struct({
   ...modelFields(),
   stationId: Uuid(),
-  status: Schema21.Literals(RetentionRunStatus),
+  status: Schema22.Literals(RetentionRunStatus),
   startedAt: Timestamp,
-  completedAt: Schema21.NullOr(Timestamp),
+  completedAt: Schema22.NullOr(Timestamp),
   stats: retentionRunStatsSchema
 });
-var noCursor = { cursorKind: Schema21.Null, cursorId: Schema21.Null };
+var noCursor = { cursorKind: Schema22.Null, cursorId: Schema22.Null };
 var trackCursor = {
-  cursorKind: Schema21.Literal("track"),
-  cursorId: Schema21.NullOr(retentionItemId.track)
+  cursorKind: Schema22.Literal("track"),
+  cursorId: Schema22.NullOr(retentionItemId.track)
 };
 var recordingCursor = {
-  cursorKind: Schema21.Literal("recording"),
-  cursorId: Schema21.NullOr(retentionItemId.recording)
+  cursorKind: Schema22.Literal("recording"),
+  cursorId: Schema22.NullOr(retentionItemId.recording)
 };
-var retentionRunSchema = Schema21.Union([
-  Schema21.Struct({ ...retentionRunBaseSchema.fields, ...noCursor }),
-  Schema21.Struct({ ...retentionRunBaseSchema.fields, ...trackCursor }),
-  Schema21.Struct({ ...retentionRunBaseSchema.fields, ...recordingCursor })
+var retentionRunSchema = Schema22.Union([
+  Schema22.Struct({ ...retentionRunBaseSchema.fields, ...noCursor }),
+  Schema22.Struct({ ...retentionRunBaseSchema.fields, ...trackCursor }),
+  Schema22.Struct({ ...retentionRunBaseSchema.fields, ...recordingCursor })
 ]);
 var runRowFields = {
   ...Struct9.omit(retentionRunBaseSchema.fields, ["stats"]),
-  stats: Schema21.fromJsonString(retentionRunStatsSchema)
+  stats: Schema22.fromJsonString(retentionRunStatsSchema)
 };
-var retentionRunRowSchema = Schema21.Union([
-  Schema21.Struct({ ...runRowFields, ...noCursor }),
-  Schema21.Struct({ ...runRowFields, ...trackCursor }),
-  Schema21.Struct({ ...runRowFields, ...recordingCursor })
+var retentionRunRowSchema = Schema22.Union([
+  Schema22.Struct({ ...runRowFields, ...noCursor }),
+  Schema22.Struct({ ...runRowFields, ...trackCursor }),
+  Schema22.Struct({ ...runRowFields, ...recordingCursor })
 ]);
-var decodeRetentionRunRow = Schema21.decodeUnknownEffect(retentionRunRowSchema);
+var decodeRetentionRunRow = Schema22.decodeUnknownEffect(retentionRunRowSchema);
 var trashFields = {
-  title: Schema21.NonEmptyString,
-  bytes: Schema21.NullOr(Schema21.Int),
+  title: Schema22.NonEmptyString,
+  bytes: Schema22.NullOr(Schema22.Int),
   deletedAt: Timestamp,
   purgeAt: Timestamp
 };
-var retentionTrashItemSchema = Schema21.Union([
-  Schema21.Struct({ kind: Schema21.Literal("track"), id: retentionItemId.track, ...trashFields }),
-  Schema21.Struct({
-    kind: Schema21.Literal("recording"),
+var retentionTrashItemSchema = Schema22.Union([
+  Schema22.Struct({ kind: Schema22.Literal("track"), id: retentionItemId.track, ...trashFields }),
+  Schema22.Struct({
+    kind: Schema22.Literal("recording"),
     id: retentionItemId.recording,
     ...trashFields
   })
 ]);
 
 // packages/db/src/schedule.ts
-import { Schema as Schema22, Struct as Struct10 } from "effect";
+import { Schema as Schema23, Struct as Struct10 } from "effect";
 var ScheduleKind = ["default", "window"];
 var ScheduleSource = ["show", "tape", "playlist", "relay"];
 var WeekdayOrdinal = [1, 2, 3, 4, 5, -1];
-var scheduleEntrySchema = Schema22.Struct({
+var scheduleEntrySchema = Schema23.Struct({
   ...modelFields(),
   stationId: Uuid(),
-  kind: Schema22.Literals(ScheduleKind),
-  source: Schema22.Literals(ScheduleSource),
+  kind: Schema23.Literals(ScheduleKind),
+  source: Schema23.Literals(ScheduleSource),
   // Exactly one of these is set, decided by `source`. Kept as separate
   // nullable columns rather than one polymorphic id because a foreign key that
   // could point at any of three tables enforces none of them.
@@ -1812,10 +1863,10 @@ var scheduleEntrySchema = Schema22.Struct({
   // A window may wrap past midnight (`startMinute > endMinute`); the resolver
   // handles that rather than the schema splitting it into two rows, because
   // "overnight" is one thing an operator scheduled.
-  startMinute: nullish(Schema22.Int.check(Schema22.isBetween({ minimum: 0, maximum: 1439 }))),
-  endMinute: nullish(Schema22.Int.check(Schema22.isBetween({ minimum: 0, maximum: 1439 }))),
+  startMinute: nullish(Schema23.Int.check(Schema23.isBetween({ minimum: 0, maximum: 1439 }))),
+  endMinute: nullish(Schema23.Int.check(Schema23.isBetween({ minimum: 0, maximum: 1439 }))),
   // Bit 0 is Monday. 0b1111111 is every day.
-  weekdayMask: nullish(Schema22.Int.check(Schema22.isBetween({ minimum: 0, maximum: 127 }))),
+  weekdayMask: nullish(Schema23.Int.check(Schema23.isBetween({ minimum: 0, maximum: 127 }))),
   // `window` entries only. The first and last local day the window may run on,
   // both inclusive, in the same zone the minutes and the mask are read in. Both
   // absent is a window that has always run and always will, which is what every
@@ -1840,7 +1891,7 @@ var scheduleEntrySchema = Schema22.Struct({
   // Above 1 this needs `effectiveFrom` — an interval has to be counted from
   // somewhere, and a row that leaves it unset describes no week in particular.
   // `findScheduleFaults` reports that rather than the resolver guessing.
-  recurrenceInterval: nullish(Schema22.Int.check(Schema22.isGreaterThanOrEqualTo(1))),
+  recurrenceInterval: nullish(Schema23.Int.check(Schema23.isGreaterThanOrEqualTo(1))),
   // `window` entries only. Which occurrence of the masked weekday(s) within
   // its month this block runs on: 1..5 counts from the start, -1 is the last.
   // Null means every matching weekday, which is exactly today's behaviour —
@@ -1852,15 +1903,15 @@ var scheduleEntrySchema = Schema22.Struct({
   // first Wednesday", not "the first of either" — because the arithmetic in
   // `occursOnLocalDate` is per-weekday and there is no cheaper way to ask
   // "first Monday only" than a second row.
-  weekdayOrdinal: nullish(Schema22.Literals(WeekdayOrdinal)),
+  weekdayOrdinal: nullish(Schema23.Literals(WeekdayOrdinal)),
   // Higher wins where two windows overlap. Stated rather than inferred from
   // creation order, so an operator can put a one-off over a recurring block
   // without deleting anything.
-  priority: Schema22.Int.check(Schema22.isGreaterThanOrEqualTo(0))
+  priority: Schema23.Int.check(Schema23.isGreaterThanOrEqualTo(0))
 }).annotate({ identifier: "ScheduleEntry" });
-var scheduleOccurrenceSchema = Schema22.Struct({
+var scheduleOccurrenceSchema = Schema23.Struct({
   entryId: Uuid(),
-  source: Schema22.Literals(ScheduleSource),
+  source: Schema23.Literals(ScheduleSource),
   showId: nullish(Uuid()),
   tapeId: nullish(Uuid()),
   playlistId: nullish(Uuid()),
@@ -1870,8 +1921,8 @@ var scheduleOccurrenceSchema = Schema22.Struct({
 var scheduleEntryCreateInputSchema = scheduleEntrySchema.mapFields(
   Struct10.omit([...MODEL_OMIT, "stationId"])
 );
-var scheduleEntryUpdateInputSchema = Schema22.Struct(
-  Struct10.map(scheduleEntryCreateInputSchema.fields, Schema22.optionalKey)
+var scheduleEntryUpdateInputSchema = Schema23.Struct(
+  Struct10.map(scheduleEntryCreateInputSchema.fields, Schema23.optionalKey)
 );
 var Weekday = [
   "monday",
@@ -1884,22 +1935,22 @@ var Weekday = [
 ];
 
 // packages/db/src/show.ts
-import { Effect as Effect3, Schema as Schema23, Struct as Struct11 } from "effect";
+import { Effect as Effect3, Schema as Schema24, Struct as Struct11 } from "effect";
 import isNil3 from "lodash/isNil.js";
-var showSchema = Schema23.Struct({
+var showSchema = Schema24.Struct({
   ...modelFields(),
   stationId: Uuid(),
   // The host's *membership*, not their user: their place on this station is
   // what grants them the show. Null is a show nobody hosts yet — a slot an
   // owner has named and not filled.
   hostId: nullish(MemberId),
-  name: Schema23.NonEmptyString,
-  description: nullish(Schema23.String),
+  name: Schema24.NonEmptyString,
+  description: nullish(Schema24.String),
   // What this host is billed as on this show. An artist is a user and a show
   // is the resource, so one person hosts several — and is not necessarily the
   // same name on each. Null means "their own name", which is what a show that
   // has never set one means.
-  hostAlias: nullish(Schema23.String),
+  hostAlias: nullish(Schema24.String),
   // What plays when this show is scheduled and its host never goes live. The
   // DJ's own answer to "what if I do not turn up", which is why it is theirs
   // to set rather than the station's.
@@ -1908,7 +1959,7 @@ var showSchema = Schema23.Struct({
   // `null` inherits, `true`/`false` forces the answer either way. The
   // station's own policy, not the host's, decides whether a show can be set
   // — `FIELD_RULES.show` in `@sweet.beats/auth`. issue#30.
-  recording: nullish(Schema23.Boolean),
+  recording: nullish(Schema24.Boolean),
   // Overrides the station's default `intro` for this show's own blocks.
   // `null` inherits the station default; `{ kind: 'none' }` explicitly opts
   // out of it. `show:edit` only — a host cannot change what plays over the
@@ -1919,51 +1970,51 @@ var showSchema = Schema23.Struct({
   // 0) is an explicit choice, the same shape as `recording`. `show:edit`
   // only — a host cannot loosen or tighten how long they may run past their
   // own slot. issue#103.
-  overrunMs: nullish(Schema23.Int.check(Schema23.isGreaterThanOrEqualTo(0)))
+  overrunMs: nullish(Schema24.Int.check(Schema24.isGreaterThanOrEqualTo(0)))
 });
 var showCreateInputSchema = showSchema.mapFields(
   Struct11.omit([...MODEL_OMIT, "stationId"])
 );
-var showUpdateInputSchema = Schema23.Struct(
-  Struct11.map(showCreateInputSchema.fields, Schema23.optionalKey)
+var showUpdateInputSchema = Schema24.Struct(
+  Struct11.map(showCreateInputSchema.fields, Schema24.optionalKey)
 );
-var hostedShowSchema = Schema23.Struct({
+var hostedShowSchema = Schema24.Struct({
   ...showSchema.fields,
   // The name to print: the alias if this show sets one, otherwise the host's
   // own. Resolved in the query so no screen has to remember the fallback.
-  hostName: nullish(Schema23.String),
+  hostName: nullish(Schema24.String),
   hostEmail: nullish(Email),
-  scheduledBlocks: Schema23.Int,
+  scheduledBlocks: Schema24.Int,
   // The show's tags, folded onto the summary the way `playlistSummarySchema`
   // carries a playlist's: the list never renders a show without them.
-  tags: Schema23.Array(Schema23.NonEmptyString)
+  tags: Schema24.Array(Schema24.NonEmptyString)
 }).annotate({ identifier: "HostedShow" });
-var showRowSchema = Schema23.Struct({
+var showRowSchema = Schema24.Struct({
   ...Struct11.omit(showSchema.fields, ["recording", "intro"]),
   recording: nullish(BooleanFromInteger),
-  introKind: nullish(Schema23.Literals(IntroKind)),
+  introKind: nullish(Schema24.Literals(IntroKind)),
   introTrackId: nullish(Uuid()),
   introTagId: nullish(Uuid())
 });
-var decodeShowRow = Schema23.decodeUnknownEffect(showRowSchema);
-var hostedShowRowSchema = Schema23.Struct({
+var decodeShowRow = Schema24.decodeUnknownEffect(showRowSchema);
+var hostedShowRowSchema = Schema24.Struct({
   ...showRowSchema.fields,
-  hostName: nullish(Schema23.String),
+  hostName: nullish(Schema24.String),
   hostEmail: nullish(Email),
-  scheduledBlocks: Schema23.Int,
+  scheduledBlocks: Schema24.Int,
   // The tag names as one `GROUP_CONCAT(name, char(31))` column. A unit
   // separator cannot appear in a tag typed into a form, so splitting on it is
   // exact.
-  tagNames: Schema23.String
+  tagNames: Schema24.String
 });
 var TAG_NAME_SEPARATOR = String.fromCharCode(31);
-var decodeHostedShowRow = Schema23.decodeUnknownEffect(hostedShowRowSchema);
+var decodeHostedShowRow = Schema24.decodeUnknownEffect(hostedShowRowSchema);
 
 // packages/db/src/source-key.ts
-import { Schema as Schema24 } from "effect";
+import { Schema as Schema25 } from "effect";
 var SourceKeyKind = ["encoder", "browser"];
 var BROWSER_SOURCE_KEY_TTL_MS = 12 * 60 * 60 * 1e3;
-var sourceKeySchema = Schema24.Struct({
+var sourceKeySchema = Schema25.Struct({
   ...modelFields(),
   // The better-auth `member` row this key opens the air for. Not `userId`: a
   // membership is scoped to this station's database, which is the scope of
@@ -1975,7 +2026,7 @@ var sourceKeySchema = Schema24.Struct({
   // the ingest path is timing-safe between equal-length hashes instead of
   // unequal-length secrets.
   passwordHash: SecretHash("sourceKey"),
-  kind: Schema24.Literals(SourceKeyKind),
+  kind: Schema25.Literals(SourceKeyKind),
   // Set only on a `browser` key. `null` on an `encoder` key means exactly
   // what it always meant before this column existed: works until reset or
   // revoked, no clock involved.
@@ -1983,72 +2034,72 @@ var sourceKeySchema = Schema24.Struct({
 });
 
 // packages/db/src/station-track.ts
-import { Schema as Schema25, Struct as Struct12 } from "effect";
-var stationTrackSchema = Schema25.Struct({
+import { Schema as Schema26, Struct as Struct12 } from "effect";
+var stationTrackSchema = Schema26.Struct({
   ...modelFields(),
   stationId: Uuid(),
   // Ordinal within the rotation. Only the ordering matters — the clock walks
   // tracks sorted by this column, so gaps left by a removal are harmless and
   // renumbering the block after every edit would be write amplification for
   // nothing.
-  position: Schema25.Int.check(Schema25.isGreaterThanOrEqualTo(0)),
-  title: Schema25.NonEmptyString,
-  artist: nullish(Schema25.String),
-  durationMs: Schema25.Int.check(Schema25.isGreaterThan(0)),
+  position: Schema26.Int.check(Schema26.isGreaterThanOrEqualTo(0)),
+  title: Schema26.NonEmptyString,
+  artist: nullish(Schema26.String),
+  durationMs: Schema26.Int.check(Schema26.isGreaterThan(0)),
   // Key into the audio bucket. Whole immutable objects — the degenerate, and
   // therefore best, case for a CDN: first listener in a region warms the cache,
   // everyone after is a pure edge hit, and Range lets them land mid-track.
   objectKey: ObjectKey,
   contentType: MediaType,
-  bytes: Schema25.Int.check(Schema25.isGreaterThanOrEqualTo(0))
+  bytes: Schema26.Int.check(Schema26.isGreaterThanOrEqualTo(0))
 });
 var STATION_TRACK_WRITE_OMIT = [...MODEL_OMIT, "objectKey", "contentType", "bytes"];
 var stationTrackCreateInputSchema = stationTrackSchema.mapFields(
   Struct12.omit(STATION_TRACK_WRITE_OMIT)
 );
-var stationTrackCreatePayloadSchema = Schema25.Struct({
+var stationTrackCreatePayloadSchema = Schema26.Struct({
   ...stationTrackCreateInputSchema.fields,
   id: stationTrackSchema.fields.id
 });
-var stationTrackUpdateInputSchema = Schema25.Struct({
-  ...Struct12.map(stationTrackCreateInputSchema.fields, Schema25.optionalKey),
+var stationTrackUpdateInputSchema = Schema26.Struct({
+  ...Struct12.map(stationTrackCreateInputSchema.fields, Schema26.optionalKey),
   id: stationTrackSchema.fields.id
 });
 
 // packages/db/src/storage.ts
-import { Schema as Schema26 } from "effect";
-var storageUsageSchema = Schema26.Struct({
-  trackBytes: Schema26.Int,
-  tapeBytes: Schema26.Int,
-  totalBytes: Schema26.Int
+import { Schema as Schema27 } from "effect";
+var storageUsageSchema = Schema27.Struct({
+  trackBytes: Schema27.Int,
+  tapeBytes: Schema27.Int,
+  totalBytes: Schema27.Int
 });
 
 // packages/db/src/track.ts
-import { Schema as Schema27, Struct as Struct13 } from "effect";
+import { Schema as Schema28, Struct as Struct13 } from "effect";
 var TrackFieldSource = ["match"];
-var trackSchema = Schema27.Struct({
+var trackSchema = Schema28.Struct({
   ...modelFields(),
   // The owning account. Every library read is scoped by it — a track is never
   // visible across tenants.
-  title: Schema27.NonEmptyString,
-  artist: nullish(Schema27.String),
-  album: nullish(Schema27.String),
+  title: Schema28.NonEmptyString,
+  artist: nullish(Schema28.String),
+  album: nullish(Schema28.String),
   // What a royalty report names the recording and its underlying composition
   // by. Any of them may be unknown, and a track without them is still reported
   // with the field empty.
   isrc: nullish(Isrc),
-  label: nullish(Schema27.String),
-  composer: nullish(Schema27.String),
+  label: nullish(Schema28.String),
+  composer: nullish(Schema28.String),
   iswc: nullish(Iswc),
   // Measured by the uploading client. A Worker has no codecs and cannot measure
   // a file it is streaming past, and this is the term the rotation clock walks —
   // one wrong duration desynchronises every listener on a clock station.
-  durationMs: Schema27.Int.check(Schema27.isGreaterThan(0)),
+  durationMs: Schema28.Int.check(Schema28.isGreaterThan(0)),
   // Key into the audio bucket. Derived from the id, so it is known before any
   // bytes exist and the upload is a separate, idempotent call.
   objectKey: ObjectKey,
   contentType: MediaType,
-  bytes: Schema27.Int.check(Schema27.isGreaterThanOrEqualTo(0)),
+  bytes: Schema28.Int.check(Schema28.isGreaterThanOrEqualTo(0)),
   // Null until the audio lands. A row with no `uploadedAt` is a placeholder the
   // library shows as pending rather than as a track that will not play.
   uploadedAt: nullish(Timestamp),
@@ -2067,11 +2118,11 @@ var trackSchema = Schema27.Struct({
   // dead-letters still leaves something on the row for an operator to read —
   // the alternative was a track stuck "Segmenting" forever with no reason
   // given. Cleared the moment a cut succeeds. issue#66.
-  segmentError: nullish(Schema27.String),
+  segmentError: nullish(Schema28.String),
   // The running balance `playlist_entry_plays` is the ledger of — incremented
   // by `DelayLine` once a day a playlist resolves to this track, never by a
   // client.
-  playCount: Schema27.Int.check(Schema27.isGreaterThanOrEqualTo(0)),
+  playCount: Schema28.Int.check(Schema28.isGreaterThanOrEqualTo(0)),
   lastPlayedAt: nullish(Timestamp),
   // The uploading member, stamped from the authenticated viewer at upload
   // time — the same reason `objectKey`/`uploadedAt` are server-stamped rather
@@ -2086,27 +2137,27 @@ var trackSchema = Schema27.Struct({
   // What the catalogue found for the track, beside the library's own words
   // above. Null until the platform confirmed the pair, and cleared when a
   // member rejects the match. `title`/`artist`/`album` are never overwritten.
-  matchedTitle: nullish(Schema27.NonEmptyString),
-  matchedArtist: nullish(Schema27.String),
-  matchedAlbum: nullish(Schema27.String),
+  matchedTitle: nullish(Schema28.NonEmptyString),
+  matchedArtist: nullish(Schema28.String),
+  matchedAlbum: nullish(Schema28.String),
   artworkUrl: nullish(Url),
   // The catalogue `artworkUrl` came from, which a provider's terms ask to be
   // credited. Null whenever `artworkUrl` is.
-  artworkSource: nullish(Schema27.Literals(Catalogue)),
+  artworkSource: nullish(Schema28.Literals(Catalogue)),
   spotifyId: nullish(ExternalId("spotifyTrack")),
   appleMusicId: nullish(ExternalId("appleMusicSong")),
   tidalId: nullish(ExternalId("tidalTrack")),
   // Where the lookup stands: see `PlayCorrelation`. Null is never asked, or
   // given up on (`correlatedAt` is set then).
-  correlation: nullish(Schema27.Literals(PlayCorrelation)),
+  correlation: nullish(Schema28.Literals(PlayCorrelation)),
   correlatedAt: nullish(Timestamp),
   // When the sweep last sent the track to be looked up. Server bookkeeping.
   correlationAskedAt: nullish(Timestamp),
   // `match` when the platform filled the field, null when a member typed it.
-  isrcSource: nullish(Schema27.Literals(TrackFieldSource)),
-  labelSource: nullish(Schema27.Literals(TrackFieldSource)),
-  composerSource: nullish(Schema27.Literals(TrackFieldSource)),
-  iswcSource: nullish(Schema27.Literals(TrackFieldSource))
+  isrcSource: nullish(Schema28.Literals(TrackFieldSource)),
+  labelSource: nullish(Schema28.Literals(TrackFieldSource)),
+  composerSource: nullish(Schema28.Literals(TrackFieldSource)),
+  iswcSource: nullish(Schema28.Literals(TrackFieldSource))
 });
 var TRACK_WRITE_OMIT = [
   ...MODEL_OMIT,
@@ -2138,55 +2189,55 @@ var TRACK_WRITE_OMIT = [
   "iswcSource"
 ];
 var trackCreateInputSchema = trackSchema.mapFields(Struct13.omit(TRACK_WRITE_OMIT));
-var trackUpdateInputSchema = Schema27.Struct(
-  Struct13.map(trackCreateInputSchema.fields, Schema27.optionalKey)
+var trackUpdateInputSchema = Schema28.Struct(
+  Struct13.map(trackCreateInputSchema.fields, Schema28.optionalKey)
 );
-var tagSchema = Schema27.Struct({
+var tagSchema = Schema28.Struct({
   ...modelFields(),
-  name: Schema27.NonEmptyString
+  name: Schema28.NonEmptyString
 }).annotate({ identifier: "Tag" });
 var tagCreateInputSchema = tagSchema.mapFields(Struct13.omit([...MODEL_OMIT]));
-var taggedTrackSchema = Schema27.Struct({
+var taggedTrackSchema = Schema28.Struct({
   ...trackSchema.fields,
-  tags: Schema27.Array(Schema27.NonEmptyString)
+  tags: Schema28.Array(Schema28.NonEmptyString)
 }).annotate({ identifier: "Track" });
 var trackIdSchema = Uuid();
 
 // packages/db/src/webhook.ts
-import { Schema as Schema28 } from "effect";
-var webhookSchema = Schema28.Struct({
+import { Schema as Schema29 } from "effect";
+var webhookSchema = Schema29.Struct({
   ...modelFields(),
   url: Url,
-  events: Schema28.Array(Schema28.Literals(ConsoleEventName)),
-  enabled: Schema28.Boolean,
-  description: nullish(Schema28.String),
-  consecutiveFailures: Schema28.Number,
+  events: Schema29.Array(Schema29.Literals(ConsoleEventName)),
+  enabled: Schema29.Boolean,
+  description: nullish(Schema29.String),
+  consecutiveFailures: Schema29.Number,
   disabledAt: nullish(Timestamp)
 });
 var WebhookDeliveryStatus = ["pending", "delivered", "failed"];
 var WEBHOOK_TEST_EVENT = "test";
-var WebhookTestEventId = Schema28.String.pipe(
-  Schema28.refine(
+var WebhookTestEventId = Schema29.String.pipe(
+  Schema29.refine(
     (value) => /^test-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
   )
 );
-var UnrecognisedEventName = Schema28.String.pipe(Schema28.refine(anyOf()));
-var webhookDeliverySchema = Schema28.Struct({
+var UnrecognisedEventName = Schema29.String.pipe(Schema29.refine(anyOf()));
+var webhookDeliverySchema = Schema29.Struct({
   id: Uuid(),
   webhookId: Uuid(),
   // The aux send's own event id (`eventMessageSchema.id` in `packages/aux`),
   // or a test delivery's own.
-  eventId: Schema28.Union([AuxEventId, WebhookTestEventId]),
-  eventName: Schema28.Union([
-    Schema28.Literals(ConsoleEventName),
-    Schema28.Literal(WEBHOOK_TEST_EVENT),
+  eventId: Schema29.Union([AuxEventId, WebhookTestEventId]),
+  eventName: Schema29.Union([
+    Schema29.Literals(ConsoleEventName),
+    Schema29.Literal(WEBHOOK_TEST_EVENT),
     UnrecognisedEventName
   ]),
-  eventBody: Schema28.String,
-  attempt: Schema28.Number,
-  status: Schema28.Literals(WebhookDeliveryStatus),
-  responseStatus: nullish(Schema28.Number),
-  error: nullish(Schema28.String),
+  eventBody: Schema29.String,
+  attempt: Schema29.Number,
+  status: Schema29.Literals(WebhookDeliveryStatus),
+  responseStatus: nullish(Schema29.Number),
+  error: nullish(Schema29.String),
   nextAttemptAt: nullish(Timestamp),
   deliveredAt: nullish(Timestamp),
   createdAt: Timestamp
@@ -2194,6 +2245,10 @@ var webhookDeliverySchema = Schema28.Struct({
 
 export {
   nullish,
+  HistoryRole,
+  DateOrder,
+  historyMappingSchema,
+  historyImportSchema,
   audienceMappingSchema,
   alwaysOnDecisionSchema,
   MissingMeans,
@@ -2207,19 +2262,8 @@ export {
   ConsoleEventName,
   auditEventSchema,
   CalendarDate,
-  HistoryRole,
-  historyMappingSchema,
-  historyImportSchema,
   PlayKind,
   playSchema,
-  playlistSchema,
-  playlistCreateInputSchema,
-  playlistEntryCreateInputSchema,
-  describedPlaylistEntrySchema,
-  playlistEntryPlaySchema,
-  playlistVersionSchema,
-  playlistSummarySchema,
-  PlaysBound,
   RoyaltyExportFormat,
   TransmissionCategory,
   ReportSpan,
@@ -2227,6 +2271,14 @@ export {
   royaltyTotalsSchema,
   royaltyReportSchema,
   audienceReportSchema,
+  playExportSchema,
+  playlistSchema,
+  playlistCreateInputSchema,
+  playlistEntryCreateInputSchema,
+  describedPlaylistEntrySchema,
+  playlistEntryPlaySchema,
+  playlistVersionSchema,
+  playlistSummarySchema,
   reportDeliverySettingsSchema,
   reportDeliverySettingsInputSchema,
   reportDeliverySchema,
