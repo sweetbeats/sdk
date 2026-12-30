@@ -1,6 +1,6 @@
 {
   "name": "@sweet.beats/sdk",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "A typed client for the sweet.beats.studio station API.",
   "keywords": [
     "internet-radio",
@@ -26,7 +26,7 @@
     "access": "public"
   },
   "sweetbeats": {
-    "artefact": "a567427763441000906637219df1044088868e8886835357338f05c1813997da"
+    "artefact": "1160533de6e0ab1f45b2c703ba30fb4b03b4a19de06f8a03947bd6d298e81a00"
   },
   "types": "./types/packages/sdk/src/index.d.ts",
   "exports": {
