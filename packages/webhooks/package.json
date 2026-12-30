@@ -1,6 +1,6 @@
 {
   "name": "@sweet.beats/webhooks",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Sign and verify sweet.beats.studio webhooks (Standard Webhooks).",
   "keywords": [
     "internet-radio",
@@ -25,7 +25,7 @@
     "access": "public"
   },
   "sweetbeats": {
-    "artefact": "a5f547db15ca12f6ea855852812a60b13f641a5924ac421abecc09e83fa6095e"
+    "artefact": "343509877c46ee3505d5d046386e4c4c4390e312b81af845777623b704ef93b2"
   },
   "types": "./types/packages/webhooks/src/index.d.ts",
   "exports": {
