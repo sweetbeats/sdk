@@ -96,7 +96,7 @@ export declare const historyRemovalsResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -115,7 +115,7 @@ export declare const historyRemovalsResource: {
             readonly keptTitle: Schema.String;
             readonly keptArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("artist" | "keptArtist" | "keptLine" | "keptTitle" | "kind" | "line" | "secondsBeforeNext" | "startedAt" | "title")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -129,7 +129,7 @@ export declare const historyRemovalsResource: {
             readonly keptTitle: Schema.String;
             readonly keptArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const historyRefusedResource: {
@@ -178,7 +178,7 @@ export declare const historyRefusedResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -195,7 +195,7 @@ export declare const historyRefusedResource: {
                 readonly to: Schema.refine<Timestamp, Schema.String>;
             }>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("blockedBy" | "line" | "startedAt" | "title")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -207,7 +207,7 @@ export declare const historyRefusedResource: {
                 readonly to: Schema.refine<Timestamp, Schema.String>;
             }>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const historyUnreadableResource: {
@@ -244,7 +244,7 @@ export declare const historyUnreadableResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -257,7 +257,7 @@ export declare const historyUnreadableResource: {
             readonly problem: Schema.Literals<readonly ["noStart", "unreadableStart", "noTitle", "needsTimeZone"]>;
             readonly value: Schema.String;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("line" | "problem" | "value")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -265,7 +265,7 @@ export declare const historyUnreadableResource: {
             readonly problem: Schema.Literals<readonly ["noStart", "unreadableStart", "noTitle", "needsTimeZone"]>;
             readonly value: Schema.String;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const historyOpenResource: {
@@ -302,7 +302,7 @@ export declare const historyOpenResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -315,7 +315,7 @@ export declare const historyOpenResource: {
             readonly title: Schema.String;
             readonly startedAt: Schema.refine<Timestamp, Schema.String>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("line" | "startedAt" | "title")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -323,7 +323,7 @@ export declare const historyOpenResource: {
             readonly title: Schema.String;
             readonly startedAt: Schema.refine<Timestamp, Schema.String>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const historyGapsResource: {
@@ -357,7 +357,7 @@ export declare const historyGapsResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"from">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -369,14 +369,14 @@ export declare const historyGapsResource: {
         } & import("./list-resource.js").OptionalFields<{
             readonly to: Schema.refine<Timestamp, Schema.String>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("from" | "to")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
             readonly from: Schema.refine<Timestamp, Schema.String>;
             readonly to: Schema.refine<Timestamp, Schema.String>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const historyReviewSummarySchema: Schema.Struct<{
@@ -638,7 +638,7 @@ export declare const historyImportsResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -682,7 +682,7 @@ export declare const historyImportsResource: {
             readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
             readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("appliedAt" | "bodyKey" | "createdAt" | "deletedAt" | "failure" | "filename" | "id" | "keepLines" | "mapping" | "playsPlanned" | "playsWritten" | "stationId" | "status" | "undoneAt" | "updatedAt")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -721,7 +721,7 @@ export declare const historyImportsResource: {
             readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
             readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiEndpoint.HttpApiEndpoint<"apply", "POST", "/history-imports/:historyImportId/apply", Schema.toCodecStringTree<Schema.Struct<{
@@ -777,7 +777,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     historyImportId: Schema.refine<Uuid<HistoryImport>, Schema.String>;
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"from">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -788,14 +788,14 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     } & import("./list-resource.js").OptionalFields<{
         readonly to: Schema.refine<Timestamp, Schema.String>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("from" | "to")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
         readonly from: Schema.refine<Timestamp, Schema.String>;
         readonly to: Schema.refine<Timestamp, Schema.String>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -807,7 +807,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     readonly _tag: "Unauthorized";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"list", "GET", "/history-imports", never, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -851,7 +851,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
         readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("appliedAt" | "bodyKey" | "createdAt" | "deletedAt" | "failure" | "filename" | "id" | "keepLines" | "mapping" | "playsPlanned" | "playsWritten" | "stationId" | "status" | "undoneAt" | "updatedAt")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -890,7 +890,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly appliedAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
         readonly undoneAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -904,7 +904,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     historyImportId: Schema.refine<Uuid<HistoryImport>, Schema.String>;
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -916,7 +916,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly title: Schema.String;
         readonly startedAt: Schema.refine<Timestamp, Schema.String>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("line" | "startedAt" | "title")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -924,7 +924,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly title: Schema.String;
         readonly startedAt: Schema.refine<Timestamp, Schema.String>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -938,7 +938,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     historyImportId: Schema.refine<Uuid<HistoryImport>, Schema.String>;
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -954,7 +954,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
             readonly to: Schema.refine<Timestamp, Schema.String>;
         }>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("blockedBy" | "line" | "startedAt" | "title")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -966,7 +966,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
             readonly to: Schema.refine<Timestamp, Schema.String>;
         }>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -980,7 +980,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     historyImportId: Schema.refine<Uuid<HistoryImport>, Schema.String>;
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -998,7 +998,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly keptTitle: Schema.String;
         readonly keptArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("artist" | "keptArtist" | "keptLine" | "keptTitle" | "kind" | "line" | "secondsBeforeNext" | "startedAt" | "title")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -1012,7 +1012,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly keptTitle: Schema.String;
         readonly keptArtist: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -1165,7 +1165,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
     historyImportId: Schema.refine<Uuid<HistoryImport>, Schema.String>;
 }>>, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"line">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -1177,7 +1177,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly problem: Schema.Literals<readonly ["noStart", "unreadableStart", "noTitle", "needsTimeZone"]>;
         readonly value: Schema.String;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("line" | "problem" | "value")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -1185,7 +1185,7 @@ export declare const historyGroup: HttpApiGroup.HttpApiGroup<"history", HttpApiE
         readonly problem: Schema.Literals<readonly ["noStart", "unreadableStart", "noTitle", "needsTimeZone"]>;
         readonly value: Schema.String;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";

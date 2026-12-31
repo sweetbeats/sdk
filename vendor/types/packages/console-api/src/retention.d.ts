@@ -111,7 +111,7 @@ export declare const retentionRulesResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "enabled" | "name" | "priority" | "updatedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -149,7 +149,7 @@ export declare const retentionRulesResource: {
                 readonly kind: Schema.Literal<"delete">;
             }>]>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("action" | "createdAt" | "deletedAt" | "enabled" | "id" | "match" | "name" | "priority" | "stationId" | "updatedAt")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -182,7 +182,7 @@ export declare const retentionRulesResource: {
                 readonly kind: Schema.Literal<"delete">;
             }>]>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const retentionRunsResource: {
@@ -362,7 +362,7 @@ export declare const retentionRunsResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"completedAt" | "createdAt" | "startedAt" | "status">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -424,7 +424,7 @@ export declare const retentionRunsResource: {
             readonly cursorKind: Schema.Literal<"recording">;
             readonly cursorId: Schema.NullOr<Schema.refine<Uuid<Tape>, Schema.String>>;
         }> & import("./list-resource.js").RelationFields<{}>>]>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("completedAt" | "createdAt" | "cursorId" | "cursorKind" | "deletedAt" | "id" | "startedAt" | "stationId" | "stats" | "status" | "updatedAt")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
@@ -479,7 +479,7 @@ export declare const retentionRunsResource: {
             readonly cursorKind: Schema.Literal<"recording">;
             readonly cursorId: Schema.NullOr<Schema.refine<Uuid<Tape>, Schema.String>>;
         }>]>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const retentionTrashResource: {
@@ -547,7 +547,7 @@ export declare const retentionTrashResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"bytes" | "deletedAt" | "kind" | "purgeAt" | "title">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -571,7 +571,7 @@ export declare const retentionTrashResource: {
             readonly purgeAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
             readonly kind: Schema.Literal<"recording">;
         }> & import("./list-resource.js").RelationFields<{}>>]>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("bytes" | "deletedAt" | "id" | "kind" | "purgeAt" | "title")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
@@ -589,7 +589,7 @@ export declare const retentionTrashResource: {
             readonly kind: Schema.Literal<"recording">;
             readonly id: Schema.refine<Uuid<Tape>, Schema.String>;
         }>]>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const retentionDryRunInputSchema: Schema.Struct<{
@@ -759,7 +759,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly _tag: "Unauthorized";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"listRules", "GET", "/retention/rules", never, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "enabled" | "name" | "priority" | "updatedAt">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -797,7 +797,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("action" | "createdAt" | "deletedAt" | "enabled" | "id" | "match" | "name" | "priority" | "stationId" | "updatedAt")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -830,7 +830,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
             readonly kind: Schema.Literal<"delete">;
         }>]>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -842,7 +842,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly _tag: "Unauthorized";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"listRuns", "GET", "/retention/runs", never, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"completedAt" | "createdAt" | "startedAt" | "status">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -903,7 +903,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly cursorKind: Schema.Literal<"recording">;
         readonly cursorId: Schema.NullOr<Schema.refine<Uuid<Tape>, Schema.String>>;
     }> & import("./list-resource.js").RelationFields<{}>>]>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("completedAt" | "createdAt" | "cursorId" | "cursorKind" | "deletedAt" | "id" | "startedAt" | "stationId" | "stats" | "status" | "updatedAt")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
@@ -958,7 +958,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly cursorKind: Schema.Literal<"recording">;
         readonly cursorId: Schema.NullOr<Schema.refine<Uuid<Tape>, Schema.String>>;
     }>]>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";
@@ -996,7 +996,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
     readonly _tag: "Unauthorized";
 }, never, never>, Schema.$Record<Schema.String, Schema.Unknown>, never, never>>, never, never> | HttpApiEndpoint.HttpApiEndpoint<"trash", "GET", "/retention/trash", never, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"bytes" | "deletedAt" | "kind" | "purgeAt" | "title">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -1019,7 +1019,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly purgeAt: Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>;
         readonly kind: Schema.Literal<"recording">;
     }> & import("./list-resource.js").RelationFields<{}>>]>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("bytes" | "deletedAt" | "id" | "kind" | "purgeAt" | "title")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Union<readonly [Schema.Struct<{
@@ -1037,7 +1037,7 @@ export declare const retentionGroup: HttpApiGroup.HttpApiGroup<"retention", Http
         readonly kind: Schema.Literal<"recording">;
         readonly id: Schema.refine<Uuid<Tape>, Schema.String>;
     }>]>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";

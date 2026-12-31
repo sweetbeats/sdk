@@ -5,6 +5,7 @@ export * from './color.js';
 export * from './emptiness.js';
 export * from './equal.js';
 export * from './object.js';
+export * from './paging.js';
 export * from './promise.js';
 export * from './string.js';
 export * from './time.js';

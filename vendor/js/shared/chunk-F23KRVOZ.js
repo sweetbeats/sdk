@@ -116,58 +116,86 @@ import isEmpty from "lodash/isEmpty.js";
 import isNil from "lodash/isNil.js";
 var isNonNil = (x) => !isNil(x);
 
-// packages/types/src/time.ts
+// packages/types/src/paging.ts
 import { Schema as Schema2, SchemaGetter as SchemaGetter2 } from "effect";
+import isNil2 from "lodash/isNil.js";
+var PAGE_DEFAULT_LIMIT = 50;
+var PAGE_MAX_LIMIT = 500;
+var clampLimit = (raw) => {
+  if (isNil2(raw) || !Number.isFinite(raw) || raw <= 0) {
+    return PAGE_DEFAULT_LIMIT;
+  }
+  return Math.min(PAGE_MAX_LIMIT, Math.floor(raw));
+};
+var PageLimit = Schema2.Number.pipe(
+  Schema2.encodeTo(Schema2.String, {
+    decode: SchemaGetter2.transform((text) => clampLimit(Number(text))),
+    encode: SchemaGetter2.transform((limit) => String(limit))
+  })
+);
+var opaqueCursor = (payload) => Schema2.StringFromBase64Url.pipe(Schema2.decodeTo(Schema2.fromJsonString(payload)));
+var PageCursor = Schema2.String.pipe(Schema2.refine(anyOf()));
+var pageOf = (item, cursor) => Schema2.Struct({
+  items: Schema2.Array(item),
+  nextCursor: Schema2.NullOr(cursor)
+});
+var pageQueryOf = (cursor) => ({
+  limit: Schema2.optional(PageLimit),
+  cursor: Schema2.optional(cursor)
+});
+
+// packages/types/src/time.ts
+import { Schema as Schema3, SchemaGetter as SchemaGetter3 } from "effect";
 import { parseISO } from "date-fns";
 var WRITTEN = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|1\d|2[0-8])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\.\d{3}Z$/u;
 var epochMsOf = (iso) => WRITTEN.test(iso) ? Date.parse(iso) : parseISO(iso).getTime();
 var isTimestamp = (s) => !Number.isNaN(epochMsOf(s));
-var Timestamp = Schema2.String.pipe(Schema2.refine(isTimestamp)).annotate({
+var Timestamp = Schema3.String.pipe(Schema3.refine(isTimestamp)).annotate({
   expected: "an ISO 8601 instant"
 });
-var TimestampFromDate = Schema2.Date.pipe(
-  Schema2.encodeTo(Timestamp, {
-    decode: SchemaGetter2.transform((iso) => parseISO(iso)),
-    encode: SchemaGetter2.transform((date) => timestamp(date))
+var TimestampFromDate = Schema3.Date.pipe(
+  Schema3.encodeTo(Timestamp, {
+    decode: SchemaGetter3.transform((iso) => parseISO(iso)),
+    encode: SchemaGetter3.transform((date) => timestamp(date))
   })
 );
-var decodeTimestamp = Schema2.decodeUnknownSync(Timestamp);
+var decodeTimestamp = Schema3.decodeUnknownSync(Timestamp);
 var timestamp = (date) => decodeTimestamp(date.toISOString());
 var now = () => timestamp(/* @__PURE__ */ new Date());
 var toEpochMs = (t) => epochMsOf(t);
 
 // packages/types/src/uuid.ts
-import { Schema as Schema3 } from "effect";
+import { Schema as Schema4 } from "effect";
 import { v7 } from "uuid";
 var UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 var isUuidString = (value) => UUID_PATTERN.test(value);
-var Uuid = () => Schema3.String.pipe(Schema3.refine(isUuidString));
+var Uuid = () => Schema4.String.pipe(Schema4.refine(isUuidString));
 var BETTER_AUTH_MEMBER_ID_PATTERN = /^[a-zA-Z0-9]{32}$/;
 var isMemberIdString = (value) => BETTER_AUTH_MEMBER_ID_PATTERN.test(value) || isUuidString(value);
-var MemberId = Schema3.String.pipe(Schema3.refine(isMemberIdString));
+var MemberId = Schema4.String.pipe(Schema4.refine(isMemberIdString));
 
 // packages/types/src/boolean.ts
-import { Schema as Schema4, SchemaGetter as SchemaGetter3 } from "effect";
-var BooleanFromInteger = Schema4.Boolean.pipe(
-  Schema4.encodeTo(Schema4.Number, {
+import { Schema as Schema5, SchemaGetter as SchemaGetter4 } from "effect";
+var BooleanFromInteger = Schema5.Boolean.pipe(
+  Schema5.encodeTo(Schema5.Number, {
     // Anything non-zero is true. SQLite will only ever hand back what was
     // written, but a column that predates this codec may hold any integer, and
     // "not zero" is the reading every SQL dialect agrees on.
-    decode: SchemaGetter3.transform((value) => value !== 0),
-    encode: SchemaGetter3.transform((value) => value ? 1 : 0)
+    decode: SchemaGetter4.transform((value) => value !== 0),
+    encode: SchemaGetter4.transform((value) => value ? 1 : 0)
   })
 );
 
 // packages/types/src/color.ts
-import { Schema as Schema5 } from "effect";
+import { Schema as Schema6 } from "effect";
 var isHexColor = (value) => /^#[0-9a-f]{6}$/.test(value);
-var HexColor = Schema5.String.pipe(Schema5.refine(isHexColor));
+var HexColor = Schema6.String.pipe(Schema6.refine(isHexColor));
 
 // packages/types/src/equal.ts
 import equalImpl from "fast-deep-equal";
 
 // packages/types/src/promise.ts
-import isNil2 from "lodash/isNil.js";
+import isNil3 from "lodash/isNil.js";
 
 export {
   BooleanFromInteger,
@@ -194,6 +222,12 @@ export {
   strongValues,
   strongFromEntries,
   isNonNil,
+  PAGE_DEFAULT_LIMIT,
+  PAGE_MAX_LIMIT,
+  opaqueCursor,
+  PageCursor,
+  pageOf,
+  pageQueryOf,
   Timestamp,
   timestamp,
   now,

@@ -1,7 +1,6 @@
-import { Timestamp } from '../../types/src/index.js';
+import { PageCursor, Timestamp } from '../../types/src/index.js';
 import { Schema } from 'effect';
-export declare const PAGE_DEFAULT_LIMIT = 50;
-export declare const PAGE_MAX_LIMIT = 500;
+export { clampLimit, PAGE_MAX_LIMIT, PageCursor } from '../../types/src/index.js';
 export declare const FilterOp: readonly ['eq', 'ne', 'gte', 'lte', 'in'];
 export type FilterOp = (typeof FilterOp)[number];
 export declare const filterValueSchema: Schema.Union<readonly [Schema.String, Schema.Struct<{
@@ -20,8 +19,6 @@ export type FilterClause = {
     readonly value: ReadonlyArray<string>;
 };
 export declare const normalizeFilterValue: (value: FilterValue) => ReadonlyArray<FilterClause>;
-export declare const clampLimit: (raw: number | undefined) => number;
-export declare const PageLimit: Schema.decodeTo<Schema.Number, Schema.String, never, never>;
 export declare const withTypedLimits: (paths: unknown) => unknown;
 export declare const sinceMark: Schema.compose<Schema.refine<Timestamp, Schema.String>, Schema.String>;
 export declare const sinceFilterFields: {
@@ -30,10 +27,6 @@ export declare const sinceFilterFields: {
 export declare const sinceFilter: (since: Timestamp | undefined) => {
     readonly since?: Timestamp;
 };
-export type PageCursor = string & {
-    _pageCursorBrand: 'PageCursor';
-};
-export declare const PageCursor: Schema.refine<PageCursor, Schema.String>;
 export declare const listEnvelopeQuery: {
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
     cursor: Schema.optional<Schema.refine<PageCursor, Schema.String>>;
@@ -51,10 +44,6 @@ export type SortField<Key extends string = string> = {
 export declare const parseSort: (requested: ReadonlyArray<string> | undefined) => ReadonlyArray<SortField>;
 export declare const denestFilterParams: (search: URLSearchParams) => void;
 export declare const emptyFilterSchema: Schema.Struct<{}>;
-export declare const pageSchema: <A, I, R>(item: Schema.Codec<A, I, R>) => Schema.Struct<{
-    readonly items: Schema.$Array<Schema.Codec<A, I, R, never>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<PageCursor, Schema.String>>;
-}>;
 export type CursorPayload<Filter> = {
     readonly filter: Filter;
     readonly sort: ReadonlyArray<SortField>;

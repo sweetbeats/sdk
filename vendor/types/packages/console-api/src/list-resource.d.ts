@@ -160,14 +160,5 @@ export declare const keyedListResource: <Fields extends Schema.Struct.Fields, co
         readonly nextCursor: Schema.NullOr<Schema.refine<PageCursor, Schema.String>>;
     }>]>;
 };
-export type ProjectedPage = {
-    readonly fields: ReadonlyArray<string>;
-};
-export declare const isWholePage: <Page extends {
-    readonly items: ReadonlyArray<unknown>;
-}>(page: Page) => page is Exclude<Page, ProjectedPage>;
-export declare const wholeItems: <Page extends {
-    readonly items: ReadonlyArray<unknown>;
-}>(page: Page) => Exclude<Page, ProjectedPage>['items'];
+export { isWholePage, type ProjectedPage, wholeItems } from '../../types/src/index.js';
 export declare const withListParametersOnPaths: (paths: unknown) => unknown;
-export {};

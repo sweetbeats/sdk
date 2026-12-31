@@ -84,13 +84,13 @@ import {
   trackUpdateInputSchema,
   webhookDeliverySchema,
   webhookSchema
-} from "../shared/chunk-HFTUH35K.js";
-import "../shared/chunk-STG5QUVA.js";
+} from "../shared/chunk-QAPVQ53F.js";
+import "../shared/chunk-MX5TJ2ZR.js";
 import {
   PLATFORM_SCRIPTS,
   nonProductionStages
-} from "../shared/chunk-QBDRDY2J.js";
-import "../shared/chunk-SYSBH3GE.js";
+} from "../shared/chunk-S7B7X5LP.js";
+import "../shared/chunk-PFRFP2XM.js";
 import {
   ApiToken,
   Email,
@@ -100,15 +100,21 @@ import {
   Isrc,
   MemberId,
   MigrationName,
+  PAGE_DEFAULT_LIMIT,
+  PAGE_MAX_LIMIT,
+  PageCursor,
   Secret,
   Timestamp,
   Url,
   Uuid,
   anyOf,
+  opaqueCursor,
+  pageOf,
+  pageQueryOf,
   strongEntries,
   strongFromEntries,
   strongKeys
-} from "../shared/chunk-7CEFB4RL.js";
+} from "../shared/chunk-F23KRVOZ.js";
 
 // packages/patchbay/src/aux-vocabulary.ts
 import { Schema as Schema3 } from "effect";
@@ -658,13 +664,11 @@ var importPreviewSchema = Schema9.Struct({
 import { Schema as Schema12 } from "effect";
 
 // packages/console-api/src/list-resource.ts
-import { Schema as Schema11, SchemaGetter as SchemaGetter3, Struct } from "effect";
+import { Schema as Schema11, SchemaGetter as SchemaGetter2, Struct } from "effect";
 
 // packages/console-api/src/pagination.ts
-import { Option, Schema as Schema10, SchemaGetter as SchemaGetter2 } from "effect";
+import { Option, Schema as Schema10 } from "effect";
 import isEqual from "lodash/isEqual.js";
-var PAGE_DEFAULT_LIMIT = 50;
-var PAGE_MAX_LIMIT = 500;
 var FilterOp = ["eq", "ne", "gte", "lte", "in"];
 var filterValueSchema = Schema10.Union([
   Schema10.String,
@@ -676,18 +680,6 @@ var filterValueSchema = Schema10.Union([
     in: Schema10.optional(Schema10.Array(Schema10.String))
   })
 ]);
-var clampLimit = (raw) => {
-  if (raw === void 0 || !Number.isFinite(raw) || raw <= 0) {
-    return PAGE_DEFAULT_LIMIT;
-  }
-  return Math.min(PAGE_MAX_LIMIT, Math.floor(raw));
-};
-var PageLimit = Schema10.Number.pipe(
-  Schema10.encodeTo(Schema10.String, {
-    decode: SchemaGetter2.transform((text) => clampLimit(Number(text))),
-    encode: SchemaGetter2.transform((limit) => String(limit))
-  })
-);
 var pageLimitJsonSchema = {
   anyOf: [
     { type: "integer", minimum: 1, maximum: PAGE_MAX_LIMIT, default: PAGE_DEFAULT_LIMIT },
@@ -717,14 +709,12 @@ var sinceMark = Schema10.String.annotate({
   description: "Return only rows modified after this timestamp, including soft-deleted rows. Without an explicit `sort`, results order oldest-change first so the last row supplies the next `since` mark. Supports `limit`, `cursor`, `sort`, `expand` and `fields`."
 }).pipe(Schema10.decodeTo(Timestamp));
 var sinceFilterFields = { since: Schema10.optionalKey(sinceMark) };
-var PageCursor = Schema10.String.pipe(Schema10.refine(anyOf()));
 var listEnvelopeQuery = {
-  limit: Schema10.optional(PageLimit),
-  cursor: Schema10.optional(PageCursor),
+  ...pageQueryOf(PageCursor),
   q: Schema10.optional(Schema10.String)
 };
 var emptyFilterSchema = Schema10.Struct({});
-var decodeEnvelope = Schema10.decodeUnknownOption(
+var cursorSchema = opaqueCursor(
   Schema10.Struct({
     filter: Schema10.Unknown,
     sort: Schema10.Array(
@@ -734,16 +724,19 @@ var decodeEnvelope = Schema10.decodeUnknownOption(
     after: Schema10.NullOr(Schema10.Array(Schema10.String))
   })
 );
+var decodeEnvelope = Schema10.decodeUnknownOption(cursorSchema);
+var encodeEnvelope = Schema10.encodeSync(cursorSchema);
+var decodeCursorText = Schema10.decodeUnknownSync(PageCursor);
 
 // packages/console-api/src/list-resource.ts
 var commaList = (isMember) => Schema11.Union([Schema11.String, Schema11.Array(Schema11.String)]).pipe(
   Schema11.decodeTo(Schema11.Array(Schema11.String), {
-    decode: SchemaGetter3.transform(
+    decode: SchemaGetter2.transform(
       (input) => (typeof input === "string" ? [input] : input).flatMap(
         (text) => text === "" ? [] : text.split(",")
       )
     ),
-    encode: SchemaGetter3.transform((items) => items.join(","))
+    encode: SchemaGetter2.transform((items) => items.join(","))
   }),
   Schema11.refine((items) => items.every(isMember))
 );
@@ -759,14 +752,10 @@ var hasKey = (keys) => {
 };
 var pagesOf = (name, full, projected, selectable) => Schema11.Union([
   Schema11.Struct({
-    items: Schema11.Array(projected.annotate({ identifier: `${name}Projection` })),
-    nextCursor: Schema11.NullOr(PageCursor),
+    ...pageOf(projected.annotate({ identifier: `${name}Projection` }), PageCursor).fields,
     fields: Schema11.Array(Schema11.Literals(selectable).annotate({ identifier: `${name}Field` }))
   }),
-  Schema11.Struct({
-    items: Schema11.Array(full.annotate({ identifier: `${name}ListItem` })),
-    nextCursor: Schema11.NullOr(PageCursor)
-  })
+  pageOf(full.annotate({ identifier: `${name}ListItem` }), PageCursor)
 ]);
 var listingOf = (config) => {
   const sortKeys = [...config.sortable, ...config.sortable.map((key) => `-${key}`)];

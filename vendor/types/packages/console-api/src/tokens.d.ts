@@ -70,7 +70,7 @@ export declare const tokensResource: {
     };
     query: {
         limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-        cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         q: Schema.optional<Schema.String>;
         sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "expiresAt" | "kind" | "lastUsedAt" | "name">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
         expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -89,7 +89,7 @@ export declare const tokensResource: {
             readonly createdBy: Schema.refine<ExternalId<"authUser">, Schema.NonEmptyString>;
             readonly createdAt: Schema.refine<Timestamp, Schema.String>;
         }> & import("./list-resource.js").RelationFields<{}>>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
         readonly fields: Schema.$Array<Schema.Literals<readonly ("createdAt" | "createdBy" | "expiresAt" | "id" | "kind" | "lastUsedAt" | "name" | "publishable" | "scopes")[]>>;
     }>, Schema.Struct<{
         readonly items: Schema.$Array<Schema.Struct<{
@@ -103,7 +103,7 @@ export declare const tokensResource: {
             readonly createdBy: Schema.refine<ExternalId<"authUser">, Schema.NonEmptyString>;
             readonly createdAt: Schema.refine<Timestamp, Schema.String>;
         }>>;
-        readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+        readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     }>]>;
 };
 export declare const TOKEN_NAME_MAX_LENGTH = 32;
@@ -130,7 +130,7 @@ export declare const tokenSecretSchema: Schema.Struct<{
 }>;
 export declare const tokensGroup: HttpApiGroup.HttpApiGroup<"tokens", HttpApiEndpoint.HttpApiEndpoint<"list", "GET", "/tokens", never, Schema.toCodecStringTree<Schema.Struct<{
     limit: Schema.optional<Schema.decodeTo<Schema.Number, Schema.String, never, never>>;
-    cursor: Schema.optional<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    cursor: Schema.optional<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     q: Schema.optional<Schema.String>;
     sort: Schema.optional<Schema.refine<readonly import("./list-resource.js").SortKey<"createdAt" | "expiresAt" | "kind" | "lastUsedAt" | "name">[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
     expand: Schema.optional<Schema.refine<readonly never[], Schema.decodeTo<Schema.$Array<Schema.String>, Schema.Union<readonly [Schema.String, Schema.$Array<Schema.String>]>, never, never>>>;
@@ -148,7 +148,7 @@ export declare const tokensGroup: HttpApiGroup.HttpApiGroup<"tokens", HttpApiEnd
         readonly createdBy: Schema.refine<ExternalId<"authUser">, Schema.NonEmptyString>;
         readonly createdAt: Schema.refine<Timestamp, Schema.String>;
     }> & import("./list-resource.js").RelationFields<{}>>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
     readonly fields: Schema.$Array<Schema.Literals<readonly ("createdAt" | "createdBy" | "expiresAt" | "id" | "kind" | "lastUsedAt" | "name" | "publishable" | "scopes")[]>>;
 }>, Schema.Struct<{
     readonly items: Schema.$Array<Schema.Struct<{
@@ -162,7 +162,7 @@ export declare const tokensGroup: HttpApiGroup.HttpApiGroup<"tokens", HttpApiEnd
         readonly createdBy: Schema.refine<ExternalId<"authUser">, Schema.NonEmptyString>;
         readonly createdAt: Schema.refine<Timestamp, Schema.String>;
     }>>;
-    readonly nextCursor: Schema.NullOr<Schema.refine<import("./pagination.js").PageCursor, Schema.String>>;
+    readonly nextCursor: Schema.NullOr<Schema.refine<import("../../types/src/index.js").PageCursor, Schema.String>>;
 }>]>>, Schema.toCodecJson<Schema.decodeTo<Schema.Codec<import("./errors.js").BadRequest, {
     readonly _tag: "BadRequest";
     readonly reason: "boundUnreadable" | "creditHeldByTrack" | "cursorDisagreesWithQuery" | "cursorMalformed" | "historyFileEmpty" | "notFilterable" | "notSortable" | "periodIncomplete" | "periodInverted" | "periodTooLong" | "preferenceMalformed" | "royaltyEmailNotAllowed" | "royaltyTransportNotOffered" | "royaltyTransportNotTestable" | "spanTooLong" | "unknownView" | "viewKindImmutable";

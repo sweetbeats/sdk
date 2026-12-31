@@ -64,7 +64,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"name">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -78,7 +78,7 @@ export declare const clientLists: {
                     readonly builtIn: import("effect/Schema").Boolean;
                     readonly permissions: import("effect/Schema").$Record<import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("builtIn" | "id" | "name" | "permissions")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -87,7 +87,7 @@ export declare const clientLists: {
                     readonly builtIn: import("effect/Schema").Boolean;
                     readonly permissions: import("effect/Schema").$Record<import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -254,7 +254,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "durationMs" | "playCount" | "title" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly "uploader"[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -310,7 +310,7 @@ export declare const clientLists: {
                         readonly displayName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "bytes" | "composer" | "composerSource" | "contentType" | "correlatedAt" | "correlation" | "correlationAskedAt" | "createdAt" | "deletedAt" | "durationMs" | "id" | "isrc" | "isrcSource" | "iswc" | "iswcSource" | "label" | "labelSource" | "lastPlayedAt" | "manifestKey" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "objectKey" | "playCount" | "purgedAt" | "segmentError" | "segmentedAt" | "spotifyId" | "tags" | "tidalId" | "title" | "updatedAt" | "uploadedAt" | "uploadedBy")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -360,7 +360,7 @@ export declare const clientLists: {
                         readonly displayName: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         tags: {
@@ -403,7 +403,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "name" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -418,7 +418,7 @@ export declare const clientLists: {
                     readonly deletedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly name: import("effect/Schema").NonEmptyString;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "deletedAt" | "id" | "name" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -428,7 +428,7 @@ export declare const clientLists: {
                     readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tag>, import("effect/Schema").String>;
                     readonly name: import("effect/Schema").NonEmptyString;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         processing: {
@@ -573,7 +573,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "title" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -622,7 +622,7 @@ export declare const clientLists: {
                     readonly iswcSource: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["match"]>>>;
                     readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "bytes" | "composer" | "composerSource" | "contentType" | "correlatedAt" | "correlation" | "correlationAskedAt" | "createdAt" | "deletedAt" | "durationMs" | "id" | "isrc" | "isrcSource" | "iswc" | "iswcSource" | "label" | "labelSource" | "lastPlayedAt" | "manifestKey" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "objectKey" | "playCount" | "purgedAt" | "segmentError" | "segmentedAt" | "spotifyId" | "tags" | "tidalId" | "title" | "updatedAt" | "uploadedAt" | "uploadedBy")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -666,7 +666,7 @@ export declare const clientLists: {
                     readonly iswcSource: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["match"]>>>;
                     readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -815,7 +815,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "name" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly "show"[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -865,7 +865,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "deletedAt" | "description" | "entryCount" | "id" | "name" | "ownerName" | "ruleCount" | "showId" | "tags" | "totalDurationMs" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -909,7 +909,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         entries: {
@@ -1281,7 +1281,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "position">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("tag" | "tape" | "track")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -1406,7 +1406,7 @@ export declare const clientLists: {
                         readonly name: import("effect/Schema").NonEmptyString;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("artist" | "count" | "createdAt" | "deletedAt" | "durationMs" | "id" | "kind" | "playlistId" | "position" | "selection" | "selects" | "tagId" | "tagName" | "tapeId" | "title" | "trackId" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -1525,7 +1525,7 @@ export declare const clientLists: {
                         readonly name: import("effect/Schema").NonEmptyString;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         history: {
@@ -1852,7 +1852,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "playedAt" | "resolvedDay">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("tape" | "track")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -1962,7 +1962,7 @@ export declare const clientLists: {
                         readonly showId: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>>>;
                     }>]>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "id" | "playedAt" | "playlistEntryId" | "playlistId" | "resolvedDay" | "tapeId" | "title" | "trackId")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -2066,7 +2066,7 @@ export declare const clientLists: {
                         readonly showId: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>>>;
                     }>]>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         versions: {
@@ -2133,7 +2133,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -2156,7 +2156,7 @@ export declare const clientLists: {
                         readonly selection: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["random", "newest", "oldest"]>>>;
                     }>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "entries" | "id" | "playlistId")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -2174,7 +2174,7 @@ export declare const clientLists: {
                         readonly selection: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").Literals<readonly ["random", "newest", "oldest"]>>>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -2341,7 +2341,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "name" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("backupPlaylist" | "host")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -2397,7 +2397,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("backupPlaylistId" | "createdAt" | "deletedAt" | "description" | "hostAlias" | "hostEmail" | "hostId" | "hostName" | "id" | "intro" | "name" | "overrunMs" | "recording" | "scheduledBlocks" | "stationId" | "tags" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -2447,7 +2447,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         airings: {
@@ -2570,7 +2570,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "startedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly "scheduleEntry"[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -2612,7 +2612,7 @@ export declare const clientLists: {
                         readonly priority: import("effect/Schema").Int;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "deletedAt" | "endedAt" | "filledBy" | "id" | "scheduleEntryId" | "showId" | "startedAt" | "stationId" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -2648,7 +2648,7 @@ export declare const clientLists: {
                         readonly priority: import("effect/Schema").Int;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -3007,7 +3007,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "priority" | "startMinute" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("playlist" | "show" | "tape")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -3127,7 +3127,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "deletedAt" | "effectiveFrom" | "effectiveUntil" | "endMinute" | "id" | "kind" | "playlistId" | "priority" | "recurrenceInterval" | "relayUrl" | "showId" | "source" | "startMinute" | "stationId" | "tapeId" | "updatedAt" | "weekdayMask" | "weekdayOrdinal")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -3241,7 +3241,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -3551,7 +3551,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "durationMs" | "playCount" | "recordedAt" | "title" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly "show"[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -3665,7 +3665,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>;
                 }>>]>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("airingId" | "bytes" | "contentType" | "createdAt" | "deletedAt" | "description" | "durationMs" | "hasAudio" | "id" | "kind" | "lastPlayedAt" | "manifestKey" | "objectKey" | "playCount" | "publishedAt" | "purgedAt" | "recordedAt" | "showId" | "slug" | "stationId" | "tags" | "title" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
@@ -3771,7 +3771,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>>;
                 }>]>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -3939,7 +3939,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "name" | "position" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -3995,7 +3995,7 @@ export declare const clientLists: {
                     readonly position: import("effect/Schema").Finite;
                     readonly createdBy: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "createdBy" | "definition" | "deletedAt" | "id" | "kind" | "name" | "position" | "slug" | "stationId" | "updatedAt" | "visibility")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -4046,7 +4046,7 @@ export declare const clientLists: {
                     readonly position: import("effect/Schema").Finite;
                     readonly createdBy: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").MemberId, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -4588,7 +4588,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "listeners" | "startedAt" | "title" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("playlist" | "show" | "tape" | "track")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -4769,7 +4769,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("airingId" | "album" | "appleMusicId" | "artist" | "artworkSource" | "artworkUrl" | "composer" | "correctedArtist" | "correctedComposer" | "correctedIsrc" | "correlatedAt" | "correlation" | "createdAt" | "deletedAt" | "endedAt" | "historyImportId" | "id" | "isrc" | "iswc" | "kind" | "label" | "listeners" | "matchedAlbum" | "matchedArtist" | "matchedTitle" | "playlistEntryId" | "playlistId" | "rule" | "showId" | "source" | "spotifyId" | "startedAt" | "stationId" | "stationTrackId" | "tapeId" | "tidalId" | "title" | "trackId" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -4944,7 +4944,7 @@ export declare const clientLists: {
                         readonly tags: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5019,7 +5019,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5044,7 +5044,7 @@ export declare const clientLists: {
                     readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
                     readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "deletedAt" | "downloadPath" | "endsBefore" | "expiresAt" | "from" | "id" | "ownedBy" | "playCount" | "sizeBytes" | "startsAt" | "stationId" | "status" | "to" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5064,7 +5064,7 @@ export declare const clientLists: {
                     readonly downloadPath: import("effect/Schema").NullOr<import("effect/Schema").brand<import("effect/Schema").String, "PlayExportDownloadPath">>;
                     readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5127,7 +5127,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"at" | "kind">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5148,7 +5148,7 @@ export declare const clientLists: {
                     readonly detail: import("effect/Schema").Unknown;
                     readonly requestId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").ExternalId<"cloudflareRay">, import("effect/Schema").NonEmptyString>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("actorId" | "actorKind" | "actorLabel" | "at" | "detail" | "id" | "kind" | "requestId" | "stationId" | "subjectId" | "subjectType")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5164,7 +5164,7 @@ export declare const clientLists: {
                     readonly detail: import("effect/Schema").Unknown;
                     readonly requestId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").ExternalId<"cloudflareRay">, import("effect/Schema").NonEmptyString>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5224,7 +5224,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt" | "url">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5244,7 +5244,7 @@ export declare const clientLists: {
                     readonly consecutiveFailures: import("effect/Schema").Number;
                     readonly disabledAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("consecutiveFailures" | "createdAt" | "deletedAt" | "description" | "disabledAt" | "enabled" | "events" | "id" | "updatedAt" | "url")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5259,7 +5259,7 @@ export declare const clientLists: {
                     readonly consecutiveFailures: import("effect/Schema").Number;
                     readonly disabledAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         deliveries: {
@@ -5323,7 +5323,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"attempt" | "createdAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5345,7 +5345,7 @@ export declare const clientLists: {
                     readonly deliveredAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("attempt" | "createdAt" | "deliveredAt" | "error" | "eventBody" | "eventId" | "eventName" | "id" | "nextAttemptAt" | "responseStatus" | "status" | "webhookId")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5362,7 +5362,7 @@ export declare const clientLists: {
                     readonly deliveredAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5452,7 +5452,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "displayName" | "email" | "lastSessionAt" | "name" | "role">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5482,7 +5482,7 @@ export declare const clientLists: {
                         readonly email: import("effect/Schema").String;
                     }>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "displayName" | "email" | "hostedShowIds" | "id" | "invitationId" | "invitedAt" | "invitedBy" | "lastSessionAt" | "name" | "role" | "sourceKey" | "userId")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5507,7 +5507,7 @@ export declare const clientLists: {
                         readonly email: import("effect/Schema").String;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         invitations: {
@@ -5550,7 +5550,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"email" | "expiresAt" | "role" | "status">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5565,7 +5565,7 @@ export declare const clientLists: {
                     readonly status: import("effect/Schema").Literals<readonly ["pending", "accepted", "rejected", "canceled"]>;
                     readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("email" | "expiresAt" | "id" | "role" | "status")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5575,7 +5575,7 @@ export declare const clientLists: {
                     readonly status: import("effect/Schema").Literals<readonly ["pending", "accepted", "rejected", "canceled"]>;
                     readonly expiresAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5617,7 +5617,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"capability" | "granted" | "role">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5631,7 +5631,7 @@ export declare const clientLists: {
                     readonly capability: import("effect/Schema").Literals<readonly ["go-live-anytime", "go-live-when-clear", "override-backup", "override-scheduled", "kick", "takeover"]>;
                     readonly granted: import("effect/Schema").Boolean;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("capability" | "granted" | "id" | "role")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5640,7 +5640,7 @@ export declare const clientLists: {
                     readonly capability: import("effect/Schema").Literals<readonly ["go-live-anytime", "go-live-when-clear", "override-backup", "override-scheduled", "kick", "takeover"]>;
                     readonly granted: import("effect/Schema").Boolean;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5721,7 +5721,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "name" | "status">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5748,7 +5748,7 @@ export declare const clientLists: {
                     }>]>;
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "id" | "name" | "redirectUris" | "registeredBy" | "scopes" | "status")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5770,7 +5770,7 @@ export declare const clientLists: {
                     }>]>;
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         installed: {
@@ -5872,7 +5872,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "name">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly "app"[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -5907,7 +5907,7 @@ export declare const clientLists: {
                         readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     }>>;
                 }>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("clientId" | "consentId" | "createdAt" | "name" | "scopes")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -5936,7 +5936,7 @@ export declare const clientLists: {
                         readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     }>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -5993,7 +5993,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "expiresAt" | "kind" | "lastUsedAt" | "name">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6012,7 +6012,7 @@ export declare const clientLists: {
                     readonly createdBy: import("effect/Schema").refine<import("../../types/src/index.js").ExternalId<"authUser">, import("effect/Schema").NonEmptyString>;
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("createdAt" | "createdBy" | "expiresAt" | "id" | "kind" | "lastUsedAt" | "name" | "publishable" | "scopes")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6026,7 +6026,7 @@ export declare const clientLists: {
                     readonly createdBy: import("effect/Schema").refine<import("../../types/src/index.js").ExternalId<"authUser">, import("effect/Schema").NonEmptyString>;
                     readonly createdAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -6098,7 +6098,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6122,7 +6122,7 @@ export declare const clientLists: {
                     readonly claimedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly sentAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("attempts" | "claimedAt" | "createdAt" | "deletedAt" | "error" | "format" | "id" | "outcome" | "periodFrom" | "periodTo" | "recipients" | "sentAt" | "stationId" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6141,7 +6141,7 @@ export declare const clientLists: {
                     readonly claimedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly sentAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         dataGaps: {
@@ -6178,7 +6178,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"from">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6191,7 +6191,7 @@ export declare const clientLists: {
                     readonly to: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
                     readonly missing: import("effect/Schema").Literals<readonly ["plays", "audience"]>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("from" | "missing" | "to")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6199,7 +6199,7 @@ export declare const clientLists: {
                     readonly to: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
                     readonly missing: import("effect/Schema").Literals<readonly ["plays", "audience"]>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         surveys: {
@@ -6332,7 +6332,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6377,7 +6377,7 @@ export declare const clientLists: {
                     readonly workflowInstanceId: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").ExternalId<"workflowInstance">, import("effect/Schema").NonEmptyString>>>;
                     readonly finishedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("agentTrace" | "createdAt" | "deletedAt" | "failure" | "finishedAt" | "id" | "result" | "stationId" | "status" | "target" | "updatedAt" | "workflowInstanceId")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6417,7 +6417,7 @@ export declare const clientLists: {
                     readonly workflowInstanceId: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").ExternalId<"workflowInstance">, import("effect/Schema").NonEmptyString>>>;
                     readonly finishedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         submissions: {
@@ -6520,7 +6520,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6555,7 +6555,7 @@ export declare const clientLists: {
                     readonly submittedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly resolvedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("agentTrace" | "artifactKey" | "attempt" | "createdAt" | "deletedAt" | "externalReference" | "id" | "lastError" | "liveViewUrl" | "periodFrom" | "periodTo" | "preflightIssues" | "proofKey" | "resolvedAt" | "stationId" | "status" | "submittedAt" | "target" | "transport" | "updatedAt" | "workflowInstanceId")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6585,7 +6585,7 @@ export declare const clientLists: {
                     readonly submittedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly resolvedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         filingRows: {
@@ -6646,7 +6646,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"album" | "artist" | "isrc" | "label" | "line" | "listeners" | "plays" | "title" | "writer">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6667,7 +6667,7 @@ export declare const clientLists: {
                     readonly listeners: import("effect/Schema").Int;
                     readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("album" | "artist" | "cells" | "isrc" | "label" | "line" | "listeners" | "playId" | "plays" | "title" | "writer")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6683,7 +6683,7 @@ export declare const clientLists: {
                     readonly listeners: import("effect/Schema").Int;
                     readonly cells: import("effect/Schema").$Array<import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         issues: {
@@ -6774,7 +6774,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6805,7 +6805,7 @@ export declare const clientLists: {
                     readonly draftReplyBody: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly replySentAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("affectedRows" | "agentAnalysis" | "category" | "createdAt" | "deletedAt" | "draftReplyBody" | "draftReplySubject" | "draftReplyTo" | "id" | "proposedAction" | "rawMailKey" | "replySentAt" | "resolutionNote" | "source" | "stationId" | "status" | "submissionId" | "summary" | "target" | "tier" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -6831,7 +6831,7 @@ export declare const clientLists: {
                     readonly draftReplyBody: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                     readonly replySentAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -6945,7 +6945,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "enabled" | "name" | "priority" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -6983,7 +6983,7 @@ export declare const clientLists: {
                         readonly kind: import("effect/Schema").Literal<"delete">;
                     }>]>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("action" | "createdAt" | "deletedAt" | "enabled" | "id" | "match" | "name" | "priority" | "stationId" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -7016,7 +7016,7 @@ export declare const clientLists: {
                         readonly kind: import("effect/Schema").Literal<"delete">;
                     }>]>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         listRuns: {
@@ -7196,7 +7196,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"completedAt" | "createdAt" | "startedAt" | "status">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -7258,7 +7258,7 @@ export declare const clientLists: {
                     readonly cursorKind: import("effect/Schema").Literal<"recording">;
                     readonly cursorId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tape>, import("effect/Schema").String>>;
                 }> & import("./list-resource.js").RelationFields<{}>>]>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("completedAt" | "createdAt" | "cursorId" | "cursorKind" | "deletedAt" | "id" | "startedAt" | "stationId" | "stats" | "status" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
@@ -7313,7 +7313,7 @@ export declare const clientLists: {
                     readonly cursorKind: import("effect/Schema").Literal<"recording">;
                     readonly cursorId: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tape>, import("effect/Schema").String>>;
                 }>]>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         trash: {
@@ -7381,7 +7381,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"bytes" | "deletedAt" | "kind" | "purgeAt" | "title">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -7405,7 +7405,7 @@ export declare const clientLists: {
                     readonly purgeAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly kind: import("effect/Schema").Literal<"recording">;
                 }> & import("./list-resource.js").RelationFields<{}>>]>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("bytes" | "deletedAt" | "id" | "kind" | "purgeAt" | "title")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
@@ -7423,7 +7423,7 @@ export declare const clientLists: {
                     readonly kind: import("effect/Schema").Literal<"recording">;
                     readonly id: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tape>, import("effect/Schema").String>;
                 }>]>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -7540,7 +7540,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"adapter" | "completedAt" | "createdAt" | "status" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -7579,7 +7579,7 @@ export declare const clientLists: {
                     readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("adapter" | "completedAt" | "counts" | "createdAt" | "id" | "log" | "status" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -7613,7 +7613,7 @@ export declare const clientLists: {
                     readonly updatedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly completedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -7745,7 +7745,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -7789,7 +7789,7 @@ export declare const clientLists: {
                     readonly appliedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly undoneAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("appliedAt" | "bodyKey" | "createdAt" | "deletedAt" | "failure" | "filename" | "id" | "keepLines" | "mapping" | "playsPlanned" | "playsWritten" | "stationId" | "status" | "undoneAt" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -7828,7 +7828,7 @@ export declare const clientLists: {
                     readonly appliedAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                     readonly undoneAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         removals: {
@@ -7883,7 +7883,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -7902,7 +7902,7 @@ export declare const clientLists: {
                     readonly keptTitle: import("effect/Schema").String;
                     readonly keptArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("artist" | "keptArtist" | "keptLine" | "keptTitle" | "kind" | "line" | "secondsBeforeNext" | "startedAt" | "title")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -7916,7 +7916,7 @@ export declare const clientLists: {
                     readonly keptTitle: import("effect/Schema").String;
                     readonly keptArtist: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         refused: {
@@ -7965,7 +7965,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -7982,7 +7982,7 @@ export declare const clientLists: {
                         readonly to: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     }>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("blockedBy" | "line" | "startedAt" | "title")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -7994,7 +7994,7 @@ export declare const clientLists: {
                         readonly to: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     }>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         unreadable: {
@@ -8031,7 +8031,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"line">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -8044,7 +8044,7 @@ export declare const clientLists: {
                     readonly problem: import("effect/Schema").Literals<readonly ["noStart", "unreadableStart", "noTitle", "needsTimeZone"]>;
                     readonly value: import("effect/Schema").String;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("line" | "problem" | "value")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -8052,7 +8052,7 @@ export declare const clientLists: {
                     readonly problem: import("effect/Schema").Literals<readonly ["noStart", "unreadableStart", "noTitle", "needsTimeZone"]>;
                     readonly value: import("effect/Schema").String;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         open: {
@@ -8089,7 +8089,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"line" | "startedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -8102,7 +8102,7 @@ export declare const clientLists: {
                     readonly title: import("effect/Schema").String;
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("line" | "startedAt" | "title")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -8110,7 +8110,7 @@ export declare const clientLists: {
                     readonly title: import("effect/Schema").String;
                     readonly startedAt: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
         gaps: {
@@ -8144,7 +8144,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"from">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -8156,14 +8156,14 @@ export declare const clientLists: {
                 } & import("./list-resource.js").OptionalFields<{
                     readonly to: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("from" | "to")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                     readonly from: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                     readonly to: import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
@@ -8289,7 +8289,7 @@ export declare const clientLists: {
             };
             query: {
                 limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
-                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 q: import("effect/Schema").optional<import("effect/Schema").String>;
                 sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly import("./list-resource.js").SortKey<"createdAt" | "updatedAt">[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
                 expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
@@ -8331,7 +8331,7 @@ export declare const clientLists: {
                     readonly countedKey: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").ObjectKey, import("effect/Schema").NonEmptyString>>>;
                     readonly undoneAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }> & import("./list-resource.js").RelationFields<{}>>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
                 readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("appliedAt" | "bodyKey" | "countFailedAt" | "countedAt" | "countedKey" | "coversFrom" | "coversTo" | "createdAt" | "decisions" | "deletedAt" | "filename" | "id" | "mapping" | "missingMeans" | "platform" | "stationId" | "status" | "undoneAt" | "updatedAt")[]>>;
             }>, import("effect/Schema").Struct<{
                 readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
@@ -8368,7 +8368,7 @@ export declare const clientLists: {
                     readonly countedKey: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").ObjectKey, import("effect/Schema").NonEmptyString>>>;
                     readonly undoneAt: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").refine<import("../../types/src/index.js").Timestamp, import("effect/Schema").String>>>;
                 }>>;
-                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("./pagination.js").PageCursor, import("effect/Schema").String>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
     };
