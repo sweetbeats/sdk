@@ -122,6 +122,7 @@ export declare const royaltyConnectionCheckSchema: Schema.Union<readonly [Schema
     readonly ok: Schema.Literal<false>;
     readonly transport: Schema.Literals<readonly ["sftp", "browser"]>;
     readonly failure: Schema.Literals<readonly ["not_configured", "service_unavailable", "host_not_allowed", "unreachable", "host_key_mismatch", "auth_failed", "path_missing", "permission_denied", "mfa_required", "captcha", "portal_off_origin", "portal_refused", "page_not_loaded", "login_not_confirmed", "model_unavailable", "unknown"]>;
+    readonly host: Schema.optionalKey<Schema.refine<Hostname, Schema.String>>;
     readonly checkedAt: Schema.refine<Timestamp, Schema.String>;
 }>]>;
 export type RoyaltyConnectionCheck = typeof royaltyConnectionCheckSchema.Type;

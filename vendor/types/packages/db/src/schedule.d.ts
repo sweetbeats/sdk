@@ -2,7 +2,7 @@ import { Schema } from 'effect';
 import { Timestamp, Url, Uuid } from '../../types/src/index.js';
 import { CalendarDate } from './calendar-date.js';
 import { type AsCreationAttributes, type AsUpdateAttributes } from './model.js';
-import type { Playlist } from './playlist.js';
+import { type Playlist, type PlaylistEntry } from './playlist.js';
 import type { Show } from './show.js';
 import type { Station } from './station.js';
 import type { Tape } from './tape.js';
@@ -46,6 +46,48 @@ export declare const scheduleOccurrenceSchema: Schema.Struct<{
 }>;
 export interface ScheduleOccurrence extends Schema.Struct.Type<typeof scheduleOccurrenceSchema.fields> {
 }
+export declare const scheduleFaultBlockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+export declare const scheduleFaultSchema: Schema.Union<readonly [Schema.Struct<{
+    readonly kind: Schema.Literal<"live-without-backup">;
+    readonly showId: Schema.refine<Uuid<Show>, Schema.String>;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"show-without-host">;
+    readonly showId: Schema.refine<Uuid<Show>, Schema.String>;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"empty-rule">;
+    readonly playlistId: Schema.refine<Uuid<Playlist>, Schema.String>;
+    readonly entryId: Schema.refine<Uuid<PlaylistEntry>, Schema.String>;
+    readonly selects: Schema.Literals<readonly ["track", "tape"]>;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"playlist-too-short">;
+    readonly playlistId: Schema.refine<Uuid<Playlist>, Schema.String>;
+    readonly shortfallMs: Schema.Finite;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"tape-without-audio">;
+    readonly tapeId: Schema.refine<Uuid<Tape>, Schema.String>;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"window-expired">;
+    readonly until: Schema.refine<CalendarDate, Schema.String>;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"recurrence-without-anchor">;
+    readonly interval: Schema.Int;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>, Schema.Struct<{
+    readonly kind: Schema.Literal<"relay-without-url">;
+    readonly blockIds: Schema.$Array<Schema.refine<Uuid<ScheduleEntry>, Schema.String>>;
+}>]>;
+export declare const scheduleFaultKinds: ("empty-rule" | "live-without-backup" | "playlist-too-short" | "recurrence-without-anchor" | "relay-without-url" | "show-without-host" | "tape-without-audio" | "window-expired")[];
+export type ScheduleFaultKey = string & {
+    _scheduleFaultKeyBrand: 'ScheduleFaultKey';
+};
+export declare const ScheduleFaultKey: Schema.refine<ScheduleFaultKey, Schema.String>;
+export declare const scheduleFaultKey: (fault: typeof scheduleFaultSchema.Type) => ScheduleFaultKey;
 export declare const scheduleEntryCreateInputSchema: Schema.Struct<{
     readonly kind: Schema.Literals<readonly ["default", "window"]>;
     readonly source: Schema.Literals<readonly ["show", "tape", "playlist", "relay"]>;

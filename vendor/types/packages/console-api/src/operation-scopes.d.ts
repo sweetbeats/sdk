@@ -77,6 +77,7 @@ export declare const operationScopes: {
     readonly 'schedule.list': OperationScope;
     readonly 'schedule.get': OperationScope;
     readonly 'schedule.occurrences': OperationScope;
+    readonly 'schedule.faults': OperationScope;
     readonly 'schedule.create': OperationScope;
     readonly 'schedule.update': OperationScope;
     readonly 'schedule.remove': OperationScope;

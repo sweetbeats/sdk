@@ -1535,6 +1535,10 @@ var royaltyConnectionCheckSchema = Schema21.Union([
     ok: Schema21.Literal(false),
     transport: Schema21.Literals(RoyaltyTestableTransport),
     failure: Schema21.Literals(RoyaltyConnectionFailure),
+    // The host a `portal_off_origin` stop was sent to, for staff to approve.
+    // Absent when the address names no hostname, and from a Waveguide that
+    // does not send one.
+    host: Schema21.optionalKey(Hostname),
     checkedAt: Timestamp
   })
 ]);
@@ -1830,6 +1834,7 @@ var retentionTrashItemSchema = Schema22.Union([
 
 // packages/db/src/schedule.ts
 import { Schema as Schema23, Struct as Struct10 } from "effect";
+import head from "lodash/head.js";
 var ScheduleKind = ["default", "window"];
 var ScheduleSource = ["show", "tape", "playlist", "relay"];
 var WeekdayOrdinal = [1, 2, 3, 4, 5, -1];
@@ -1918,6 +1923,59 @@ var scheduleOccurrenceSchema = Schema23.Struct({
   startsAt: Timestamp,
   endsAt: Timestamp
 });
+var scheduleFaultBlockIds = Schema23.Array(Uuid());
+var scheduleFaultSchema = Schema23.Union([
+  Schema23.Struct({
+    kind: Schema23.Literal("live-without-backup"),
+    showId: Uuid(),
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("show-without-host"),
+    showId: Uuid(),
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("empty-rule"),
+    playlistId: Uuid(),
+    entryId: Uuid(),
+    selects: Schema23.Literals(RuleSelects),
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("playlist-too-short"),
+    playlistId: Uuid(),
+    shortfallMs: Schema23.Finite,
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("tape-without-audio"),
+    tapeId: Uuid(),
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("window-expired"),
+    until: CalendarDate,
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("recurrence-without-anchor"),
+    interval: Schema23.Int,
+    blockIds: scheduleFaultBlockIds
+  }),
+  Schema23.Struct({
+    kind: Schema23.Literal("relay-without-url"),
+    blockIds: scheduleFaultBlockIds
+  })
+]);
+var scheduleFaultKinds = scheduleFaultSchema.members.map(
+  (member) => member.fields.kind.literal
+);
+var isScheduleFaultKey = (value) => {
+  const at = value.indexOf(":");
+  return scheduleFaultKinds.some((kind) => kind === value.slice(0, at)) && Schema23.is(Uuid())(value.slice(at + 1));
+};
+var ScheduleFaultKey = Schema23.String.pipe(Schema23.refine(isScheduleFaultKey));
 var scheduleEntryCreateInputSchema = scheduleEntrySchema.mapFields(
   Struct10.omit([...MODEL_OMIT, "stationId"])
 );
@@ -2303,6 +2361,10 @@ export {
   retentionTrashItemSchema,
   scheduleEntrySchema,
   scheduleOccurrenceSchema,
+  scheduleFaultBlockIds,
+  scheduleFaultSchema,
+  scheduleFaultKinds,
+  ScheduleFaultKey,
   scheduleEntryCreateInputSchema,
   scheduleEntryUpdateInputSchema,
   Weekday,

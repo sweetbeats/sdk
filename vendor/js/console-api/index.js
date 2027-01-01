@@ -16,6 +16,7 @@ import {
   RoyaltyExportFormat,
   RoyaltyTarget,
   RoyaltyTransport,
+  ScheduleFaultKey,
   StationSlug,
   TapeSlug,
   TransmissionCategory,
@@ -68,6 +69,9 @@ import {
   scheduleEntryCreateInputSchema,
   scheduleEntrySchema,
   scheduleEntryUpdateInputSchema,
+  scheduleFaultBlockIds,
+  scheduleFaultKinds,
+  scheduleFaultSchema,
   scheduleOccurrenceSchema,
   showCreateInputSchema,
   showSchema,
@@ -84,7 +88,7 @@ import {
   trackUpdateInputSchema,
   webhookDeliverySchema,
   webhookSchema
-} from "../shared/chunk-QAPVQ53F.js";
+} from "../shared/chunk-AP2KME6W.js";
 import "../shared/chunk-MX5TJ2ZR.js";
 import {
   PLATFORM_SCRIPTS,
@@ -186,7 +190,7 @@ var platformAuxVocabulary = {
 };
 
 // packages/console-api/src/api.ts
-import { Schema as Schema32 } from "effect";
+import { Schema as Schema33 } from "effect";
 import {
   HttpApi,
   HttpApiEndpoint as HttpApiEndpoint10,
@@ -1061,10 +1065,22 @@ var royaltyEnrichPeriodResultSchema = Schema12.Struct({
 });
 
 // packages/console-api/src/list-resources.ts
-import { Schema as Schema19 } from "effect";
+import { Schema as Schema20 } from "effect";
+
+// packages/console-api/src/schedule-faults.ts
+import { Schema as Schema13, Tuple } from "effect";
+var scheduleFaultItemSchema = scheduleFaultSchema.mapMembers(
+  Tuple.map(Schema13.fieldsAssign({ id: ScheduleFaultKey }))
+);
+var scheduleFaultSelectable = ["id", "kind", "blockIds"];
+var scheduleFaultProjectionSchema = Schema13.Struct({
+  id: ScheduleFaultKey,
+  kind: Schema13.optionalKey(Schema13.Literals(scheduleFaultKinds)),
+  blockIds: Schema13.optionalKey(scheduleFaultBlockIds)
+});
 
 // packages/station/src/alchemy.ts
-import { Schema as Schema13 } from "effect";
+import { Schema as Schema14 } from "effect";
 var AlchemyResourceAction = [
   "create",
   "update",
@@ -1075,30 +1091,30 @@ var AlchemyResourceAction = [
   "noop"
 ];
 var AlchemyStackAction = ["run", "delete", "noop"];
-var alchemyPlannedActionSchema = Schema13.Union([
-  Schema13.Struct({
-    nodeKind: Schema13.Literal("resource"),
-    action: Schema13.Literals(AlchemyResourceAction)
+var alchemyPlannedActionSchema = Schema14.Union([
+  Schema14.Struct({
+    nodeKind: Schema14.Literal("resource"),
+    action: Schema14.Literals(AlchemyResourceAction)
   }),
-  Schema13.Struct({
-    nodeKind: Schema13.Literal("action"),
-    action: Schema13.Literals(AlchemyStackAction)
+  Schema14.Struct({
+    nodeKind: Schema14.Literal("action"),
+    action: Schema14.Literals(AlchemyStackAction)
   })
 ]);
-var AlchemyFqn = Schema13.NonEmptyString.pipe(Schema13.refine(anyOf()));
-var AlchemyLogicalId = Schema13.NonEmptyString.pipe(
-  Schema13.refine(anyOf())
+var AlchemyFqn = Schema14.NonEmptyString.pipe(Schema14.refine(anyOf()));
+var AlchemyLogicalId = Schema14.NonEmptyString.pipe(
+  Schema14.refine(anyOf())
 );
-var AlchemyResourceType = Schema13.NonEmptyString.pipe(
-  Schema13.refine(anyOf())
+var AlchemyResourceType = Schema14.NonEmptyString.pipe(
+  Schema14.refine(anyOf())
 );
-var AlchemyProviderName = Schema13.NonEmptyString.pipe(
-  Schema13.refine(anyOf())
+var AlchemyProviderName = Schema14.NonEmptyString.pipe(
+  Schema14.refine(anyOf())
 );
-var AlchemyStateStore = Schema13.NonEmptyString.pipe(
-  Schema13.refine(anyOf())
+var AlchemyStateStore = Schema14.NonEmptyString.pipe(
+  Schema14.refine(anyOf())
 );
-var AlchemyEventTag = Schema13.NonEmptyString.pipe(Schema13.refine(anyOf()));
+var AlchemyEventTag = Schema14.NonEmptyString.pipe(Schema14.refine(anyOf()));
 
 // packages/station/src/reserved.ts
 var RESERVED = [
@@ -1140,10 +1156,10 @@ var STAGE_SUFFIXES = nonProductionStages.map((stage) => `-${stage}`);
 var StationWorkerRole = ["impulse", "reverb", "console", "gateway"];
 
 // packages/station/src/slug.ts
-import { Option as Option3, Schema as Schema15 } from "effect";
+import { Option as Option3, Schema as Schema16 } from "effect";
 
 // packages/station/src/station.ts
-import { Option as Option2, Schema as Schema14 } from "effect";
+import { Option as Option2, Schema as Schema15 } from "effect";
 var StationRegion = [
   "wnam",
   "enam",
@@ -1159,15 +1175,15 @@ var StationRegion = [
 ];
 var StationJurisdiction = ["eu", "us", "fedramp"];
 var stationSlugSchema = StationSlug;
-var stationSpecSchema = Schema14.Struct({
+var stationSpecSchema = Schema15.Struct({
   slug: stationSlugSchema,
-  name: Schema14.NonEmptyString,
-  region: Schema14.Literals(StationRegion),
-  jurisdiction: Schema14.optional(Schema14.Literals(StationJurisdiction))
+  name: Schema15.NonEmptyString,
+  region: Schema15.Literals(StationRegion),
+  jurisdiction: Schema15.optional(Schema15.Literals(StationJurisdiction))
 });
 
 // packages/station/src/slug.ts
-var decodeSlug = Schema15.decodeUnknownOption(StationSlug);
+var decodeSlug = Schema16.decodeUnknownOption(StationSlug);
 
 // packages/auth/src/ownership.ts
 var FIELD_RULES = {
@@ -1193,96 +1209,96 @@ var FIELD_RULES = {
 };
 
 // packages/console-api/src/schemas.ts
-import { Schema as Schema18, Struct as Struct2 } from "effect";
+import { Schema as Schema19, Struct as Struct2 } from "effect";
 
 // packages/patchbay/src/listeners.ts
-import { Schema as Schema16 } from "effect";
-var listenerRegionSchema = Schema16.Struct({
-  country: Schema16.String,
-  region: Schema16.NullOr(Schema16.String),
-  count: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0))
+import { Schema as Schema17 } from "effect";
+var listenerRegionSchema = Schema17.Struct({
+  country: Schema17.String,
+  region: Schema17.NullOr(Schema17.String),
+  count: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0))
 });
-var listenerSummarySchema = Schema16.Struct({
-  sideband: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0)),
-  stream: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0)),
+var listenerSummarySchema = Schema17.Struct({
+  sideband: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
+  stream: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
   // A plain HLS player, counted by its per-session playlist fetches (issue#269)
   // as listens in the latest settled 30-second bucket (issue#415): up to about
   // two minutes behind in a release, where Analytics Engine takes up to a minute
   // to make a bucket complete. Nearfield and the embed are `sideband`, not this.
   // The shared playlist's listeners (issue#418) are in it too, from the zone's
   // analytics, about five minutes behind.
-  hls: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0)),
-  total: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0)),
+  hls: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
+  total: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
   // One row per country, and per state within the US. Open sessions only, so
   // this sums to `total` minus `unplaced`.
-  regions: Schema16.Array(listenerRegionSchema),
+  regions: Schema17.Array(listenerRegionSchema),
   // Open sessions Cloudflare gave no country for.
-  unplaced: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0)),
+  unplaced: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
   at: Timestamp
 });
-var listenerTimeSchema = Schema16.Struct({
-  listenerMs: Schema16.Int.check(Schema16.isGreaterThanOrEqualTo(0)),
+var listenerTimeSchema = Schema17.Struct({
+  listenerMs: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
   at: Timestamp
 });
 
 // packages/patchbay/src/station-readings.ts
-import { Schema as Schema17 } from "effect";
+import { Schema as Schema18 } from "effect";
 var HealthService = ["reverb", "impulse", "console", "gateway"];
-var platformServiceReadingSchema = Schema17.Struct({
-  service: Schema17.Literals(HealthService),
-  ok: Schema17.Boolean,
+var platformServiceReadingSchema = Schema18.Struct({
+  service: Schema18.Literals(HealthService),
+  ok: Schema18.Boolean,
   // Null when the probe could not even complete — a timeout or a network
   // failure carries no status code to report.
-  status: Schema17.NullOr(Schema17.Int),
-  latencyMs: Schema17.NullOr(Schema17.Int),
+  status: Schema18.NullOr(Schema18.Int),
+  latencyMs: Schema18.NullOr(Schema18.Int),
   at: Timestamp,
-  errors24h: Schema17.Int
+  errors24h: Schema18.Int
 });
-var stationUsageReadingSchema = Schema17.Struct({
+var stationUsageReadingSchema = Schema18.Struct({
   // Calendar days (`2026-09-01`), the billing month's first and last.
   from: CalendarDate,
   to: CalendarDate,
-  egressBytes: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
-  requests: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0))
+  egressBytes: Schema18.Int.check(Schema18.isGreaterThanOrEqualTo(0)),
+  requests: Schema18.Int.check(Schema18.isGreaterThanOrEqualTo(0))
 });
-var stationAudienceReadingSchema = Schema17.Struct({
+var stationAudienceReadingSchema = Schema18.Struct({
   // Distinct playlist fetchers in the sampling window, which is the closest
   // thing the analytics API has to "a listener".
-  estimatedListeners: Schema17.Int.check(Schema17.isGreaterThanOrEqualTo(0)),
+  estimatedListeners: Schema18.Int.check(Schema18.isGreaterThanOrEqualTo(0)),
   // The end of the window the estimate covers.
   sampledAt: Timestamp,
-  windowMinutes: Schema17.Int.check(Schema17.isGreaterThan(0))
+  windowMinutes: Schema18.Int.check(Schema18.isGreaterThan(0))
 });
-var stationListeningReadingSchema = Schema17.Struct({
+var stationListeningReadingSchema = Schema18.Struct({
   periodStart: Timestamp,
   through: Timestamp,
-  listenerHours: Schema17.Number.check(Schema17.isGreaterThanOrEqualTo(0))
+  listenerHours: Schema18.Number.check(Schema18.isGreaterThanOrEqualTo(0))
 });
-var stationStorageReadingSchema = Schema17.Struct({
+var stationStorageReadingSchema = Schema18.Struct({
   periodStart: Timestamp,
   through: Timestamp,
-  libraryGbMonths: Schema17.Number.check(Schema17.isGreaterThanOrEqualTo(0)),
-  archiveGbMonths: Schema17.Number.check(Schema17.isGreaterThanOrEqualTo(0))
+  libraryGbMonths: Schema18.Number.check(Schema18.isGreaterThanOrEqualTo(0)),
+  archiveGbMonths: Schema18.Number.check(Schema18.isGreaterThanOrEqualTo(0))
 });
-var stationReadingsSchema = Schema17.Struct({
+var stationReadingsSchema = Schema18.Struct({
   at: Timestamp,
-  health: Schema17.Array(platformServiceReadingSchema),
-  usage: Schema17.NullOr(stationUsageReadingSchema),
-  audience: Schema17.NullOr(stationAudienceReadingSchema),
+  health: Schema18.Array(platformServiceReadingSchema),
+  usage: Schema18.NullOr(stationUsageReadingSchema),
+  audience: Schema18.NullOr(stationAudienceReadingSchema),
   // `optionalKey` as well as null: a Waveguide older than issue#217 sends no
   // key at all, and a console that refused its whole answer for that would
   // lose health and usage along with it.
-  listening: Schema17.optionalKey(Schema17.NullOr(stationListeningReadingSchema)),
+  listening: Schema18.optionalKey(Schema18.NullOr(stationListeningReadingSchema)),
   // `optionalKey` for the same reason, from issue#150.
-  storage: Schema17.optionalKey(Schema17.NullOr(stationStorageReadingSchema))
+  storage: Schema18.optionalKey(Schema18.NullOr(stationStorageReadingSchema))
 });
-var decodeStationReadings = Schema17.decodeUnknownResult(stationReadingsSchema);
+var decodeStationReadings = Schema18.decodeUnknownResult(stationReadingsSchema);
 
 // packages/console-api/src/schemas.ts
 var viewerFields = {
-  name: Schema18.String,
+  name: Schema19.String,
   email: Email,
-  image: Schema18.NullishOr(Url),
+  image: Schema19.NullishOr(Url),
   // Not `Schema.Literals(StationRole)`: a station may have created its own
   // roles (issue#137), and this is whichever one — built-in or custom — the
   // signed-in member holds.
@@ -1290,11 +1306,11 @@ var viewerFields = {
   // This person's *membership* of this station, which is what a show's host is
   // recorded as. A DJ manages the shows they host, and that question is asked
   // by comparing this with the show's `hostId`.
-  memberId: Schema18.NullishOr(MemberId),
+  memberId: Schema19.NullishOr(MemberId),
   // A guest, seated by `/sign-in/anonymous` (issue#233) and gone within a
   // day. What `PasskeyPrompt` reads to skip offering a credential an account
   // this short-lived has no business holding.
-  isAnonymous: Schema18.Boolean,
+  isAnonymous: Schema19.Boolean,
   // What `role` actually grants — verbs per resource, `grantOf`'s own shape
   // (built-in roles read from the compiled table, a custom one from its
   // stored row), resolved server-side the same way `requirePermission`
@@ -1304,7 +1320,7 @@ var viewerFields = {
   // `roles:view` may not read — so this is computed once, here, and is what
   // `apps/console`'s collection gating and `useCan` both read instead of
   // asking the roles collection to answer for its own permission.
-  grant: Schema18.Record(Schema18.String, Schema18.Array(Schema18.String)),
+  grant: Schema19.Record(Schema19.String, Schema19.Array(Schema19.String)),
   // better-auth's handle for this station's team.
   //
   // Not a tenant. It is the id of the single organization row provisioning
@@ -1314,44 +1330,44 @@ var viewerFields = {
   // this field would go with it. issue#11.
   // Null only for a crate with no organization row, which provisioning never
   // leaves; a viewer's team actions are unavailable in that state.
-  organizationId: Schema18.NullOr(ExternalId("authOrganization"))
+  organizationId: Schema19.NullOr(ExternalId("authOrganization"))
 };
 var InvitationStatus = ["pending", "accepted", "rejected", "canceled"];
-var viewerSchema = Schema18.Union([
-  Schema18.Struct({
+var viewerSchema = Schema19.Union([
+  Schema19.Struct({
     ...viewerFields,
-    platform: Schema18.Literal(false),
+    platform: Schema19.Literal(false),
     id: ExternalId("authUser")
   }),
-  Schema18.Struct({
+  Schema19.Struct({
     ...viewerFields,
-    platform: Schema18.Literal(true),
+    platform: Schema19.Literal(true),
     id: ExternalId("staff")
   })
 ]);
-var sourceKeyStateSchema = Schema18.Struct({
-  present: Schema18.Boolean,
+var sourceKeyStateSchema = Schema19.Struct({
+  present: Schema19.Boolean,
   createdAt: nullish(Timestamp),
   updatedAt: nullish(Timestamp)
 });
-var memberSchema = Schema18.Struct({
+var memberSchema = Schema19.Struct({
   id: MemberId,
   userId: ExternalId("authUser"),
-  name: Schema18.String,
+  name: Schema19.String,
   email: Email,
   role: RoleName,
   createdAt: Timestamp,
   // The station's own name for this person, distinct from their account name
   // — a DJ's on-air name is the station's business. Null until the station
   // sets one, in which case the account name is what a screen shows.
-  displayName: nullish(Schema18.String),
+  displayName: nullish(Schema19.String),
   // From better-auth's own `session` table, keyed by this member's user — the
   // most recent one, or null for somebody who has never signed in.
   lastSessionAt: nullish(Timestamp),
   // Every show this member currently hosts. A show names its host, not the
   // reverse, so this is resolved once here rather than asked of every screen
   // that wants to know who is idle.
-  hostedShowIds: Schema18.Array(Uuid()),
+  hostedShowIds: Schema19.Array(Uuid()),
   sourceKey: sourceKeyStateSchema,
   // The invitation this membership was accepted from, and when — issue#147.
   // Null for a member who predates the column, and for the station's
@@ -1361,157 +1377,157 @@ var memberSchema = Schema18.Struct({
   // one is present exactly when the other is.
   invitationId: nullish(ExternalId("authInvitation")),
   invitedAt: nullish(Timestamp),
-  invitedBy: nullish(Schema18.Struct({ name: Schema18.String, email: Schema18.String }))
+  invitedBy: nullish(Schema19.Struct({ name: Schema19.String, email: Schema19.String }))
 });
 var memberCardSchema = memberSchema.mapFields(Struct2.pick(["id", "name", "email", "displayName"])).annotate({ identifier: "MemberCard" });
-var invitationSchema = Schema18.Struct({
+var invitationSchema = Schema19.Struct({
   id: ExternalId("authInvitation"),
   email: Email,
   role: RoleName,
-  status: Schema18.Literals(InvitationStatus),
+  status: Schema19.Literals(InvitationStatus),
   expiresAt: Timestamp
 });
-var invitationLookupSchema = Schema18.Struct({
+var invitationLookupSchema = Schema19.Struct({
   email: Email,
   role: RoleName,
-  stationName: Schema18.String,
+  stationName: Schema19.String,
   expiresAt: Timestamp,
-  status: Schema18.Literals(InvitationStatus)
+  status: Schema19.Literals(InvitationStatus)
 });
-var invitationLinkSchema = Schema18.Struct({
+var invitationLinkSchema = Schema19.Struct({
   url: Url
 });
-var teamMemberUpdateInputSchema = Schema18.Struct({
-  displayName: Schema18.optionalKey(Schema18.NullOr(Schema18.String)),
-  role: Schema18.optionalKey(RoleName)
+var teamMemberUpdateInputSchema = Schema19.Struct({
+  displayName: Schema19.optionalKey(Schema19.NullOr(Schema19.String)),
+  role: Schema19.optionalKey(RoleName)
 });
 void FIELD_RULES.member;
-var roleSchema = Schema18.Struct({
+var roleSchema = Schema19.Struct({
   // A better-auth `organizationRole` row id for a custom role, or the role's
   // own name for one of the four built-ins (`builtInRoles` in
   // `workers/console/src/db/roles.ts`) — both non-empty strings, so
   // `ExternalId` admits either.
   id: ExternalId("authRole"),
   name: RoleName,
-  builtIn: Schema18.Boolean,
-  permissions: Schema18.Record(Schema18.String, Schema18.Array(Schema18.String))
+  builtIn: Schema19.Boolean,
+  permissions: Schema19.Record(Schema19.String, Schema19.Array(Schema19.String))
 });
-var roleCreateInputSchema = Schema18.Struct({
+var roleCreateInputSchema = Schema19.Struct({
   name: CustomRoleName,
-  duplicateFrom: Schema18.optionalKey(ExternalId("authRole")),
-  permissions: Schema18.optionalKey(Schema18.Record(Schema18.String, Schema18.Array(Schema18.String)))
+  duplicateFrom: Schema19.optionalKey(ExternalId("authRole")),
+  permissions: Schema19.optionalKey(Schema19.Record(Schema19.String, Schema19.Array(Schema19.String)))
 });
-var roleUpdateInputSchema = Schema18.Struct({
-  name: Schema18.optionalKey(CustomRoleName),
-  permissions: Schema18.optionalKey(Schema18.Record(Schema18.String, Schema18.Array(Schema18.String)))
+var roleUpdateInputSchema = Schema19.Struct({
+  name: Schema19.optionalKey(CustomRoleName),
+  permissions: Schema19.optionalKey(Schema19.Record(Schema19.String, Schema19.Array(Schema19.String)))
 });
-var liveGrantSchema = Schema18.Struct({
+var liveGrantSchema = Schema19.Struct({
   id: LiveGrantKey,
   role: RoleName,
-  capability: Schema18.Literals(LiveGrantCapability),
-  granted: Schema18.Boolean
+  capability: Schema19.Literals(LiveGrantCapability),
+  granted: Schema19.Boolean
 });
-var liveGrantUpdateInputSchema = Schema18.Struct({
+var liveGrantUpdateInputSchema = Schema19.Struct({
   role: RoleName,
-  capability: Schema18.Literals(LiveGrantCapability),
-  granted: Schema18.Boolean
+  capability: Schema19.Literals(LiveGrantCapability),
+  granted: Schema19.Boolean
 });
-var nowPlayingCardSchema = Schema18.Struct({
-  title: Schema18.NullishOr(Schema18.String),
-  artist: Schema18.NullishOr(Schema18.String),
-  elapsedMs: Schema18.NullishOr(Schema18.Int),
-  remainingMs: Schema18.NullishOr(Schema18.Int),
+var nowPlayingCardSchema = Schema19.Struct({
+  title: Schema19.NullishOr(Schema19.String),
+  artist: Schema19.NullishOr(Schema19.String),
+  elapsedMs: Schema19.NullishOr(Schema19.Int),
+  remainingMs: Schema19.NullishOr(Schema19.Int),
   // What the clock plays after this. Null on the live plane, which has no
   // tracklist to look ahead in — its "next" is whatever the schedule fills
   // with if the encoder drops, and the upcoming-blocks widget already says.
-  next: Schema18.NullishOr(
-    Schema18.Struct({ title: Schema18.String, artist: Schema18.NullishOr(Schema18.String) })
+  next: Schema19.NullishOr(
+    Schema19.Struct({ title: Schema19.String, artist: Schema19.NullishOr(Schema19.String) })
   ),
   serverNow: Timestamp
 });
-var airStatusSchema = Schema18.Struct({
-  onAir: Schema18.Boolean,
+var airStatusSchema = Schema19.Struct({
+  onAir: Schema19.Boolean,
   // The show the current on-air session belongs to, for the dashboard's
   // "on now" line — null off air, and null on air when nothing scheduled
   // covers this moment. issue#194.
   showId: nullish(Uuid()),
   source: stationSchema.fields.source,
-  lastSegmentAt: Schema18.NullishOr(Timestamp),
+  lastSegmentAt: Schema19.NullishOr(Timestamp),
   //
   // `connectedPlayers` and `listeners` are the live audience, which is
   // `listeners:view-live` apart from the station's own state: `null` for a
   // caller who does not hold it.
-  connectedPlayers: Schema18.NullOr(Schema18.Int),
+  connectedPlayers: Schema19.NullOr(Schema19.Int),
   // A `scheduled`-policy station's connected-but-not-yet-admitted source —
   // distinct from both on air and off air with nobody connected. issue#34.
-  held: Schema18.Boolean,
-  heldSince: Schema18.NullishOr(Timestamp),
+  held: Schema19.Boolean,
+  heldSince: Schema19.NullishOr(Timestamp),
   // The `Listeners` DO's own count — sideband sockets plus open continuous
   // streams, the sessions the origin can actually see. issue#3.
-  listeners: Schema18.NullOr(listenerSummarySchema)
+  listeners: Schema19.NullOr(listenerSummarySchema)
 });
-var healthErrorSchema = Schema18.Struct({
+var healthErrorSchema = Schema19.Struct({
   at: Timestamp,
-  service: Schema18.Literals(StationWorkerRole),
-  route: Schema18.String,
-  status: Schema18.Int,
-  tag: Schema18.String
+  service: Schema19.Literals(StationWorkerRole),
+  route: Schema19.String,
+  status: Schema19.Int,
+  tag: Schema19.String
 });
-var serviceHealthSchema = Schema18.Struct({
+var serviceHealthSchema = Schema19.Struct({
   // `null` is a service the probe has not answered for yet: not checked, which
   // is a different fact from checked and failing.
-  ok: Schema18.NullOr(Schema18.Boolean),
-  status: Schema18.NullishOr(Schema18.Int),
-  latencyMs: Schema18.NullishOr(Schema18.Int),
+  ok: Schema19.NullOr(Schema19.Boolean),
+  status: Schema19.NullishOr(Schema19.Int),
+  latencyMs: Schema19.NullishOr(Schema19.Int),
   at: Timestamp,
-  errors24h: Schema18.Int,
-  lastErrors: Schema18.Array(healthErrorSchema)
+  errors24h: Schema19.Int,
+  lastErrors: Schema19.Array(healthErrorSchema)
 });
-var stationHealthSchema = Schema18.Struct({
-  services: Schema18.Struct({
+var stationHealthSchema = Schema19.Struct({
+  services: Schema19.Struct({
     reverb: serviceHealthSchema,
     impulse: serviceHealthSchema,
     console: serviceHealthSchema,
     gateway: serviceHealthSchema
   }),
-  onAir: Schema18.Boolean,
+  onAir: Schema19.Boolean,
   showId: nullish(Uuid()),
-  lastSegmentAt: Schema18.NullishOr(Timestamp),
-  storage: Schema18.Int
+  lastSegmentAt: Schema19.NullishOr(Timestamp),
+  storage: Schema19.Int
 });
-var consoleHealthEndpointSchema = Schema18.Struct({
-  ok: Schema18.Boolean,
-  schemaVersion: Schema18.NullOr(MigrationName)
+var consoleHealthEndpointSchema = Schema19.Struct({
+  ok: Schema19.Boolean,
+  schemaVersion: Schema19.NullOr(MigrationName)
 });
-var publicServiceStatusSchema = Schema18.Struct({
-  ok: Schema18.Boolean,
+var publicServiceStatusSchema = Schema19.Struct({
+  ok: Schema19.Boolean,
   // Null before the platform's probe has answered once for this station —
   // freshly provisioned, or checked between deploys of this page and that
   // probe. Rendered as "not yet checked", never as an outage.
-  at: Schema18.NullishOr(Timestamp)
+  at: Schema19.NullishOr(Timestamp)
 });
-var publicGuestSignInSchema = Schema18.Struct({
-  enabled: Schema18.Boolean,
-  turnstileSiteKey: Schema18.NullOr(ExternalId("turnstileSiteKey"))
+var publicGuestSignInSchema = Schema19.Struct({
+  enabled: Schema19.Boolean,
+  turnstileSiteKey: Schema19.NullOr(ExternalId("turnstileSiteKey"))
 });
-var icecastAddressSchema = Schema18.Struct({
+var icecastAddressSchema = Schema19.Struct({
   host: Hostname,
-  port: Schema18.Int
+  port: Schema19.Int
 });
-var stationWithAvailabilitySchema = Schema18.Struct({
+var stationWithAvailabilitySchema = Schema19.Struct({
   ...stationSchema.fields,
-  guestSignInAvailable: Schema18.Boolean,
-  icecast: Schema18.NullOr(icecastAddressSchema)
+  guestSignInAvailable: Schema19.Boolean,
+  icecast: Schema19.NullOr(icecastAddressSchema)
 });
-var stationStatusSchema = Schema18.Struct({
-  station: Schema18.String,
-  onAir: Schema18.Boolean,
+var stationStatusSchema = Schema19.Struct({
+  station: Schema19.String,
+  onAir: Schema19.Boolean,
   // The show currently on air, for a public reader to ask "which show is
   // on" — null off air, and null on air when nothing scheduled covers this
   // moment. issue#194.
   showId: nullish(Uuid()),
   guestSignIn: publicGuestSignInSchema,
-  services: Schema18.Struct({
+  services: Schema19.Struct({
     reverb: publicServiceStatusSchema,
     impulse: publicServiceStatusSchema,
     console: publicServiceStatusSchema,
@@ -1520,82 +1536,82 @@ var stationStatusSchema = Schema18.Struct({
   // One entry per day, oldest first, for the 30-day strip — issue#159. `null`
   // is a day the platform never rolled (a station younger than 30 days, or a
   // gap), rendered as unknown rather than as an outage that did not happen.
-  days: Schema18.Array(
-    Schema18.Struct({
+  days: Schema19.Array(
+    Schema19.Struct({
       day: CalendarDate,
-      ok: Schema18.NullishOr(Schema18.Boolean)
+      ok: Schema19.NullishOr(Schema19.Boolean)
     })
   )
 });
-var accountReportSchema = Schema18.Struct({
-  tracks: Schema18.Int,
+var accountReportSchema = Schema19.Struct({
+  tracks: Schema19.Int,
   // Tracks registered but still waiting for their audio. Worth surfacing: a
   // rotation containing one plays silence at that position.
-  tracksAwaitingAudio: Schema18.Int,
-  playlists: Schema18.Int,
-  tags: Schema18.Int,
-  recordings: Schema18.Int,
-  publishedRecordings: Schema18.Int,
+  tracksAwaitingAudio: Schema19.Int,
+  playlists: Schema19.Int,
+  tags: Schema19.Int,
+  recordings: Schema19.Int,
+  publishedRecordings: Schema19.Int,
   // Whether this station would go silent if its encoder dropped — no schedule at
   // all. The single most actionable fact on the page, and now a yes/no rather
   // than a count, because there is one station to answer for.
-  hasFallback: Schema18.Boolean,
-  storageBytes: Schema18.Int
+  hasFallback: Schema19.Boolean,
+  storageBytes: Schema19.Int
 });
-var dashboardSchema = Schema18.Struct({
+var dashboardSchema = Schema19.Struct({
   station: stationSchema,
   air: airStatusSchema,
   nowPlaying: nowPlayingCardSchema,
   storage: storageUsageSchema
 });
-var describedPlaylistEntryPlaySchema = Schema18.Struct({
+var describedPlaylistEntryPlaySchema = Schema19.Struct({
   ...playlistEntryPlaySchema.fields,
-  title: nullish(Schema18.String)
+  title: nullish(Schema19.String)
 });
-var sourceKeyStatusSchema = Schema18.Struct({
-  present: Schema18.Boolean,
+var sourceKeyStatusSchema = Schema19.Struct({
+  present: Schema19.Boolean,
   createdAt: nullish(Timestamp),
   updatedAt: nullish(Timestamp)
 });
-var sourceKeySecretSchema = Schema18.Struct({
+var sourceKeySecretSchema = Schema19.Struct({
   password: Secret("sourceKey")
 });
-var tapePreviewUrlSchema = Schema18.Struct({
+var tapePreviewUrlSchema = Schema19.Struct({
   url: Url,
   expiresAt: Timestamp
 });
 var ImportStatus = ["pending", "running", "completed", "failed"];
-var importEntityCountsSchema = Schema18.Struct({
-  created: Schema18.Int,
-  updated: Schema18.Int,
-  skipped: Schema18.Int
+var importEntityCountsSchema = Schema19.Struct({
+  created: Schema19.Int,
+  updated: Schema19.Int,
+  skipped: Schema19.Int
 });
-var importCountsSchema = Schema18.Struct({
+var importCountsSchema = Schema19.Struct({
   tracks: importEntityCountsSchema,
   playlists: importEntityCountsSchema,
   shows: importEntityCountsSchema,
   schedule: importEntityCountsSchema
 });
-var importRunSchema = Schema18.Struct({
+var importRunSchema = Schema19.Struct({
   id: Uuid(),
-  adapter: Schema18.Literals(ImportAdapter),
-  status: Schema18.Literals(ImportStatus),
+  adapter: Schema19.Literals(ImportAdapter),
+  status: Schema19.Literals(ImportStatus),
   counts: nullish(importCountsSchema),
-  log: Schema18.Array(Schema18.String),
+  log: Schema19.Array(Schema19.String),
   createdAt: Timestamp,
   updatedAt: Timestamp,
   completedAt: nullish(Timestamp)
 });
-var importRequestSchema = Schema18.Struct({
-  adapter: Schema18.Literals(ImportAdapter),
-  body: Schema18.String
+var importRequestSchema = Schema19.Struct({
+  adapter: Schema19.Literals(ImportAdapter),
+  body: Schema19.String
 });
-var importProgressSchema = Schema18.Struct({
+var importProgressSchema = Schema19.Struct({
   importId: Uuid(),
-  status: Schema18.Literals(ImportStatus),
+  status: Schema19.Literals(ImportStatus),
   counts: importCountsSchema,
-  currentEntity: nullish(Schema18.Literals(["tracks", "playlists", "shows", "schedule"])),
-  message: nullish(Schema18.String)
+  currentEntity: nullish(Schema19.Literals(["tracks", "playlists", "shows", "schedule"])),
+  message: nullish(Schema19.String)
 });
 
 // packages/console-api/src/list-resources.ts
@@ -1699,6 +1715,15 @@ var scheduleResource = listResource({
     playlist: relation({ by: "playlistId", schema: playlistSummarySchema, permission: playlists })
   }
 });
+var scheduleFaultsResource = listResourceOf({
+  name: "ScheduleFault",
+  item: scheduleFaultItemSchema,
+  sortable: [],
+  relations: {},
+  fields: scheduleFaultSelectable,
+  full: scheduleFaultItemSchema,
+  projected: scheduleFaultProjectionSchema
+});
 var tapeRelations = {
   show: relation({ by: "showId", schema: hostedShowSchema, permission: shows })
 };
@@ -1716,11 +1741,11 @@ var recordingsResource = listResourceOf({
   sortable: tapeSortable,
   relations: tapeRelations,
   fields: selectableFields(taggedFileTapeSchema),
-  full: Schema19.Union([
+  full: Schema20.Union([
     expandedItem(taggedFileTapeSchema, tapeRelations),
     expandedItem(taggedManifestTapeSchema, tapeRelations)
   ]),
-  projected: Schema19.Union([
+  projected: Schema20.Union([
     projectedItem(taggedFileTapeSchema, "id", tapeRelations),
     projectedItem(taggedManifestTapeSchema, "id", tapeRelations)
   ])
@@ -1790,42 +1815,42 @@ var importRunsResource = keyedListResource({
 });
 
 // packages/console-api/src/play-credits.ts
-import { Schema as Schema20 } from "effect";
+import { Schema as Schema21 } from "effect";
 import isEmpty from "lodash/isEmpty.js";
-var CreditText = Schema20.NonEmptyString.check(Schema20.isTrimmed());
-var playCreditsSchema = Schema20.Struct({
+var CreditText = Schema21.NonEmptyString.check(Schema21.isTrimmed());
+var playCreditsSchema = Schema21.Struct({
   playId: Uuid(),
-  title: Schema20.NonEmptyString,
-  artist: Schema20.NullOr(Schema20.String),
-  isrc: Schema20.NullOr(Isrc),
-  composer: Schema20.NullOr(Schema20.String),
+  title: Schema21.NonEmptyString,
+  artist: Schema21.NullOr(Schema21.String),
+  isrc: Schema21.NullOr(Isrc),
+  composer: Schema21.NullOr(Schema21.String),
   // The library track that holds the play's ISRC and writer, so that correcting
   // them here corrects every play of it. Null when the play holds its own.
-  trackId: Schema20.NullOr(Uuid()),
+  trackId: Schema21.NullOr(Uuid()),
   // Which fields hold a correction on the play itself, the ones `null` clears.
-  corrected: Schema20.Struct({
-    artist: Schema20.Boolean,
-    isrc: Schema20.Boolean,
-    composer: Schema20.Boolean
+  corrected: Schema21.Struct({
+    artist: Schema21.Boolean,
+    isrc: Schema21.Boolean,
+    composer: Schema21.Boolean
   }),
   // How many other plays of this recording lack something this play was
   // corrected with, among those the caller may correct.
-  others: Schema20.Int.check(Schema20.isGreaterThanOrEqualTo(0)),
+  others: Schema21.Int.check(Schema21.isGreaterThanOrEqualTo(0)),
   // Which fields the caller may correct.
-  editable: Schema20.Struct({
-    artist: Schema20.Boolean,
-    isrc: Schema20.Boolean,
-    composer: Schema20.Boolean
+  editable: Schema21.Struct({
+    artist: Schema21.Boolean,
+    isrc: Schema21.Boolean,
+    composer: Schema21.Boolean
   })
 });
-var playCreditsInputSchema = Schema20.Struct({
-  artist: Schema20.optionalKey(Schema20.NullOr(CreditText)),
-  isrc: Schema20.optionalKey(Schema20.NullOr(Isrc)),
-  composer: Schema20.optionalKey(Schema20.NullOr(CreditText))
-}).check(Schema20.makeFilter((input) => !isEmpty(input) || "name a field to correct"));
+var playCreditsInputSchema = Schema21.Struct({
+  artist: Schema21.optionalKey(Schema21.NullOr(CreditText)),
+  isrc: Schema21.optionalKey(Schema21.NullOr(Isrc)),
+  composer: Schema21.optionalKey(Schema21.NullOr(CreditText))
+}).check(Schema21.makeFilter((input) => !isEmpty(input) || "name a field to correct"));
 
 // packages/console-api/src/apps.ts
-import { Schema as Schema21 } from "effect";
+import { Schema as Schema22 } from "effect";
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema as HttpApiSchema3 } from "effect/unstable/httpapi";
 
 // packages/console-api/src/operation-copy.ts
@@ -2056,6 +2081,10 @@ var en_default = {
   "schedule.occurrences": {
     summary: "List schedule occurrences",
     description: "Returns scheduled broadcast windows between from and to in the station's time zone, ordered by start time. Live broadcasts preempt scheduled windows. Defaults to now through seven days later, up to a 31-day span (longer or inverted ranges return 400). Includes windows that open before to even if they close after."
+  },
+  "schedule.faults": {
+    summary: "List schedule faults",
+    description: "Returns what the schedule would turn into silence or an unattributed show: a show with no host or backup, a rule that matches nothing, a playlist shorter than its window, a recording with no audio, an expired window, a repeating window with no start date and a relay with no address. Computed on each request."
   },
   "schedule.create": {
     summary: "Create schedule entry",
@@ -2544,6 +2573,7 @@ var operationScopes = {
   "schedule.list": scope({ schedule: ["view"] }),
   "schedule.get": scope({ schedule: ["view"] }),
   "schedule.occurrences": scope({ schedule: ["view"] }),
+  "schedule.faults": scope({ schedule: ["view"] }),
   "schedule.create": scope({ schedule: ["edit"] }),
   "schedule.update": scope({ schedule: ["edit"] }),
   "schedule.remove": scope({ schedule: ["edit"] }),
@@ -2728,35 +2758,35 @@ var documented = (endpoint, key, extras) => endpoint.annotateMerge(
 // packages/console-api/src/apps.ts
 var OAuthAppStatus = ["pending", "approved", "suspended"];
 var OAuthRegistrantKind = ["member", "staff", "platform", "dynamic"];
-var oauthRegistrantSchema = Schema21.Union([
-  Schema21.Struct({ kind: Schema21.Literal("member"), id: ExternalId("authUser") }),
-  Schema21.Struct({ kind: Schema21.Literal("staff"), id: ExternalId("staff") }),
-  Schema21.Struct({ kind: Schema21.Literal("platform") }),
-  Schema21.Struct({ kind: Schema21.Literal("dynamic") })
+var oauthRegistrantSchema = Schema22.Union([
+  Schema22.Struct({ kind: Schema22.Literal("member"), id: ExternalId("authUser") }),
+  Schema22.Struct({ kind: Schema22.Literal("staff"), id: ExternalId("staff") }),
+  Schema22.Struct({ kind: Schema22.Literal("platform") }),
+  Schema22.Struct({ kind: Schema22.Literal("dynamic") })
 ]);
-var scopesSchema = Schema21.Record(Schema21.String, Schema21.Array(Schema21.String));
-var oauthAppSchema = Schema21.Struct({
+var scopesSchema = Schema22.Record(Schema22.String, Schema22.Array(Schema22.String));
+var oauthAppSchema = Schema22.Struct({
   id: ExternalId("oauthClient"),
-  name: Schema21.String,
-  redirectUris: Schema21.Array(Url),
+  name: Schema22.String,
+  redirectUris: Schema22.Array(Url),
   scopes: scopesSchema,
-  status: Schema21.Literals(OAuthAppStatus),
+  status: Schema22.Literals(OAuthAppStatus),
   registeredBy: oauthRegistrantSchema,
   createdAt: Timestamp
 }).annotate({ identifier: "OAuthApp" });
-var oauthAppSecretSchema = Schema21.Struct({
+var oauthAppSecretSchema = Schema22.Struct({
   app: oauthAppSchema,
   clientSecret: Secret("oauthClientSecret")
 });
-var oauthAppRegisterInputSchema = Schema21.Struct({
-  name: Schema21.NonEmptyString,
-  redirectUris: Schema21.NonEmptyArray(Schema21.String),
+var oauthAppRegisterInputSchema = Schema22.Struct({
+  name: Schema22.NonEmptyString,
+  redirectUris: Schema22.NonEmptyArray(Schema22.String),
   scopes: scopesSchema
 });
-var installedAppSchema = Schema21.Struct({
+var installedAppSchema = Schema22.Struct({
   consentId: ExternalId("oauthConsent"),
   clientId: ExternalId("oauthClient"),
-  name: Schema21.String,
+  name: Schema22.String,
   scopes: scopesSchema,
   createdAt: Timestamp
 });
@@ -2776,11 +2806,11 @@ var installedAppsResource = keyedListResource({
     app: relation({ by: "clientId", schema: oauthAppSchema, permission: { app: ["manage"] } })
   }
 });
-var consentClientSchema = Schema21.Struct({
+var consentClientSchema = Schema22.Struct({
   id: ExternalId("oauthClient"),
-  name: Schema21.String,
-  registeredByKind: Schema21.Literals(OAuthRegistrantKind),
-  redirectHosts: Schema21.Array(Schema21.String)
+  name: Schema22.String,
+  registeredByKind: Schema22.Literals(OAuthRegistrantKind),
+  redirectHosts: Schema22.Array(Schema22.String)
 });
 var appParams = { appId: ExternalId("oauthClient") };
 var consentClientParams = { clientId: ExternalId("oauthClient") };
@@ -2886,9 +2916,9 @@ var appsGroup = HttpApiGroup.make("apps").add(
 );
 
 // packages/console-api/src/billing.ts
-import { Schema as Schema22 } from "effect";
+import { Schema as Schema23 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint2, HttpApiGroup as HttpApiGroup2 } from "effect/unstable/httpapi";
-var billingPortalSessionSchema = Schema22.Struct({ url: Schema22.NonEmptyString });
+var billingPortalSessionSchema = Schema23.Struct({ url: Schema23.NonEmptyString });
 var billingGroup = HttpApiGroup2.make("billing").add(
   documented(
     HttpApiEndpoint2.post("portal", "/billing/portal", {
@@ -2900,24 +2930,24 @@ var billingGroup = HttpApiGroup2.make("billing").add(
 );
 
 // packages/patchbay/src/bug-report.ts
-import { Schema as Schema23 } from "effect";
+import { Schema as Schema24 } from "effect";
 var BUG_REPORT_BODY_MAX = 1e4;
 var isBugReportBody = (value) => value.trim().length > 0 && value.length <= BUG_REPORT_BODY_MAX;
-var BugReportBody = Schema23.String.pipe(Schema23.refine(isBugReportBody));
+var BugReportBody = Schema24.String.pipe(Schema24.refine(isBugReportBody));
 var BUG_REPORT_BOUNDS = {
   pagePath: 2e3,
   consoleVersion: 64,
   reporterName: 200,
   userAgent: 1e3
 };
-var shownText = (max) => Schema23.String.pipe(Schema23.refine((value) => value.length <= max));
+var shownText = (max) => Schema24.String.pipe(Schema24.refine((value) => value.length <= max));
 var BugReportImageType = ["image/png", "image/jpeg", "image/webp"];
 var BUG_REPORT_SCREENSHOT_MAX_BYTES = 4 * 1024 * 1024;
 var SCREENSHOT_MAX_CHARS = Math.ceil(BUG_REPORT_SCREENSHOT_MAX_BYTES / 3) * 4;
 var isBase64Image = (value) => value.length > 0 && value.length <= SCREENSHOT_MAX_CHARS && /^[A-Za-z0-9+/]+={0,2}$/.test(value);
-var Base64Image = Schema23.String.pipe(Schema23.refine(isBase64Image));
-var bugReportScreenshotSchema = Schema23.Struct({
-  contentType: Schema23.Literals(BugReportImageType),
+var Base64Image = Schema24.String.pipe(Schema24.refine(isBase64Image));
+var bugReportScreenshotSchema = Schema24.Struct({
+  contentType: Schema24.Literals(BugReportImageType),
   data: Base64Image
 });
 var bugReportBrowserFields = {
@@ -2926,25 +2956,25 @@ var bugReportBrowserFields = {
   pagePath: shownText(BUG_REPORT_BOUNDS.pagePath),
   // The console app's own package version.
   consoleVersion: shownText(BUG_REPORT_BOUNDS.consoleVersion),
-  screenshot: Schema23.NullOr(bugReportScreenshotSchema)
+  screenshot: Schema24.NullOr(bugReportScreenshotSchema)
 };
-var stationBugReportSchema = Schema23.Struct({
+var stationBugReportSchema = Schema24.Struct({
   ...bugReportBrowserFields,
   // The reporter, read from the console's session.
   reporterEmail: Email,
   reporterName: shownText(BUG_REPORT_BOUNDS.reporterName),
   // Null for platform staff acting in a station's console, who hold no row in
   // its `member` table.
-  reporterMemberId: Schema23.NullOr(MemberId),
+  reporterMemberId: Schema24.NullOr(MemberId),
   userAgent: shownText(BUG_REPORT_BOUNDS.userAgent)
 });
-var decodeStationBugReport = Schema23.decodeUnknownResult(stationBugReportSchema);
-var encodeStationBugReport = Schema23.encodeSync(stationBugReportSchema);
+var decodeStationBugReport = Schema24.decodeUnknownResult(stationBugReportSchema);
+var encodeStationBugReport = Schema24.encodeSync(stationBugReportSchema);
 
 // packages/console-api/src/bug-reports.ts
-import { Schema as Schema24 } from "effect";
+import { Schema as Schema25 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint3, HttpApiGroup as HttpApiGroup3, HttpApiSchema as HttpApiSchema4 } from "effect/unstable/httpapi";
-var bugReportRequestSchema = Schema24.Struct(bugReportBrowserFields);
+var bugReportRequestSchema = Schema25.Struct(bugReportBrowserFields);
 var bugReportsGroup = HttpApiGroup3.make("bugReports").add(
   documented(
     HttpApiEndpoint3.post("create", "/bug-reports", {
@@ -2957,19 +2987,19 @@ var bugReportsGroup = HttpApiGroup3.make("bugReports").add(
 );
 
 // packages/console-api/src/schedule-occurrences.ts
-import { Schema as Schema25 } from "effect";
+import { Schema as Schema26 } from "effect";
 var scheduleOccurrencesQuery = {
-  from: Schema25.optional(Timestamp),
-  to: Schema25.optional(Timestamp)
+  from: Schema26.optional(Timestamp),
+  to: Schema26.optional(Timestamp)
 };
-var scheduleOccurrencesSuccess = Schema25.Array(scheduleOccurrenceSchema);
+var scheduleOccurrencesSuccess = Schema26.Array(scheduleOccurrenceSchema);
 
 // packages/console-api/src/audience-imports.ts
-import { Schema as Schema27 } from "effect";
+import { Schema as Schema28 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint5, HttpApiGroup as HttpApiGroup5, HttpApiSchema as HttpApiSchema6 } from "effect/unstable/httpapi";
 
 // packages/console-api/src/history-imports.ts
-import { Schema as Schema26 } from "effect";
+import { Schema as Schema27 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint4, HttpApiGroup as HttpApiGroup4, HttpApiSchema as HttpApiSchema5 } from "effect/unstable/httpapi";
 
 // packages/console-api/src/history-import/vocabulary.ts
@@ -2982,55 +3012,55 @@ var RemovalKind = ["repeat", "revised"];
 
 // packages/console-api/src/history-imports.ts
 var HISTORY_IMPORT_MAX_BYTES = 20 * 1024 * 1024;
-var historyImportUploadSchema = Schema26.Struct({
-  filename: Schema26.NonEmptyString,
-  body: Schema26.String.check(Schema26.isMaxLength(HISTORY_IMPORT_MAX_BYTES))
+var historyImportUploadSchema = Schema27.Struct({
+  filename: Schema27.NonEmptyString,
+  body: Schema27.String.check(Schema27.isMaxLength(HISTORY_IMPORT_MAX_BYTES))
 });
-var historyImportUpdateSchema = Schema26.Struct({
+var historyImportUpdateSchema = Schema27.Struct({
   mapping: historyMappingSchema,
-  keepLines: Schema26.Array(Schema26.Int.check(Schema26.isGreaterThanOrEqualTo(2)))
+  keepLines: Schema27.Array(Schema27.Int.check(Schema27.isGreaterThanOrEqualTo(2)))
 });
-var Line = Schema26.Int.check(Schema26.isGreaterThanOrEqualTo(2));
-var Count = Schema26.Int.check(Schema26.isGreaterThanOrEqualTo(0));
-var columnEvidenceSchema = Schema26.Struct({
-  column: Schema26.Int,
-  header: Schema26.String,
-  headerScore: Schema26.Number,
-  shapeShare: Schema26.Number,
-  score: Schema26.Number
+var Line = Schema27.Int.check(Schema27.isGreaterThanOrEqualTo(2));
+var Count = Schema27.Int.check(Schema27.isGreaterThanOrEqualTo(0));
+var columnEvidenceSchema = Schema27.Struct({
+  column: Schema27.Int,
+  header: Schema27.String,
+  headerScore: Schema27.Number,
+  shapeShare: Schema27.Number,
+  score: Schema27.Number
 });
-var historyQuestionSchema = Schema26.Union([
-  Schema26.Struct({
-    kind: Schema26.Literal("column"),
-    role: Schema26.Literals(REQUIRED_HISTORY_ROLES)
+var historyQuestionSchema = Schema27.Union([
+  Schema27.Struct({
+    kind: Schema27.Literal("column"),
+    role: Schema27.Literals(REQUIRED_HISTORY_ROLES)
   }),
-  Schema26.Struct({
-    kind: Schema26.Literal("dateOrder"),
-    column: Schema26.Int,
-    sample: Schema26.String,
-    suggested: Schema26.Literals(DateOrder)
+  Schema27.Struct({
+    kind: Schema27.Literal("dateOrder"),
+    column: Schema27.Int,
+    sample: Schema27.String,
+    suggested: Schema27.Literals(DateOrder)
   }),
-  Schema26.Struct({
-    kind: Schema26.Literal("timeZone"),
-    column: Schema26.Int,
-    sample: Schema26.String
+  Schema27.Struct({
+    kind: Schema27.Literal("timeZone"),
+    column: Schema27.Int,
+    sample: Schema27.String
   })
 ]);
-var spanSchema = Schema26.Struct({ from: Timestamp, to: Timestamp });
+var spanSchema = Schema27.Struct({ from: Timestamp, to: Timestamp });
 var historyRemovalsResource = keyedListResource({
   name: "HistoryRemoval",
-  item: Schema26.Struct({
-    kind: Schema26.Literals(RemovalKind),
+  item: Schema27.Struct({
+    kind: Schema27.Literals(RemovalKind),
     // The row that is not imported.
     line: Line,
-    title: Schema26.String,
-    artist: nullish(Schema26.String),
+    title: Schema27.String,
+    artist: nullish(Schema27.String),
     startedAt: Timestamp,
-    secondsBeforeNext: Schema26.Int,
+    secondsBeforeNext: Schema27.Int,
     // The row imported in its place.
     keptLine: Line,
-    keptTitle: Schema26.String,
-    keptArtist: nullish(Schema26.String)
+    keptTitle: Schema27.String,
+    keptArtist: nullish(Schema27.String)
   }),
   key: "line",
   sortable: ["line", "startedAt"],
@@ -3038,9 +3068,9 @@ var historyRemovalsResource = keyedListResource({
 });
 var historyRefusedResource = keyedListResource({
   name: "HistoryRefusedPlay",
-  item: Schema26.Struct({
+  item: Schema27.Struct({
     line: Line,
-    title: Schema26.String,
+    title: Schema27.String,
     startedAt: Timestamp,
     blockedBy: spanSchema
   }),
@@ -3050,14 +3080,14 @@ var historyRefusedResource = keyedListResource({
 });
 var historyUnreadableResource = keyedListResource({
   name: "HistoryUnreadableRow",
-  item: Schema26.Struct({ line: Line, problem: Schema26.Literals(RowProblem), value: Schema26.String }),
+  item: Schema27.Struct({ line: Line, problem: Schema27.Literals(RowProblem), value: Schema27.String }),
   key: "line",
   sortable: ["line"],
   relations: {}
 });
 var historyOpenResource = keyedListResource({
   name: "HistoryOpenPlay",
-  item: Schema26.Struct({ line: Line, title: Schema26.String, startedAt: Timestamp }),
+  item: Schema27.Struct({ line: Line, title: Schema27.String, startedAt: Timestamp }),
   key: "line",
   sortable: ["line", "startedAt"],
   relations: {}
@@ -3069,29 +3099,29 @@ var historyGapsResource = keyedListResource({
   sortable: ["from"],
   relations: {}
 });
-var historyReviewSummarySchema = Schema26.Struct({
-  header: Schema26.Array(Schema26.String),
-  rows: Schema26.Int,
-  proposals: Schema26.Array(
-    Schema26.Struct({
-      role: Schema26.Literals(HistoryRole),
-      column: Schema26.NullOr(Schema26.Int),
-      chosen: Schema26.NullOr(columnEvidenceSchema),
-      alternatives: Schema26.Array(columnEvidenceSchema)
+var historyReviewSummarySchema = Schema27.Struct({
+  header: Schema27.Array(Schema27.String),
+  rows: Schema27.Int,
+  proposals: Schema27.Array(
+    Schema27.Struct({
+      role: Schema27.Literals(HistoryRole),
+      column: Schema27.NullOr(Schema27.Int),
+      chosen: Schema27.NullOr(columnEvidenceSchema),
+      alternatives: Schema27.Array(columnEvidenceSchema)
     })
   ),
-  questions: Schema26.Array(historyQuestionSchema),
-  ready: Schema26.Boolean,
+  questions: Schema27.Array(historyQuestionSchema),
+  ready: Schema27.Boolean,
   unreadable: Count,
   removals: Count,
   open: Count,
   gaps: Count,
-  coverage: Schema26.NullOr(spanSchema),
+  coverage: Schema27.NullOr(spanSchema),
   refused: Count,
-  plays: Schema26.Int,
-  playsWithoutIsrc: Schema26.Int
+  plays: Schema27.Int,
+  playsWithoutIsrc: Schema27.Int
 });
-var historyReviewSchema = Schema26.Struct({
+var historyReviewSchema = Schema27.Struct({
   historyImport: historyImportSchema,
   ...historyReviewSummarySchema.fields
 });
@@ -3106,7 +3136,7 @@ var listErrors = [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadReques
 var historyGroup = HttpApiGroup4.make("history").add(
   documented(
     HttpApiEndpoint4.get("list", "/history-imports", {
-      query: { since: Schema26.optionalKey(sinceMark), ...historyImportsResource.query },
+      query: { since: Schema27.optionalKey(sinceMark), ...historyImportsResource.query },
       success: historyImportsResource.success,
       error: listErrors
     }),
@@ -3241,53 +3271,53 @@ var historyGroup = HttpApiGroup4.make("history").add(
 );
 
 // packages/console-api/src/audience-imports.ts
-var audienceQuestionSchema = Schema27.Union([
-  Schema27.Struct({
-    kind: Schema27.Literal("column"),
-    role: Schema27.Literals(["at", "listeners"])
+var audienceQuestionSchema = Schema28.Union([
+  Schema28.Struct({
+    kind: Schema28.Literal("column"),
+    role: Schema28.Literals(["at", "listeners"])
   }),
-  Schema27.Struct({
-    kind: Schema27.Literal("dateOrder"),
-    sample: Schema27.String,
-    suggested: Schema27.Literals(DateOrder)
+  Schema28.Struct({
+    kind: Schema28.Literal("dateOrder"),
+    sample: Schema28.String,
+    suggested: Schema28.Literals(DateOrder)
   }),
-  Schema27.Struct({ kind: Schema27.Literal("timeZone"), sample: Schema27.String }),
-  Schema27.Struct({ kind: Schema27.Literal("platform") }),
-  Schema27.Struct({ kind: Schema27.Literal("alwaysOn"), group: Schema27.NullOr(Schema27.String) }),
-  Schema27.Struct({ kind: Schema27.Literal("missingRows") })
+  Schema28.Struct({ kind: Schema28.Literal("timeZone"), sample: Schema28.String }),
+  Schema28.Struct({ kind: Schema28.Literal("platform") }),
+  Schema28.Struct({ kind: Schema28.Literal("alwaysOn"), group: Schema28.NullOr(Schema28.String) }),
+  Schema28.Struct({ kind: Schema28.Literal("missingRows") })
 ]);
-var audienceReviewSchema = Schema27.Struct({
+var audienceReviewSchema = Schema28.Struct({
   audienceImport: audienceImportSchema,
-  header: Schema27.Array(Schema27.String),
-  questions: Schema27.Array(audienceQuestionSchema),
-  ready: Schema27.Boolean,
+  header: Schema28.Array(Schema28.String),
+  questions: Schema28.Array(audienceQuestionSchema),
+  ready: Schema28.Boolean,
   from: nullish(Timestamp),
   to: nullish(Timestamp),
-  bucketSeconds: Schema27.Number,
-  buckets: Schema27.Int,
+  bucketSeconds: Schema28.Number,
+  buckets: Schema28.Int,
   // Stretches inside the span with no row. A play that starts in one keeps an
   // unknown audience, unless `missingMeans` says nobody was listening.
-  missingBuckets: Schema27.Int,
-  unreadable: Schema27.Int,
+  missingBuckets: Schema28.Int,
+  unreadable: Schema28.Int,
   // Rows that repeat another exactly, counted once.
-  repeated: Schema27.Int,
+  repeated: Schema28.Int,
   // Connections present nearly all the time, and whether a member counts them.
-  alwaysOn: Schema27.Array(
-    Schema27.Struct({
-      group: Schema27.NullOr(Schema27.String),
-      connections: Schema27.Int,
-      present: Schema27.Int,
-      buckets: Schema27.Int,
-      listenerHours: Schema27.Number,
-      include: Schema27.NullOr(Schema27.Boolean)
+  alwaysOn: Schema28.Array(
+    Schema28.Struct({
+      group: Schema28.NullOr(Schema28.String),
+      connections: Schema28.Int,
+      present: Schema28.Int,
+      buckets: Schema28.Int,
+      listenerHours: Schema28.Number,
+      include: Schema28.NullOr(Schema28.Boolean)
     })
   ),
-  listenerHours: Schema27.Number,
-  countedListenerHours: Schema27.Number,
+  listenerHours: Schema28.Number,
+  countedListenerHours: Schema28.Number,
   // Applied platforms whose span overlaps this one: their listeners are added.
-  addsTo: Schema27.Array(Schema27.String),
+  addsTo: Schema28.Array(Schema28.String),
   // Imported plays that start inside the span.
-  plays: Schema27.Int
+  plays: Schema28.Int
 });
 var params2 = { audienceImportId: Uuid() };
 var audienceImportsResource = listResource({
@@ -3306,7 +3336,7 @@ var writeErrors = [
 var audienceGroup = HttpApiGroup5.make("audience").add(
   documented(
     HttpApiEndpoint5.get("list", "/audience-imports", {
-      query: { since: Schema27.optionalKey(sinceMark), ...audienceImportsResource.query },
+      query: { since: Schema28.optionalKey(sinceMark), ...audienceImportsResource.query },
       success: audienceImportsResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
     }),
@@ -3341,11 +3371,11 @@ var audienceGroup = HttpApiGroup5.make("audience").add(
   documented(
     HttpApiEndpoint5.put("update", "/audience-imports/:audienceImportId", {
       params: params2,
-      payload: Schema27.Struct({
-        platform: Schema27.String.check(Schema27.isMaxLength(80)),
+      payload: Schema28.Struct({
+        platform: Schema28.String.check(Schema28.isMaxLength(80)),
         mapping: audienceMappingSchema,
-        decisions: Schema27.Array(alwaysOnDecisionSchema),
-        missingMeans: Schema27.NullOr(Schema27.Literals(MissingMeans))
+        decisions: Schema28.Array(alwaysOnDecisionSchema),
+        missingMeans: Schema28.NullOr(Schema28.Literals(MissingMeans))
       }),
       success: audienceReviewSchema,
       error: writeErrors
@@ -3382,11 +3412,11 @@ var audienceGroup = HttpApiGroup5.make("audience").add(
 );
 
 // packages/console-api/src/play-exports.ts
-import { Schema as Schema28 } from "effect";
+import { Schema as Schema29 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint6, HttpApiGroup as HttpApiGroup6, HttpApiSchema as HttpApiSchema7 } from "effect/unstable/httpapi";
-var playExportRequestSchema = Schema28.Struct({
-  from: Schema28.optional(Schema28.String),
-  to: Schema28.optional(Schema28.String)
+var playExportRequestSchema = Schema29.Struct({
+  from: Schema29.optional(Schema29.String),
+  to: Schema29.optional(Schema29.String)
 });
 var playExportsResource = listResource({
   name: "PlayExport",
@@ -3435,10 +3465,10 @@ var playExportsGroup = HttpApiGroup6.make("playExports").add(
 );
 
 // packages/console-api/src/retention.ts
-import { Schema as Schema29 } from "effect";
+import { Schema as Schema30 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint7, HttpApiGroup as HttpApiGroup7, HttpApiSchema as HttpApiSchema8 } from "effect/unstable/httpapi";
 var ruleParams = { ruleId: Uuid() };
-var sinceQuery = { since: Schema29.optionalKey(sinceMark) };
+var sinceQuery = { since: Schema30.optionalKey(sinceMark) };
 var retentionRulesResource = keyedListResource({
   name: "RetentionRule",
   item: retentionRuleSchema,
@@ -3454,12 +3484,12 @@ var retentionRunsResource = listResourceOf({
   sortable: ["startedAt", "completedAt", "status", "createdAt"],
   relations: {},
   fields: selectableFields(noCursorRun),
-  full: Schema29.Union([
+  full: Schema30.Union([
     expandedItem(noCursorRun, {}),
     expandedItem(trackCursorRun, {}),
     expandedItem(recordingCursorRun, {})
   ]),
-  projected: Schema29.Union([
+  projected: Schema30.Union([
     projectedItem(noCursorRun, "id", {}),
     projectedItem(trackCursorRun, "id", {}),
     projectedItem(recordingCursorRun, "id", {})
@@ -3473,19 +3503,19 @@ var retentionTrashResource = listResourceOf({
   sortable: ["kind", "title", "bytes", "deletedAt", "purgeAt"],
   relations: {},
   fields: selectableFields(trackTrashItem),
-  full: Schema29.Union([expandedItem(trackTrashItem, {}), expandedItem(recordingTrashItem, {})]),
-  projected: Schema29.Union([
+  full: Schema30.Union([expandedItem(trackTrashItem, {}), expandedItem(recordingTrashItem, {})]),
+  projected: Schema30.Union([
     projectedItem(trackTrashItem, "id", {}),
     projectedItem(recordingTrashItem, "id", {})
   ])
 });
-var retentionDryRunInputSchema = Schema29.Struct({
-  rules: Schema29.Array(
-    Schema29.Struct({ ...retentionRuleCreateInputSchema.fields, id: Uuid() })
+var retentionDryRunInputSchema = Schema30.Struct({
+  rules: Schema30.Array(
+    Schema30.Struct({ ...retentionRuleCreateInputSchema.fields, id: Uuid() })
   )
 });
-var retentionDryRunResultSchema = Schema29.Struct({
-  decisions: Schema29.Array(retentionDecisionSchema)
+var retentionDryRunResultSchema = Schema30.Struct({
+  decisions: Schema30.Array(retentionDecisionSchema)
 });
 var retentionGroup = HttpApiGroup7.make("retention").add(
   documented(
@@ -3579,8 +3609,8 @@ var retentionGroup = HttpApiGroup7.make("retention").add(
       // `itemId` is a track's or a tape's, decided by `kind`. One struct and
       // not a union of two: the OpenAPI generator declares no path parameters
       // for a union.
-      params: Schema29.Struct({
-        kind: Schema29.Literals(["track", "recording"]),
+      params: Schema30.Struct({
+        kind: Schema30.Literals(["track", "recording"]),
         itemId: Uuid()
       }),
       success: HttpApiSchema8.NoContent,
@@ -3597,22 +3627,22 @@ var retentionGroup = HttpApiGroup7.make("retention").add(
 );
 
 // packages/console-api/src/tokens.ts
-import { Schema as Schema30 } from "effect";
+import { Schema as Schema31 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint8, HttpApiGroup as HttpApiGroup8, HttpApiSchema as HttpApiSchema9 } from "effect/unstable/httpapi";
 var TokenKind = ["account", "app"];
 var TokenExpiryDays = [30, 90, 365];
-var tokenExpiryDaysSchema = Schema30.NullOr(Schema30.Literals(TokenExpiryDays));
-var scopesSchema2 = Schema30.Record(Schema30.String, Schema30.Array(Schema30.String));
-var tokenSchema = Schema30.Struct({
+var tokenExpiryDaysSchema = Schema31.NullOr(Schema31.Literals(TokenExpiryDays));
+var scopesSchema2 = Schema31.Record(Schema31.String, Schema31.Array(Schema31.String));
+var tokenSchema = Schema31.Struct({
   // The plugin's own `apikey.id` — the same id `rotatedFrom`/`rotatedTo`
   // in `packages/auth/src/api-keys.ts` carry.
   id: ExternalId("authApiKey"),
-  name: Schema30.String,
-  kind: Schema30.Literals(TokenKind),
+  name: Schema31.String,
+  kind: Schema31.Literals(TokenKind),
   // `null` for an account token, which carries none of its own; an app
   // token's own grant otherwise, always present even when empty.
-  scopes: Schema30.NullOr(scopesSchema2),
-  publishable: Schema30.Boolean,
+  scopes: Schema31.NullOr(scopesSchema2),
+  publishable: Schema31.Boolean,
   expiresAt: nullish(Timestamp),
   lastUsedAt: nullish(Timestamp),
   createdBy: ExternalId("authUser"),
@@ -3626,14 +3656,14 @@ var tokensResource = keyedListResource({
   relations: {}
 });
 var TOKEN_NAME_MAX_LENGTH = 32;
-var tokenMintInputSchema = Schema30.Struct({
-  kind: Schema30.Literals(TokenKind),
-  name: Schema30.NonEmptyString.check(Schema30.isMaxLength(TOKEN_NAME_MAX_LENGTH)),
-  scopes: Schema30.optionalKey(scopesSchema2),
-  publishable: Schema30.optionalKey(Schema30.Boolean),
+var tokenMintInputSchema = Schema31.Struct({
+  kind: Schema31.Literals(TokenKind),
+  name: Schema31.NonEmptyString.check(Schema31.isMaxLength(TOKEN_NAME_MAX_LENGTH)),
+  scopes: Schema31.optionalKey(scopesSchema2),
+  publishable: Schema31.optionalKey(Schema31.Boolean),
   expiresInDays: tokenExpiryDaysSchema
 });
-var tokenSecretSchema = Schema30.Struct({
+var tokenSecretSchema = Schema31.Struct({
   token: tokenSchema,
   plaintext: ApiToken
 });
@@ -3694,7 +3724,7 @@ var tokensGroup = HttpApiGroup8.make("tokens").add(
 );
 
 // packages/console-api/src/webhooks.ts
-import { Schema as Schema31 } from "effect";
+import { Schema as Schema32 } from "effect";
 import { HttpApiEndpoint as HttpApiEndpoint9, HttpApiGroup as HttpApiGroup9, HttpApiSchema as HttpApiSchema10 } from "effect/unstable/httpapi";
 
 // packages/console-api/src/events.ts
@@ -3713,7 +3743,7 @@ var isPublicHostName = (hostname) => {
   return host.includes(".") && !host.endsWith(".local");
 };
 var webhookUrlSchema = Url.check(
-  Schema31.makeFilter((value) => {
+  Schema32.makeFilter((value) => {
     const parsed = (() => {
       try {
         return new URL(value);
@@ -3733,22 +3763,22 @@ var webhookUrlSchema = Url.check(
     return void 0;
   })
 );
-var eventNamesSchema = Schema31.Array(Schema31.Literals(EventName));
-var webhookSecretSchema = Schema31.Struct({
+var eventNamesSchema = Schema32.Array(Schema32.Literals(EventName));
+var webhookSecretSchema = Schema32.Struct({
   webhook: webhookSchema,
   secret: Secret("webhookSecret")
 });
-var webhookCreateInputSchema = Schema31.Struct({
+var webhookCreateInputSchema = Schema32.Struct({
   url: webhookUrlSchema,
   events: eventNamesSchema,
-  enabled: Schema31.optionalKey(Schema31.Boolean),
-  description: Schema31.optionalKey(Schema31.NullOr(Schema31.String))
+  enabled: Schema32.optionalKey(Schema32.Boolean),
+  description: Schema32.optionalKey(Schema32.NullOr(Schema32.String))
 });
-var webhookUpdateInputSchema = Schema31.Struct({
-  url: Schema31.optionalKey(webhookUrlSchema),
-  events: Schema31.optionalKey(eventNamesSchema),
-  enabled: Schema31.optionalKey(Schema31.Boolean),
-  description: Schema31.optionalKey(Schema31.NullOr(Schema31.String))
+var webhookUpdateInputSchema = Schema32.Struct({
+  url: Schema32.optionalKey(webhookUrlSchema),
+  events: Schema32.optionalKey(eventNamesSchema),
+  enabled: Schema32.optionalKey(Schema32.Boolean),
+  description: Schema32.optionalKey(Schema32.NullOr(Schema32.String))
 });
 var webhookParams = { webhookId: Uuid() };
 var deliveryParams = { webhookId: Uuid(), deliveryId: Uuid() };
@@ -3860,8 +3890,8 @@ var playlistParams = { playlistId: Uuid() };
 var showParams = { showId: Uuid() };
 var playParams = { playId: Uuid() };
 var tapeParams = { tapeSlug: TapeSlug };
-var tagsPayloadSchema = Schema32.Struct({ tags: Schema32.Array(Schema32.NonEmptyString) });
-var sinceQuery2 = { since: Schema32.optional(sinceMark) };
+var tagsPayloadSchema = Schema33.Struct({ tags: Schema33.Array(Schema33.NonEmptyString) });
+var sinceQuery2 = { since: Schema33.optional(sinceMark) };
 var viewerGroup = HttpApiGroup10.make("viewer").add(
   documented(
     HttpApiEndpoint10.get("me", "/me", {
@@ -3883,7 +3913,7 @@ var stationGroup = HttpApiGroup10.make("station").add(
   documented(
     HttpApiEndpoint10.patch("update", "/station", {
       payload: stationUpdateInputSchema,
-      headers: { "if-match": Schema32.optional(Schema32.String) },
+      headers: { "if-match": Schema33.optional(Schema33.String) },
       success: withEtag(stationWithAvailabilitySchema),
       error: [
         UnauthorizedSchema,
@@ -4122,19 +4152,19 @@ var libraryGroup = HttpApiGroup10.make("library").add(
       query: {
         ...sinceQuery2,
         ...tracksResource.query,
-        search: Schema32.optional(Schema32.String),
+        search: Schema33.optional(Schema33.String),
         // Repeatable. Several tags mean "carries all of these", not "any" —
         // narrowing is what a filter is for. Kept as its own query param
         // rather than folded into `filter[tag]`: the shared filter grammar's
         // `in` means "any of", and this means "all of" — a second op the
         // grammar has no name for, so this stays what it already was rather
         // than a filter that lies about its own semantics.
-        tag: Schema32.optional(Schema32.Array(Schema32.String)),
+        tag: Schema33.optional(Schema33.Array(Schema33.String)),
         // A saved view by id or slug, applied server-side before the page is cut:
         // the view's search, tags and columns, on top of any other filter here.
         // Resolved among the views the caller can see; a station view wins over a
         // personal view with the same slug.
-        view: Schema32.optional(ViewRef)
+        view: Schema33.optional(ViewRef)
       },
       success: tracksResource.success,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
@@ -4244,8 +4274,8 @@ var libraryGroup = HttpApiGroup10.make("library").add(
     tagsResource.extras
   )
 );
-var playlistsFilterSchema = Schema32.Struct({
-  showId: Schema32.optional(filterValueSchema)
+var playlistsFilterSchema = Schema33.Struct({
+  showId: Schema33.optional(filterValueSchema)
 });
 var playlistsQuery = {
   ...sinceQuery2,
@@ -4254,8 +4284,8 @@ var playlistsQuery = {
   // the view's search, tags and columns, on top of any other filter here.
   // Resolved among the views the caller can see; a station view wins over a
   // personal view with the same slug.
-  view: Schema32.optional(ViewRef),
-  filter: Schema32.optional(Schema32.fromJsonString(playlistsFilterSchema))
+  view: Schema33.optional(ViewRef),
+  filter: Schema33.optional(Schema33.fromJsonString(playlistsFilterSchema))
 };
 var playlistsGroup = HttpApiGroup10.make("playlists").add(
   documented(
@@ -4313,9 +4343,9 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   documented(
     HttpApiEndpoint10.put("setEntries", "/playlists/:playlistId/entries", {
       params: playlistParams,
-      payload: Schema32.Struct({ entries: Schema32.Array(playlistEntryCreateInputSchema) }),
-      headers: { "if-match": Schema32.optional(Schema32.String) },
-      success: Schema32.Array(describedPlaylistEntrySchema),
+      payload: Schema33.Struct({ entries: Schema33.Array(playlistEntryCreateInputSchema) }),
+      headers: { "if-match": Schema33.optional(Schema33.String) },
+      success: Schema33.Array(describedPlaylistEntrySchema),
       error: [
         UnauthorizedSchema,
         NotFoundSchema,
@@ -4353,14 +4383,14 @@ var playlistsGroup = HttpApiGroup10.make("playlists").add(
   documented(
     HttpApiEndpoint10.post("restoreVersion", "/playlists/:playlistId/versions/:versionId/restore", {
       params: { ...playlistParams, versionId: Uuid() },
-      success: Schema32.Array(describedPlaylistEntrySchema),
+      success: Schema33.Array(describedPlaylistEntrySchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
     "playlists.restoreVersion"
   )
 );
-var showsFilterSchema = Schema32.Struct({
-  hostId: Schema32.optional(filterValueSchema)
+var showsFilterSchema = Schema33.Struct({
+  hostId: Schema33.optional(filterValueSchema)
 });
 var showsQuery = {
   ...sinceQuery2,
@@ -4369,8 +4399,8 @@ var showsQuery = {
   // the view's search, tags and columns, on top of any other filter here.
   // Resolved among the views the caller can see; a station view wins over a
   // personal view with the same slug.
-  view: Schema32.optional(ViewRef),
-  filter: Schema32.optional(Schema32.fromJsonString(showsFilterSchema))
+  view: Schema33.optional(ViewRef),
+  filter: Schema33.optional(Schema33.fromJsonString(showsFilterSchema))
 };
 var showsGroup = HttpApiGroup10.make("shows").add(
   documented(
@@ -4405,7 +4435,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
     HttpApiEndpoint10.patch("update", "/shows/:showId", {
       params: showParams,
       payload: showUpdateInputSchema,
-      headers: { "if-match": Schema32.optional(Schema32.String) },
+      headers: { "if-match": Schema33.optional(Schema33.String) },
       success: withEtag(showSchema),
       error: [
         UnauthorizedSchema,
@@ -4444,7 +4474,7 @@ var showsGroup = HttpApiGroup10.make("shows").add(
   documented(
     HttpApiEndpoint10.put("setHost", "/shows/:showId/host", {
       params: showParams,
-      payload: Schema32.Struct({ hostId: Schema32.NullOr(MemberId) }),
+      payload: Schema33.Struct({ hostId: Schema33.NullOr(MemberId) }),
       success: showSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
@@ -4461,15 +4491,15 @@ var showsGroup = HttpApiGroup10.make("shows").add(
     "shows.setTags"
   )
 );
-var scheduleFilterSchema = Schema32.Struct({
-  kind: Schema32.optional(filterValueSchema),
-  source: Schema32.optional(filterValueSchema),
-  showId: Schema32.optional(filterValueSchema)
+var scheduleFilterSchema = Schema33.Struct({
+  kind: Schema33.optional(filterValueSchema),
+  source: Schema33.optional(filterValueSchema),
+  showId: Schema33.optional(filterValueSchema)
 });
 var scheduleQuery = {
   ...sinceQuery2,
   ...scheduleResource.query,
-  filter: Schema32.optional(Schema32.fromJsonString(scheduleFilterSchema))
+  filter: Schema33.optional(Schema33.fromJsonString(scheduleFilterSchema))
 };
 var scheduleGroup = HttpApiGroup10.make("schedule").add(
   documented(
@@ -4489,6 +4519,16 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
     }),
     "schedule.occurrences"
+  )
+).add(
+  documented(
+    HttpApiEndpoint10.get("faults", "/schedule/faults", {
+      query: scheduleFaultsResource.query,
+      success: scheduleFaultsResource.success,
+      error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
+    }),
+    "schedule.faults",
+    scheduleFaultsResource.extras
   )
 ).add(
   documented(
@@ -4528,18 +4568,18 @@ var scheduleGroup = HttpApiGroup10.make("schedule").add(
     "schedule.remove"
   )
 );
-var recordingsFilterSchema = Schema32.Struct({
-  showId: Schema32.optional(filterValueSchema)
+var recordingsFilterSchema = Schema33.Struct({
+  showId: Schema33.optional(filterValueSchema)
 });
 var recordingsQuery = {
-  since: Schema32.optional(sinceMark),
+  since: Schema33.optional(sinceMark),
   ...recordingsResource.query,
   // A saved view by id or slug, applied server-side before the page is cut:
   // the view's search, tags and columns, on top of any other filter here.
   // Resolved among the views the caller can see; a station view wins over a
   // personal view with the same slug.
-  view: Schema32.optional(ViewRef),
-  filter: Schema32.optional(Schema32.fromJsonString(recordingsFilterSchema))
+  view: Schema33.optional(ViewRef),
+  filter: Schema33.optional(Schema33.fromJsonString(recordingsFilterSchema))
 };
 var recordingsGroup = HttpApiGroup10.make("recordings").add(
   documented(
@@ -4564,7 +4604,7 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
   documented(
     HttpApiEndpoint10.patch("setPublished", "/recordings/:tapeSlug", {
       params: tapeParams,
-      payload: Schema32.Struct({ published: Schema32.Boolean }),
+      payload: Schema33.Struct({ published: Schema33.Boolean }),
       success: taggedMaterializedTapeSchema,
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, StationReadOnlySchema]
     }),
@@ -4590,23 +4630,23 @@ var recordingsGroup = HttpApiGroup10.make("recordings").add(
     "recordings.setTags"
   )
 );
-var playsFilterSchema = Schema32.Struct({
-  startedAt: Schema32.optional(filterValueSchema),
-  source: Schema32.optional(filterValueSchema),
-  showId: Schema32.optional(filterValueSchema),
-  playlistId: Schema32.optional(filterValueSchema)
+var playsFilterSchema = Schema33.Struct({
+  startedAt: Schema33.optional(filterValueSchema),
+  source: Schema33.optional(filterValueSchema),
+  showId: Schema33.optional(filterValueSchema),
+  playlistId: Schema33.optional(filterValueSchema)
 });
 var playsQuery = {
   // The aux send's watermark delta, unrelated to pagination: a bounded read
   // of what changed, always answered as a single page (`nextCursor: null`).
-  since: Schema32.optional(sinceMark),
+  since: Schema33.optional(sinceMark),
   ...playsResource.query,
   // Decoded from JSON rather than a nested struct directly: the wire format
   // a caller actually sends is `?filter[field][op]=value` bracket notation
   // (public-api.html §Conventions), which `denestFilterParams` collapses into
   // a single `filter=<json>` key before this ever runs — see that function's
   // own comment for why the router cannot decode the brackets itself.
-  filter: Schema32.optional(Schema32.fromJsonString(playsFilterSchema))
+  filter: Schema33.optional(Schema33.fromJsonString(playsFilterSchema))
 };
 var playsGroup = HttpApiGroup10.make("plays").add(
   documented(
@@ -4644,7 +4684,7 @@ var playsGroup = HttpApiGroup10.make("plays").add(
   documented(
     HttpApiEndpoint10.put("setKind", "/plays/:playId/kind", {
       params: playParams,
-      payload: Schema32.Struct({ kind: Schema32.Literals(PlayKind) }),
+      payload: Schema33.Struct({ kind: Schema33.Literals(PlayKind) }),
       success: playSchema,
       error: [
         UnauthorizedSchema,
@@ -4691,17 +4731,17 @@ var playsGroup = HttpApiGroup10.make("plays").add(
     "plays.applyCredits"
   )
 );
-var auditFilterSchema = Schema32.Struct({
-  actorId: Schema32.optional(filterValueSchema),
-  kind: Schema32.optional(filterValueSchema),
-  subjectType: Schema32.optional(filterValueSchema),
-  subjectId: Schema32.optional(filterValueSchema),
-  at: Schema32.optional(filterValueSchema)
+var auditFilterSchema = Schema33.Struct({
+  actorId: Schema33.optional(filterValueSchema),
+  kind: Schema33.optional(filterValueSchema),
+  subjectType: Schema33.optional(filterValueSchema),
+  subjectId: Schema33.optional(filterValueSchema),
+  at: Schema33.optional(filterValueSchema)
 });
 var auditQuery = {
   ...sinceQuery2,
   ...auditResource.query,
-  filter: Schema32.optional(Schema32.fromJsonString(auditFilterSchema))
+  filter: Schema33.optional(Schema33.fromJsonString(auditFilterSchema))
 };
 var auditGroup = HttpApiGroup10.make("audit").add(
   documented(
@@ -4815,7 +4855,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
   documented(
     HttpApiEndpoint10.get("preflight", "/reports/preflight", {
       query: royaltyPreflightQuery,
-      success: Schema32.Array(royaltyPreflightTargetSchema),
+      success: Schema33.Array(royaltyPreflightTargetSchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema, BadRequestSchema]
     }),
     "reports.preflight"
@@ -4848,7 +4888,7 @@ var reportsGroup = HttpApiGroup10.make("reports").add(
 ).add(
   documented(
     HttpApiEndpoint10.get("targets", "/reports/targets", {
-      success: Schema32.Array(royaltyTargetConfigSchema),
+      success: Schema33.Array(royaltyTargetConfigSchema),
       error: [UnauthorizedSchema, NotFoundSchema, ForbiddenSchema]
     }),
     "reports.targets"
@@ -5065,7 +5105,7 @@ var viewParams = { viewId: Uuid() };
 var viewsQuery = {
   ...sinceQuery2,
   ...viewsResource.query,
-  kind: Schema32.optional(Schema32.Literals(ViewKind))
+  kind: Schema33.optional(Schema33.Literals(ViewKind))
 };
 var viewsGroup = HttpApiGroup10.make("views").add(
   documented(
@@ -5215,7 +5255,7 @@ var clientLists = {
     versions: versionsResource
   },
   shows: { list: showsResource, airings: airingsResource },
-  schedule: { list: scheduleResource },
+  schedule: { list: scheduleResource, faults: scheduleFaultsResource },
   recordings: { list: recordingsResource },
   views: { list: viewsResource },
   plays: { list: playsResource },
@@ -5271,7 +5311,11 @@ var withListing = (client) => ({
     list: listing(clientLists.shows.list, client.shows.list),
     airings: listing(clientLists.shows.airings, client.shows.airings)
   },
-  schedule: { ...client.schedule, list: listing(clientLists.schedule.list, client.schedule.list) },
+  schedule: {
+    ...client.schedule,
+    list: listing(clientLists.schedule.list, client.schedule.list),
+    faults: listing(clientLists.schedule.faults, client.schedule.faults)
+  },
   recordings: {
     ...client.recordings,
     list: listing(clientLists.recordings.list, client.recordings.list)

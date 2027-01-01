@@ -1,6 +1,6 @@
 {
   "name": "@sweet.beats/cli",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Command-line tools for a sweet.beats.studio station.",
   "keywords": [
     "internet-radio",
@@ -25,7 +25,7 @@
     "access": "public"
   },
   "sweetbeats": {
-    "artefact": "91cb8ce21d5d5528fa8fd30be5574dd8754f08431ee7fa8b6678bb683539531a"
+    "artefact": "60193347a0c859efa432ce0532ff3deae22fd304411fa48817394e81d7c2c677"
   },
   "bin": {
     "sweetbeats": "./sweetbeats.mjs"

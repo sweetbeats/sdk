@@ -19,11 +19,4 @@ type AsyncMapFn<I, O> = (inp: I, index: number, array: I[]) => Promise<O>;
 export declare function serialMap<I, O>(arr: NonEmptyArray<I>, fn: AsyncMapFn<I, O>): Promise<NonEmptyArray<O>>;
 export declare function serialMap<I, O>(arr: I[], fn: AsyncMapFn<I, O>): Promise<O[]>;
 export declare function sleep(ms: number): Promise<void>;
-/**
- * Jittery backoff sleep
- * @param baseMs
- * @param nthBackoff
- * @returns
- */
-export declare function jitterSleep(baseMs: number, nthBackoff: number): Promise<void>;
 export {};

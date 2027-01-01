@@ -21,6 +21,7 @@ export * from './play-exports.js';
 export * from './problem.js';
 export * from './reports.js';
 export * from './retention.js';
+export * from './schedule-faults.js';
 export * from './schedule-occurrences.js';
 export * from './schemas.js';
 export * from './tokens.js';

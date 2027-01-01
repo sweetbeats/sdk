@@ -3244,6 +3244,176 @@ export declare const clientLists: {
                 readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
             }>]>;
         };
+        faults: {
+            name: string;
+            item: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"live-without-backup">;
+                readonly showId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"show-without-host">;
+                readonly showId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"empty-rule">;
+                readonly playlistId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Playlist>, import("effect/Schema").String>;
+                readonly entryId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlaylistEntry>, import("effect/Schema").String>;
+                readonly selects: import("effect/Schema").Literals<readonly ["track", "tape"]>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"playlist-too-short">;
+                readonly playlistId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Playlist>, import("effect/Schema").String>;
+                readonly shortfallMs: import("effect/Schema").Finite;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"tape-without-audio">;
+                readonly tapeId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tape>, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"window-expired">;
+                readonly until: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"recurrence-without-anchor">;
+                readonly interval: import("effect/Schema").Int;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"relay-without-url">;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>]>;
+            key: "id";
+            sortable: readonly [];
+            relations: {};
+            fields: readonly ("blockIds" | "id" | "kind")[];
+            full: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"live-without-backup">;
+                readonly showId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"show-without-host">;
+                readonly showId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"empty-rule">;
+                readonly playlistId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Playlist>, import("effect/Schema").String>;
+                readonly entryId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlaylistEntry>, import("effect/Schema").String>;
+                readonly selects: import("effect/Schema").Literals<readonly ["track", "tape"]>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"playlist-too-short">;
+                readonly playlistId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Playlist>, import("effect/Schema").String>;
+                readonly shortfallMs: import("effect/Schema").Finite;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"tape-without-audio">;
+                readonly tapeId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tape>, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"window-expired">;
+                readonly until: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"recurrence-without-anchor">;
+                readonly interval: import("effect/Schema").Int;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>, import("effect/Schema").Struct<{
+                readonly kind: import("effect/Schema").Literal<"relay-without-url">;
+                readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+            }>]>;
+            projected: import("effect/Schema").Struct<{
+                readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                readonly kind: import("effect/Schema").optionalKey<import("effect/Schema").Literals<("empty-rule" | "live-without-backup" | "playlist-too-short" | "recurrence-without-anchor" | "relay-without-url" | "show-without-host" | "tape-without-audio" | "window-expired")[]>>;
+                readonly blockIds: import("effect/Schema").optionalKey<import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>>;
+            }>;
+            listQuery: {
+                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("blockIds" | "id" | "kind")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+            };
+            extras: {
+                sortable: readonly [];
+                expandable: never[];
+                selectable: readonly ("blockIds" | "id" | "kind")[];
+            };
+            query: {
+                limit: import("effect/Schema").optional<import("effect/Schema").decodeTo<import("effect/Schema").Number, import("effect/Schema").String, never, never>>;
+                cursor: import("effect/Schema").optional<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
+                q: import("effect/Schema").optional<import("effect/Schema").String>;
+                sort: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                expand: import("effect/Schema").optional<import("effect/Schema").refine<readonly never[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+                fields: import("effect/Schema").optional<import("effect/Schema").refine<readonly ("blockIds" | "id" | "kind")[], import("effect/Schema").decodeTo<import("effect/Schema").$Array<import("effect/Schema").String>, import("effect/Schema").Union<readonly [import("effect/Schema").String, import("effect/Schema").$Array<import("effect/Schema").String>]>, never, never>>>;
+            };
+            success: import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
+                readonly items: import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                    readonly kind: import("effect/Schema").optionalKey<import("effect/Schema").Literals<("empty-rule" | "live-without-backup" | "playlist-too-short" | "recurrence-without-anchor" | "relay-without-url" | "show-without-host" | "tape-without-audio" | "window-expired")[]>>;
+                    readonly blockIds: import("effect/Schema").optionalKey<import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>>;
+                }>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
+                readonly fields: import("effect/Schema").$Array<import("effect/Schema").Literals<readonly ("blockIds" | "id" | "kind")[]>>;
+            }>, import("effect/Schema").Struct<{
+                readonly items: import("effect/Schema").$Array<import("effect/Schema").Union<readonly [import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"live-without-backup">;
+                    readonly showId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"show-without-host">;
+                    readonly showId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Show>, import("effect/Schema").String>;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"empty-rule">;
+                    readonly playlistId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Playlist>, import("effect/Schema").String>;
+                    readonly entryId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").PlaylistEntry>, import("effect/Schema").String>;
+                    readonly selects: import("effect/Schema").Literals<readonly ["track", "tape"]>;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"playlist-too-short">;
+                    readonly playlistId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Playlist>, import("effect/Schema").String>;
+                    readonly shortfallMs: import("effect/Schema").Finite;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"tape-without-audio">;
+                    readonly tapeId: import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").Tape>, import("effect/Schema").String>;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"window-expired">;
+                    readonly until: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"recurrence-without-anchor">;
+                    readonly interval: import("effect/Schema").Int;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>, import("effect/Schema").Struct<{
+                    readonly kind: import("effect/Schema").Literal<"relay-without-url">;
+                    readonly blockIds: import("effect/Schema").$Array<import("effect/Schema").refine<import("../../types/src/index.js").Uuid<import("../../db/src/index.js").ScheduleEntry>, import("effect/Schema").String>>;
+                    readonly id: import("effect/Schema").refine<import("../../db/src/index.js").ScheduleFaultKey, import("effect/Schema").String>;
+                }>]>>;
+                readonly nextCursor: import("effect/Schema").NullOr<import("effect/Schema").refine<import("../../types/src/index.js").PageCursor, import("effect/Schema").String>>;
+            }>]>;
+        };
     };
     recordings: {
         list: {
