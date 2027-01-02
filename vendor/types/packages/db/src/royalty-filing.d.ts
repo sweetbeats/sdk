@@ -299,6 +299,17 @@ export declare const portalLicenseSchema: Schema.Struct<{
 }>;
 export interface PortalLicense extends Schema.Struct.Type<typeof portalLicenseSchema.fields> {
 }
+export declare const PortalSection: readonly ['due', 'past', 'balance', 'licenses'];
+export type PortalSection = (typeof PortalSection)[number];
+export declare const PortalAccess: readonly ['shown', 'unavailable'];
+export type PortalAccess = (typeof PortalAccess)[number];
+export declare const portalSectionSchema: Schema.Struct<{
+    readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+    readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+    readonly evidence: Schema.NonEmptyString;
+}>;
+export interface PortalSectionRead extends Schema.Struct.Type<typeof portalSectionSchema.fields> {
+}
 export declare const portalSurveyClaimsSchema: Schema.Struct<{
     readonly accountNumber: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly licenseeName: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -319,6 +330,11 @@ export declare const portalSurveyClaimsSchema: Schema.Struct<{
         readonly evidence: Schema.NonEmptyString;
     }>>;
     readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly sections: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Struct<{
+        readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+        readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+        readonly evidence: Schema.NonEmptyString;
+    }>>>>;
     readonly notices: Schema.$Array<Schema.NonEmptyString>;
 }>;
 export interface PortalSurveyClaims extends Schema.Struct.Type<typeof portalSurveyClaimsSchema.fields> {
@@ -334,6 +350,11 @@ export declare const portalSurveyResultSchema: Schema.Struct<{
         readonly evidence: Schema.NonEmptyString;
     }>>;
     readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly sections: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Struct<{
+        readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+        readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+        readonly evidence: Schema.NonEmptyString;
+    }>>>>;
     readonly notices: Schema.$Array<Schema.NonEmptyString>;
     readonly periods: Schema.$Array<Schema.Struct<{
         readonly from: Schema.refine<CalendarDate, Schema.String>;
@@ -373,6 +394,11 @@ export declare const portalSurveySchema: Schema.Struct<{
             readonly evidence: Schema.NonEmptyString;
         }>>;
         readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly sections: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Struct<{
+            readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+            readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+            readonly evidence: Schema.NonEmptyString;
+        }>>>>;
         readonly notices: Schema.$Array<Schema.NonEmptyString>;
         readonly periods: Schema.$Array<Schema.Struct<{
             readonly from: Schema.refine<CalendarDate, Schema.String>;
@@ -414,6 +440,11 @@ export declare const decodePortalSurveyRow: (input: unknown, options?: import("e
             readonly evidence: string;
         }[];
         readonly balance?: string | null | undefined;
+        readonly sections?: readonly {
+            readonly section: "balance" | "due" | "licenses" | "past";
+            readonly access: "shown" | "unavailable";
+            readonly evidence: string;
+        }[] | null | undefined;
         readonly notices: readonly string[];
         readonly periods: readonly {
             readonly from: CalendarDate;

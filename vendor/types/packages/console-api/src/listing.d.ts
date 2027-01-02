@@ -6394,6 +6394,11 @@ export declare const clientLists: {
                         readonly evidence: import("effect/Schema").NonEmptyString;
                     }>>;
                     readonly balance: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                    readonly sections: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                        readonly section: import("effect/Schema").Literals<readonly ["due", "past", "balance", "licenses"]>;
+                        readonly access: import("effect/Schema").Literals<readonly ["shown", "unavailable"]>;
+                        readonly evidence: import("effect/Schema").NonEmptyString;
+                    }>>>>;
                     readonly notices: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     readonly periods: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                         readonly from: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
@@ -6435,6 +6440,11 @@ export declare const clientLists: {
                         readonly evidence: import("effect/Schema").NonEmptyString;
                     }>>;
                     readonly balance: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                    readonly sections: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                        readonly section: import("effect/Schema").Literals<readonly ["due", "past", "balance", "licenses"]>;
+                        readonly access: import("effect/Schema").Literals<readonly ["shown", "unavailable"]>;
+                        readonly evidence: import("effect/Schema").NonEmptyString;
+                    }>>>>;
                     readonly notices: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     readonly periods: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                         readonly from: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
@@ -6473,6 +6483,11 @@ export declare const clientLists: {
                         readonly evidence: import("effect/Schema").NonEmptyString;
                     }>>;
                     readonly balance: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                    readonly sections: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                        readonly section: import("effect/Schema").Literals<readonly ["due", "past", "balance", "licenses"]>;
+                        readonly access: import("effect/Schema").Literals<readonly ["shown", "unavailable"]>;
+                        readonly evidence: import("effect/Schema").NonEmptyString;
+                    }>>>>;
                     readonly notices: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                     readonly periods: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                         readonly from: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
@@ -6530,6 +6545,11 @@ export declare const clientLists: {
                             readonly evidence: import("effect/Schema").NonEmptyString;
                         }>>;
                         readonly balance: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                        readonly sections: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                            readonly section: import("effect/Schema").Literals<readonly ["due", "past", "balance", "licenses"]>;
+                            readonly access: import("effect/Schema").Literals<readonly ["shown", "unavailable"]>;
+                            readonly evidence: import("effect/Schema").NonEmptyString;
+                        }>>>>;
                         readonly notices: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                         readonly periods: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                             readonly from: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;
@@ -6570,6 +6590,11 @@ export declare const clientLists: {
                             readonly evidence: import("effect/Schema").NonEmptyString;
                         }>>;
                         readonly balance: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").String>>;
+                        readonly sections: import("effect/Schema").optionalKey<import("effect/Schema").NullishOr<import("effect/Schema").$Array<import("effect/Schema").Struct<{
+                            readonly section: import("effect/Schema").Literals<readonly ["due", "past", "balance", "licenses"]>;
+                            readonly access: import("effect/Schema").Literals<readonly ["shown", "unavailable"]>;
+                            readonly evidence: import("effect/Schema").NonEmptyString;
+                        }>>>>;
                         readonly notices: import("effect/Schema").$Array<import("effect/Schema").NonEmptyString>;
                         readonly periods: import("effect/Schema").$Array<import("effect/Schema").Struct<{
                             readonly from: import("effect/Schema").refine<import("../../db/src/index.js").CalendarDate, import("effect/Schema").String>;

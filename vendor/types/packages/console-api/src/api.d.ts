@@ -5379,6 +5379,11 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
             readonly evidence: Schema.NonEmptyString;
         }>>;
         readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly sections: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Struct<{
+            readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+            readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+            readonly evidence: Schema.NonEmptyString;
+        }>>>>;
         readonly notices: Schema.$Array<Schema.NonEmptyString>;
         readonly periods: Schema.$Array<Schema.Struct<{
             readonly from: Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>;
@@ -5437,6 +5442,11 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
                 readonly evidence: Schema.NonEmptyString;
             }>>;
             readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+            readonly sections: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Struct<{
+                readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+                readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+                readonly evidence: Schema.NonEmptyString;
+            }>>>>;
             readonly notices: Schema.$Array<Schema.NonEmptyString>;
             readonly periods: Schema.$Array<Schema.Struct<{
                 readonly from: Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>;
@@ -5477,6 +5487,11 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
                 readonly evidence: Schema.NonEmptyString;
             }>>;
             readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+            readonly sections: Schema.optionalKey<Schema.NullishOr<Schema.$Array<Schema.Struct<{
+                readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
+                readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
+                readonly evidence: Schema.NonEmptyString;
+            }>>>>;
             readonly notices: Schema.$Array<Schema.NonEmptyString>;
             readonly periods: Schema.$Array<Schema.Struct<{
                 readonly from: Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>;

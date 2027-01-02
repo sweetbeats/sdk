@@ -1645,6 +1645,14 @@ var portalLicenseSchema = Schema21.Struct({
   endsOn: nullish(CalendarDate),
   evidence: Schema21.NonEmptyString
 });
+var PortalSection = ["due", "past", "balance", "licenses"];
+var PortalAccess = ["shown", "unavailable"];
+var portalSectionSchema = Schema21.Struct({
+  section: Schema21.Literals(PortalSection),
+  access: Schema21.Literals(PortalAccess),
+  // The portal's words: the list's own heading or line, or why it is not there.
+  evidence: Schema21.NonEmptyString
+});
 var portalSurveyClaimsSchema = Schema21.Struct({
   accountNumber: nullish(Schema21.String),
   licenseeName: nullish(Schema21.String),
@@ -1652,6 +1660,8 @@ var portalSurveyClaimsSchema = Schema21.Struct({
   periods: Schema21.Array(portalPeriodClaimSchema),
   // An amount the portal shows as owed, as the portal writes it.
   balance: nullish(Schema21.String),
+  // Absent on a reading from before this was asked.
+  sections: nullish(Schema21.Array(portalSectionSchema)),
   // Anything else the portal flags: a notice, a hold, a missing document.
   notices: Schema21.Array(Schema21.NonEmptyString)
 });
