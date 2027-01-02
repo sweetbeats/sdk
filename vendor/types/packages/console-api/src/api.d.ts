@@ -5383,6 +5383,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
             readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
             readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
             readonly evidence: Schema.NonEmptyString;
+            readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
         }>>>>;
         readonly notices: Schema.$Array<Schema.NonEmptyString>;
         readonly periods: Schema.$Array<Schema.Struct<{
@@ -5392,6 +5393,9 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
             readonly kind: Schema.String;
             readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>>;
             readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+            readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+            readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>>;
+            readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly evidence: Schema.NonEmptyString;
             readonly source: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Url, Schema.String>>>;
         }>>;
@@ -5446,6 +5450,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
                 readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
                 readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
                 readonly evidence: Schema.NonEmptyString;
+                readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
             }>>>>;
             readonly notices: Schema.$Array<Schema.NonEmptyString>;
             readonly periods: Schema.$Array<Schema.Struct<{
@@ -5455,6 +5460,9 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
                 readonly kind: Schema.String;
                 readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>>;
                 readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+                readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+                readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>>;
+                readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
                 readonly evidence: Schema.NonEmptyString;
                 readonly source: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Url, Schema.String>>>;
             }>>;
@@ -5491,6 +5499,7 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
                 readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
                 readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
                 readonly evidence: Schema.NonEmptyString;
+                readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Timestamp, Schema.String>>>;
             }>>>>;
             readonly notices: Schema.$Array<Schema.NonEmptyString>;
             readonly periods: Schema.$Array<Schema.Struct<{
@@ -5500,6 +5509,9 @@ export declare const PublicApi: HttpApi.HttpApi<"console", HttpApiGroup.HttpApiG
                 readonly kind: Schema.String;
                 readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>>;
                 readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+                readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+                readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../db/src/index.js").CalendarDate, Schema.String>>>;
+                readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
                 readonly evidence: Schema.NonEmptyString;
                 readonly source: Schema.optionalKey<Schema.NullishOr<Schema.refine<import("../../types/src/index.js").Url, Schema.String>>>;
             }>>;

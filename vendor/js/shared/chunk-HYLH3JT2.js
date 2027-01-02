@@ -1623,6 +1623,13 @@ var decodeRoyaltyIssueRow = Schema21.decodeUnknownEffect(
   }))
 );
 var PortalPeriodStatus = ["filed", "outstanding", "in_progress", "unknown"];
+var PortalPeriodStage = [
+  "started",
+  "received",
+  "processing",
+  "approved",
+  "not_required"
+];
 var portalPeriodClaimSchema = Schema21.Struct({
   from: CalendarDate,
   to: CalendarDate,
@@ -1632,6 +1639,10 @@ var portalPeriodClaimSchema = Schema21.Struct({
   kind: Schema21.String,
   dueOn: nullish(CalendarDate),
   reference: nullish(Schema21.String),
+  stage: nullish(Schema21.Literals(PortalPeriodStage)),
+  filedOn: nullish(CalendarDate),
+  // What was reported or paid, as the portal writes it.
+  amount: nullish(Schema21.String),
   evidence: Schema21.NonEmptyString
 });
 var portalPeriodSchema = Schema21.Struct({
@@ -1651,7 +1662,10 @@ var portalSectionSchema = Schema21.Struct({
   section: Schema21.Literals(PortalSection),
   access: Schema21.Literals(PortalAccess),
   // The portal's words: the list's own heading or line, or why it is not there.
-  evidence: Schema21.NonEmptyString
+  evidence: Schema21.NonEmptyString,
+  // When the station took this. A member opens one page at a time, so the parts
+  // of one reading can be days apart.
+  readAt: nullish(Timestamp)
 });
 var portalSurveyClaimsSchema = Schema21.Struct({
   accountNumber: nullish(Schema21.String),

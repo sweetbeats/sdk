@@ -269,6 +269,8 @@ export declare const decodeRoyaltyIssueRow: (input: unknown, options?: import("e
 }, Schema.SchemaError, never>;
 export declare const PortalPeriodStatus: readonly ['filed', 'outstanding', 'in_progress', 'unknown'];
 export type PortalPeriodStatus = (typeof PortalPeriodStatus)[number];
+export declare const PortalPeriodStage: readonly ['started', 'received', 'processing', 'approved', 'not_required'];
+export type PortalPeriodStage = (typeof PortalPeriodStage)[number];
 export declare const portalPeriodClaimSchema: Schema.Struct<{
     readonly from: Schema.refine<CalendarDate, Schema.String>;
     readonly to: Schema.refine<CalendarDate, Schema.String>;
@@ -276,6 +278,9 @@ export declare const portalPeriodClaimSchema: Schema.Struct<{
     readonly kind: Schema.String;
     readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
     readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+    readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
+    readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly evidence: Schema.NonEmptyString;
 }>;
 export declare const portalPeriodSchema: Schema.Struct<{
@@ -285,6 +290,9 @@ export declare const portalPeriodSchema: Schema.Struct<{
     readonly kind: Schema.String;
     readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
     readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+    readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+    readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
+    readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
     readonly evidence: Schema.NonEmptyString;
     readonly source: Schema.optionalKey<Schema.NullishOr<Schema.refine<Url, Schema.String>>>;
 }>;
@@ -307,6 +315,7 @@ export declare const portalSectionSchema: Schema.Struct<{
     readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
     readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
     readonly evidence: Schema.NonEmptyString;
+    readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
 }>;
 export interface PortalSectionRead extends Schema.Struct.Type<typeof portalSectionSchema.fields> {
 }
@@ -327,6 +336,9 @@ export declare const portalSurveyClaimsSchema: Schema.Struct<{
         readonly kind: Schema.String;
         readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
         readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+        readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
+        readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly evidence: Schema.NonEmptyString;
     }>>;
     readonly balance: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
@@ -334,6 +346,7 @@ export declare const portalSurveyClaimsSchema: Schema.Struct<{
         readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
         readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
         readonly evidence: Schema.NonEmptyString;
+        readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
     }>>>>;
     readonly notices: Schema.$Array<Schema.NonEmptyString>;
 }>;
@@ -354,6 +367,7 @@ export declare const portalSurveyResultSchema: Schema.Struct<{
         readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
         readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
         readonly evidence: Schema.NonEmptyString;
+        readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
     }>>>>;
     readonly notices: Schema.$Array<Schema.NonEmptyString>;
     readonly periods: Schema.$Array<Schema.Struct<{
@@ -363,6 +377,9 @@ export declare const portalSurveyResultSchema: Schema.Struct<{
         readonly kind: Schema.String;
         readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
         readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+        readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+        readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
+        readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
         readonly evidence: Schema.NonEmptyString;
         readonly source: Schema.optionalKey<Schema.NullishOr<Schema.refine<Url, Schema.String>>>;
     }>>;
@@ -398,6 +415,7 @@ export declare const portalSurveySchema: Schema.Struct<{
             readonly section: Schema.Literals<readonly ["due", "past", "balance", "licenses"]>;
             readonly access: Schema.Literals<readonly ["shown", "unavailable"]>;
             readonly evidence: Schema.NonEmptyString;
+            readonly readAt: Schema.optionalKey<Schema.NullishOr<Schema.refine<Timestamp, Schema.String>>>;
         }>>>>;
         readonly notices: Schema.$Array<Schema.NonEmptyString>;
         readonly periods: Schema.$Array<Schema.Struct<{
@@ -407,6 +425,9 @@ export declare const portalSurveySchema: Schema.Struct<{
             readonly kind: Schema.String;
             readonly dueOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
             readonly reference: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
+            readonly stage: Schema.optionalKey<Schema.NullishOr<Schema.Literals<readonly ["started", "received", "processing", "approved", "not_required"]>>>;
+            readonly filedOn: Schema.optionalKey<Schema.NullishOr<Schema.refine<CalendarDate, Schema.String>>>;
+            readonly amount: Schema.optionalKey<Schema.NullishOr<Schema.String>>;
             readonly evidence: Schema.NonEmptyString;
             readonly source: Schema.optionalKey<Schema.NullishOr<Schema.refine<Url, Schema.String>>>;
         }>>;
@@ -444,6 +465,7 @@ export declare const decodePortalSurveyRow: (input: unknown, options?: import("e
             readonly section: "balance" | "due" | "licenses" | "past";
             readonly access: "shown" | "unavailable";
             readonly evidence: string;
+            readonly readAt?: Timestamp | null | undefined;
         }[] | null | undefined;
         readonly notices: readonly string[];
         readonly periods: readonly {
@@ -453,6 +475,9 @@ export declare const decodePortalSurveyRow: (input: unknown, options?: import("e
             readonly kind: string;
             readonly dueOn?: CalendarDate | null | undefined;
             readonly reference?: string | null | undefined;
+            readonly stage?: "approved" | "not_required" | "processing" | "received" | "started" | null | undefined;
+            readonly filedOn?: CalendarDate | null | undefined;
+            readonly amount?: string | null | undefined;
             readonly evidence: string;
             readonly source?: Url | null | undefined;
         }[];
